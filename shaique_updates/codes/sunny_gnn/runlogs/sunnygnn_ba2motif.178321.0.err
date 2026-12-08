@@ -1,0 +1,26 @@
+
+[notice] A new release of pip is available: 25.0.1 -> 26.2
+[notice] To update, run: pip install --upgrade pip
+DGL backend not selected or invalid.  Assuming PyTorch for now.
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 23, in <module>
+    from models.sunnygnn import SunnyGNN, ExtractorMLP
+  File "/home/moso00002/bcosgnn/bcosgnn/scratch/SUNNY-GNN/models/sunnygnn.py", line 4, in <module>
+    from models.utils import aug_mask
+  File "/home/moso00002/bcosgnn/bcosgnn/scratch/SUNNY-GNN/models/utils.py", line 2, in <module>
+    import dgl
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/__init__.py", line 16, in <module>
+    from . import (
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/dataloading/__init__.py", line 13, in <module>
+    from .dataloader import *
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/dataloading/dataloader.py", line 27, in <module>
+    from ..distributed import DistGraph
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/distributed/__init__.py", line 5, in <module>
+    from .dist_graph import DistGraph, DistGraphServer, edge_split, node_split
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/distributed/dist_graph.py", line 11, in <module>
+    from .. import backend as F, graphbolt as gb, heterograph_index
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/graphbolt/__init__.py", line 8, in <module>
+    from .base import *
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/graphbolt/base.py", line 8, in <module>
+    from torchdata.datapipes.iter import IterDataPipe
+ModuleNotFoundError: No module named 'torchdata.datapipes'

@@ -1,0 +1,60 @@
+Running SubGraphX_BA2Motif.py...
+Device: cuda
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=0 ---
+Epoch 001 | train_acc=0.5871 | val_acc=0.9300
+Epoch 010 | train_acc=0.9986 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Epoch 070 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 79
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 0.6516
+SubGraphX AUROC:   0.7410
+SubGraphX Time/Graph: 0.16 s
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/results/subgraphx_ba2motif_visual_seed_0.pdf
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=1 ---
+Epoch 001 | train_acc=0.5529 | val_acc=0.5000
+Epoch 010 | train_acc=1.0000 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 52
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 0.6112
+SubGraphX AUROC:   0.7095
+SubGraphX Time/Graph: 0.16 s
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/results/subgraphx_ba2motif_visual_seed_1.pdf
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=2 ---
+Epoch 001 | train_acc=0.5357 | val_acc=0.5200
+Epoch 010 | train_acc=1.0000 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 68
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 0.6012
+SubGraphX AUROC:   0.7056
+SubGraphX Time/Graph: 0.16 s
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/results/subgraphx_ba2motif_visual_seed_2.pdf
+
+--- Final SubGraphX BA2Motif Results (Vanilla GIN) ---
+shape: (3, 5)
+┌──────┬──────────┬──────────┬──────────┬────────────────┐
+│ seed ┆ test_acc ┆ jaccard  ┆ auroc    ┆ time_per_graph │
+│ ---  ┆ ---      ┆ ---      ┆ ---      ┆ ---            │
+│ i64  ┆ f64      ┆ f64      ┆ f64      ┆ f64            │
+╞══════╪══════════╪══════════╪══════════╪════════════════╡
+│ 0    ┆ 1.0      ┆ 0.651587 ┆ 0.741043 ┆ 0.157682       │
+│ 1    ┆ 1.0      ┆ 0.61125  ┆ 0.709456 ┆ 0.1552         │
+│ 2    ┆ 1.0      ┆ 0.60123  ┆ 0.705564 ┆ 0.15515        │
+└──────┴──────────┴──────────┴──────────┴────────────────┘
+Saved results to CSV.

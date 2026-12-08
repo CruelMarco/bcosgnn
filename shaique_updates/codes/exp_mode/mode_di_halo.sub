@@ -8,8 +8,8 @@ should_transfer_files   = YES
 transfer_input_files    = di_halo_benzene_mode.py, run_mode_di_halo.sh
 stream_output = True
 request_GPUs = 1
-request_CPUs = 1
-request_memory = 8G
+request_CPUs = 8
+request_memory = 32G
 requirements = UidDomain == "cs.uni-saarland.de" 
 +WantGPUHomeMounted = true
 +WantScratchMounted = true

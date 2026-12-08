@@ -1,0 +1,12 @@
+Running SubGraphX_BA2Motif.py...
+Device: cuda
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=0 ---
+Epoch 001 | train_acc=0.5871 | val_acc=0.9300
+Epoch 010 | train_acc=0.9986 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Epoch 070 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 79

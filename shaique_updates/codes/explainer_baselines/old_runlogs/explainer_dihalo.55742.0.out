@@ -1,0 +1,156 @@
+Running Di-Halo-Benzene Explainer Baselines...
+Loading data from: /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/multi_class_Zinc/zinc_di_halo_benzene_data/processed/data.pt
+============================================================
+SEED 0
+============================================================
+--- Training vanilla_gine_sum (Seed 0) ---
+Epoch 001 | train_loss=2.2810 train_acc=0.1085 | val_loss=2.2223 val_acc=0.1032 | lr=1.00e-03
+Epoch 010 | train_loss=0.1242 train_acc=0.9555 | val_loss=0.0030 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=1.00e-03
+Epoch 040 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=1.00e-03
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=1.00e-03
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Early stopping at epoch 64 (best_epoch=39, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gine_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.8504
+Expl AUROC : 0.9813
+--------------------------
+
+--- Training bcos_gine_readout_then_agg_sum (Seed 0) ---
+Epoch 001 | train_loss=2.2031 train_acc=0.1115 | val_loss=2.1978 val_acc=0.1110 | lr=1.00e-03
+Epoch 010 | train_loss=0.0002 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 040 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Early stopping at epoch 41 (best_epoch=16, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : bcos_gine_readout_then_agg_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : explain
+Jaccard    : 0.9547
+Expl AUROC : 0.9983
+--------------------------
+
+Skipping plotting (ENABLE_PLOTTING=False)
+============================================================
+SEED 1
+============================================================
+--- Training vanilla_gine_sum (Seed 1) ---
+Epoch 001 | train_loss=2.2642 train_acc=0.1078 | val_loss=2.2270 val_acc=0.1110 | lr=1.00e-03
+Epoch 010 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0005 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=1.5115 train_acc=0.3175 | val_loss=1.4235 val_acc=0.3252 | lr=1.00e-03
+Epoch 030 | train_loss=1.1975 train_acc=0.4452 | val_loss=1.2004 val_acc=0.4417 | lr=5.00e-04
+Early stopping at epoch 31 (best_epoch=6, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gine_sum
+Test Acc   : 0.9989
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.9188
+Expl AUROC : 0.9923
+--------------------------
+
+--- Training bcos_gine_readout_then_agg_sum (Seed 1) ---
+Epoch 001 | train_loss=2.2023 train_acc=0.1122 | val_loss=2.1985 val_acc=0.1154 | lr=1.00e-03
+Epoch 010 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Early stopping at epoch 34 (best_epoch=9, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : bcos_gine_readout_then_agg_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : explain
+Jaccard    : 0.9814
+Expl AUROC : 0.9990
+--------------------------
+
+Skipping plotting (ENABLE_PLOTTING=False)
+============================================================
+SEED 2
+============================================================
+--- Training vanilla_gine_sum (Seed 2) ---
+Epoch 001 | train_loss=2.2620 train_acc=0.1140 | val_loss=2.1950 val_acc=0.1365 | lr=1.00e-03
+Epoch 010 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Early stopping at epoch 34 (best_epoch=9, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gine_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.9240
+Expl AUROC : 0.9957
+--------------------------
+
+--- Training bcos_gine_readout_then_agg_sum (Seed 2) ---
+Epoch 001 | train_loss=2.2022 train_acc=0.1035 | val_loss=2.1969 val_acc=0.1154 | lr=1.00e-03
+Epoch 010 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Early stopping at epoch 36 (best_epoch=11, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : bcos_gine_readout_then_agg_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : explain
+Jaccard    : 0.9389
+Expl AUROC : 0.9786
+--------------------------
+
+Skipping plotting (ENABLE_PLOTTING=False)
+
+All Results:
+shape: (6, 7)
+┌────────────────┬────────────────┬──────┬──────────┬───────────────┬──────────────┬───────────────┐
+│ experiment     ┆ expl_method    ┆ seed ┆ test_acc ┆ test_clf_auro ┆ test_jaccard ┆ test_expl_aur │
+│ ---            ┆ ---            ┆ ---  ┆ ---      ┆ c             ┆ ---          ┆ oc            │
+│ str            ┆ str            ┆ i64  ┆ f64      ┆ ---           ┆ f64          ┆ ---           │
+│                ┆                ┆      ┆          ┆ f64           ┆              ┆ f64           │
+╞════════════════╪════════════════╪══════╪══════════╪═══════════════╪══════════════╪═══════════════╡
+│ vanilla_gine_s ┆ input_x_gradie ┆ 0    ┆ 1.0      ┆ 1.0           ┆ 0.850386     ┆ 0.981267      │
+│ um             ┆ nt             ┆      ┆          ┆               ┆              ┆               │
+│ bcos_gine_read ┆ explain        ┆ 0    ┆ 1.0      ┆ 1.0           ┆ 0.95469      ┆ 0.998335      │
+│ out_then_agg_s ┆                ┆      ┆          ┆               ┆              ┆               │
+│ um             ┆                ┆      ┆          ┆               ┆              ┆               │
+│ vanilla_gine_s ┆ input_x_gradie ┆ 1    ┆ 0.998889 ┆ 1.0           ┆ 0.918837     ┆ 0.992283      │
+│ um             ┆ nt             ┆      ┆          ┆               ┆              ┆               │
+│ bcos_gine_read ┆ explain        ┆ 1    ┆ 1.0      ┆ 1.0           ┆ 0.981374     ┆ 0.998952      │
+│ out_then_agg_s ┆                ┆      ┆          ┆               ┆              ┆               │
+│ um             ┆                ┆      ┆          ┆               ┆              ┆               │
+│ vanilla_gine_s ┆ input_x_gradie ┆ 2    ┆ 1.0      ┆ 1.0           ┆ 0.923993     ┆ 0.995691      │
+│ um             ┆ nt             ┆      ┆          ┆               ┆              ┆               │
+│ bcos_gine_read ┆ explain        ┆ 2    ┆ 1.0      ┆ 1.0           ┆ 0.938925     ┆ 0.97865       │
+│ out_then_agg_s ┆                ┆      ┆          ┆               ┆              ┆               │
+│ um             ┆                ┆      ┆          ┆               ┆              ┆               │
+└────────────────┴────────────────┴──────┴──────────┴───────────────┴──────────────┴───────────────┘
+
+Summary Results:
+shape: (2, 7)
+┌──────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┐
+│ experiment   ┆ test_acc_me ┆ test_acc_st ┆ test_jaccar ┆ test_jaccar ┆ test_expl_a ┆ test_expl_a │
+│ ---          ┆ an          ┆ d           ┆ d_mean      ┆ d_std       ┆ uroc_mean   ┆ uroc_std    │
+│ str          ┆ ---         ┆ ---         ┆ ---         ┆ ---         ┆ ---         ┆ ---         │
+│              ┆ f64         ┆ f64         ┆ f64         ┆ f64         ┆ f64         ┆ f64         │
+╞══════════════╪═════════════╪═════════════╪═════════════╪═════════════╪═════════════╪═════════════╡
+│ vanilla_gine ┆ 0.99963     ┆ 0.000642    ┆ 0.897739    ┆ 0.04109     ┆ 0.989747    ┆ 0.007539    │
+│ _sum         ┆             ┆             ┆             ┆             ┆             ┆             │
+│ bcos_gine_re ┆ 1.0         ┆ 0.0         ┆ 0.95833     ┆ 0.021457    ┆ 0.991979    ┆ 0.011548    │
+│ adout_then_a ┆             ┆             ┆             ┆             ┆             ┆             │
+│ gg_sum       ┆             ┆             ┆             ┆             ┆             ┆             │
+└──────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┘
+Saved CSV results.
+Done!

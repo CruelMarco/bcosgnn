@@ -1,0 +1,2 @@
+experiment,test_acc,test_f1,test_jaccard,test_expl_auroc,train_time_s,test_infer_s,explain_time_s,explain_ms_graph,end_to_end_s
+vanilla_gine_sum,1.00±0.00,1.00±0.00,0.87±0.01,0.96±0.03,52.76±10.25,0.07±0.00,4.26±1.36,4.74±1.51,67.78±13.05

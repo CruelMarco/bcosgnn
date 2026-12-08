@@ -1,6 +1,6 @@
 # Sanitized Model Modules
 
-This folder contains sanitized, reusable model definitions extracted from experiment notebooks/scripts.
+This folder contains sanitized, reusable model definitions. 
 
 Current canonical implementation:
 - `BCosGNN` + `BcosGINConv` + readout classes from the BA2 motifs notebook `ba2motifs_shaique_GIN_OG_CC.ipynb`.

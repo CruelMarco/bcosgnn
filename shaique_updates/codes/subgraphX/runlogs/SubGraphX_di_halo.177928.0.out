@@ -1,0 +1,104 @@
+Running SubGraphX_di_halo.py...
+Device: cuda
+Loading data from: /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/multi_class_Zinc/zinc_di_halo_benzene_data/processed/data.pt
+============================================================
+SEED 0
+============================================================
+--- Training vanilla_gine_sum (Seed 0) ---
+Epoch 001 | train_loss=2.2817 train_acc=0.1079 | val_loss=2.2181 val_acc=0.1110 | lr=1.00e-03
+Epoch 010 | train_loss=0.0005 train_acc=1.0000 | val_loss=0.0037 val_acc=0.9989 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0035 val_acc=0.9989 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0035 val_acc=0.9989 | lr=5.00e-04
+Early stopping at epoch 36 (best_epoch=11, best_val_loss=0.0007)
+Evaluating SubGraphX explanations...
+
+--- Final Test Metrics ---
+Experiment : vanilla_gine_sum
+Test Acc   : 1.0000
+Test F1    : 1.0000
+Test AUROC : 1.0000
+Explainer  : subgraphx
+Jaccard    : 0.9806
+Expl AUROC : 0.6777
+Train Time : 44.88s
+Test Infer : 0.07s
+Expl Time  : 207.84s (230.93 ms/graph)
+--------------------------
+
+============================================================
+SEED 1
+============================================================
+--- Training vanilla_gine_sum (Seed 1) ---
+Epoch 001 | train_loss=2.2640 train_acc=0.1058 | val_loss=2.2317 val_acc=0.1110 | lr=1.00e-03
+Epoch 010 | train_loss=0.3577 train_acc=0.9422 | val_loss=2.3214 val_acc=0.1110 | lr=1.00e-03
+Epoch 020 | train_loss=2.1974 train_acc=0.1078 | val_loss=2.1972 val_acc=0.1110 | lr=5.00e-04
+Epoch 030 | train_loss=2.1973 train_acc=0.1043 | val_loss=2.1972 val_acc=0.1110 | lr=5.00e-04
+Early stopping at epoch 33 (best_epoch=8, best_val_loss=0.0003)
+Evaluating SubGraphX explanations...
+
+--- Final Test Metrics ---
+Experiment : vanilla_gine_sum
+Test Acc   : 1.0000
+Test F1    : 1.0000
+Test AUROC : 1.0000
+Explainer  : subgraphx
+Jaccard    : 0.9732
+Expl AUROC : 0.6726
+Train Time : 44.06s
+Test Infer : 0.07s
+Expl Time  : 204.48s (227.19 ms/graph)
+--------------------------
+
+============================================================
+SEED 2
+============================================================
+--- Training vanilla_gine_sum (Seed 2) ---
+Epoch 001 | train_loss=2.2623 train_acc=0.1122 | val_loss=2.2019 val_acc=0.1154 | lr=1.00e-03
+Epoch 010 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Epoch 030 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
+Early stopping at epoch 31 (best_epoch=6, best_val_loss=0.0001)
+Evaluating SubGraphX explanations...
+
+--- Final Test Metrics ---
+Experiment : vanilla_gine_sum
+Test Acc   : 1.0000
+Test F1    : 1.0000
+Test AUROC : 1.0000
+Explainer  : subgraphx
+Jaccard    : 0.9751
+Expl AUROC : 0.6754
+Train Time : 37.43s
+Test Infer : 0.08s
+Expl Time  : 200.51s (222.79 ms/graph)
+--------------------------
+
+
+All Results:
+shape: (3, 17)
+┌─────────────┬────────────┬──────┬──────────┬───┬────────────┬────────────┬──────────┬────────────┐
+│ experiment  ┆ expl_metho ┆ seed ┆ test_acc ┆ … ┆ p90_ms     ┆ graphs_per ┆ n_graphs ┆ end_to_end │
+│ ---         ┆ d          ┆ ---  ┆ ---      ┆   ┆ ---        ┆ _s         ┆ ---      ┆ _s         │
+│ str         ┆ ---        ┆ i64  ┆ f64      ┆   ┆ f64        ┆ ---        ┆ i64      ┆ ---        │
+│             ┆ str        ┆      ┆          ┆   ┆            ┆ f64        ┆          ┆ f64        │
+╞═════════════╪════════════╪══════╪══════════╪═══╪════════════╪════════════╪══════════╪════════════╡
+│ vanilla_gin ┆ subgraphx  ┆ 0    ┆ 1.0      ┆ … ┆ 250.2198   ┆ 4.330279   ┆ 900      ┆ 255.407431 │
+│ e_sum       ┆            ┆      ┆          ┆   ┆            ┆            ┆          ┆            │
+│ vanilla_gin ┆ subgraphx  ┆ 1    ┆ 1.0      ┆ … ┆ 246.445629 ┆ 4.401513   ┆ 900      ┆ 250.764845 │
+│ e_sum       ┆            ┆      ┆          ┆   ┆            ┆            ┆          ┆            │
+│ vanilla_gin ┆ subgraphx  ┆ 2    ┆ 1.0      ┆ … ┆ 241.549277 ┆ 4.488468   ┆ 900      ┆ 240.088386 │
+│ e_sum       ┆            ┆      ┆          ┆   ┆            ┆            ┆          ┆            │
+└─────────────┴────────────┴──────┴──────────┴───┴────────────┴────────────┴──────────┴────────────┘
+
+Summary Results:
+shape: (1, 16)
+┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐
+│ experimen ┆ expl_meth ┆ test_acc  ┆ test_f1   ┆ … ┆ explain_p ┆ graphs_pe ┆ n_graphs  ┆ end_to_e │
+│ t         ┆ od        ┆ ---       ┆ ---       ┆   ┆ 90_ms     ┆ r_s       ┆ ---       ┆ nd_s     │
+│ ---       ┆ ---       ┆ str       ┆ str       ┆   ┆ ---       ┆ ---       ┆ str       ┆ ---      │
+│ str       ┆ str       ┆           ┆           ┆   ┆ str       ┆ str       ┆           ┆ str      │
+╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡
+│ vanilla_g ┆ subgraphx ┆ 1.00±0.00 ┆ 1.00±0.00 ┆ … ┆ 246.07±4. ┆ 4.41±0.08 ┆ 900.00±0. ┆ 248.75±7 │
+│ ine_sum   ┆           ┆           ┆           ┆   ┆ 35        ┆           ┆ 00        ┆ .86      │
+└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘
+Saved CSV results.

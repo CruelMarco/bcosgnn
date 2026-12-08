@@ -1,0 +1,16 @@
+executable = /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/run_pgexplainer_di_halo.sh
+
+universe = docker
+docker_image = cruelmarco/pytorch_gnn:v1
+
+log = /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/runlogs/pgexplainer_di_halo.$(Cluster).$(Process).log
+output = /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/runlogs/pgexplainer_di_halo.$(Cluster).$(Process).out
+error = /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/runlogs/pgexplainer_di_halo.$(Cluster).$(Process).err
+
+request_cpus = 4
+request_memory = 16GB
+request_gpus = 1
+
+environment = "BCOSGNN_PROJECT_ROOT=/home/moso00002/bcosgnn/bcosgnn"
+
+queue 1

@@ -1,0 +1,2 @@
+experiment,expl_method,test_acc,test_f1,test_clf_auroc,test_jaccard,test_expl_auroc,train_time_s,test_infer_s,explain_time_s,explain_ms_graph,explain_median_ms,explain_p90_ms,graphs_per_s,n_graphs,end_to_end_s
+vanilla_gine_sum,subgraphx,1.00±0.00,1.00±0.00,1.00±0.00,0.98±0.00,0.68±0.00,42.12±4.09,0.08±0.00,204.28±3.67,226.97±4.07,224.08±4.04,246.07±4.35,4.41±0.08,900.00±0.00,248.75±7.86

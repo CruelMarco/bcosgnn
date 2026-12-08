@@ -2,7 +2,7 @@ import torch
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from tqdm import tqdm
-from bcosgnn.explain import explain
+from bcosgnn.explain import explain, input_x_gradient
 
 try:
     from torch_geometric.explain import Explainer as PyGExplainer
@@ -34,7 +34,7 @@ def _predict_class(model, data, threshold: float = 0.0) -> int:
     return int(out.argmax(dim=-1).view(-1)[0].item())
 
 
-def get_gnnexplainer_scores(
+def get_pyg_explainer_scores(
     explainer,
     model,
     data,
@@ -46,7 +46,7 @@ def get_gnnexplainer_scores(
     Parameters
     ----------
     explainer:
-        A `torch_geometric.explain.Explainer` instance.
+        A `torch_geometric.explain.Explainer` instance (e.g. wrapping GNNExplainer or SubgraphXExplainer).
     model:
         The trained GNN.
     data:
@@ -74,27 +74,38 @@ def get_gnnexplainer_scores(
     if target is None:
         target = _predict_class(model, data)
 
+    kwargs = {'batch': batch, 'target': target}
+    if getattr(data, 'edge_attr', None) is not None:
+        kwargs['edge_attr'] = data.edge_attr
+
     explanation = explainer(
         x=data.x,
         edge_index=data.edge_index,
-        edge_attr=getattr(data, 'edge_attr', None),
-        batch=batch,
-        target=target,
+        **kwargs
     )
 
-    if explanation.node_mask is None:
-        raise RuntimeError("Explainer returned no node_mask.")
-
-    node_scores = _reduce_node_mask_to_scores(
-        explanation.node_mask.detach().cpu().numpy(),
-    )
+    if getattr(explanation, 'node_mask', None) is not None:
+        node_scores = _reduce_node_mask_to_scores(
+            explanation.node_mask.detach().cpu().numpy(),
+        )
+    elif getattr(explanation, 'edge_mask', None) is not None:
+        from torch_geometric.utils import scatter
+        edge_mask = explanation.edge_mask.detach().cpu()
+        edge_index = data.edge_index.cpu()
+        # Aggregate edge scores to nodes using MEAN pooling for PGExplainer
+        node_scores_tensor = scatter(
+            edge_mask, edge_index[0], dim=0, dim_size=data.num_nodes, reduce='max'
+        )
+        node_scores = node_scores_tensor.numpy()
+    else:
+        raise RuntimeError("Explainer returned neither node_mask nor edge_mask.")
     return node_scores, int(target)
 
 def get_attribution_scores(model, data, method='explain', batch=None, threshold=0.0):
 
-    if method != 'explain':
+    if method not in ['explain', 'input_x_gradient']:
         raise ValueError(
-            f"Only method='explain' is supported for B-COS attribution, got: {method}",
+            f"Method not supported, got: {method}",
         )
 
     if batch is None:
@@ -106,7 +117,10 @@ def get_attribution_scores(model, data, method='explain', batch=None, threshold=
         out = model(data.x, data.edge_index, data.edge_attr, batch)
     pred_class = 1 if out.item() > threshold else 0
 
-    node_contrib = explain(model, data.x, data.edge_index, data.edge_attr, batch).detach()
+    if method == 'input_x_gradient':
+        node_contrib = input_x_gradient(model, data.x, data.edge_index, data.edge_attr, batch).detach()
+    else:
+        node_contrib = explain(model, data.x, data.edge_index, data.edge_attr, batch).detach()
     scores = node_contrib.sum(1)
 
     # Apply sign flipping for Class 0
@@ -182,7 +196,7 @@ def evaluate_auroc(model, dataset, method='explain', transform=None):
     return np.mean(auroc_scores)
 
 
-def evaluate_gnnexplainer_jaccard(
+def evaluate_pyg_explainer_jaccard(
     explainer,
     model,
     dataset,
@@ -206,7 +220,7 @@ def evaluate_gnnexplainer_jaccard(
             continue
 
         try:
-            scores, _ = get_gnnexplainer_scores(explainer, model, data_transformed)
+            scores, _ = get_pyg_explainer_scores(explainer, model, data_transformed)
             top_k_indices = np.argsort(scores)[-k:]
             pred_nodes = set(top_k_indices)
 
@@ -219,7 +233,7 @@ def evaluate_gnnexplainer_jaccard(
     return float(np.mean(jaccard_scores)) if len(jaccard_scores) else float('nan')
 
 
-def evaluate_gnnexplainer_auroc(
+def evaluate_pyg_explainer_auroc(
     explainer,
     model,
     dataset,
@@ -242,7 +256,7 @@ def evaluate_gnnexplainer_auroc(
             continue
 
         try:
-            scores, _ = get_gnnexplainer_scores(explainer, model, data_transformed)
+            scores, _ = get_pyg_explainer_scores(explainer, model, data_transformed)
             auroc_scores.append(roc_auc_score(gt_mask, scores))
         except Exception:
             pass
@@ -259,10 +273,10 @@ def evaluate_gnnexplainer_auroc(
 #   • Node scores = abs(contrib['x']).sum(dim=-1)  (unsigned, per-feature sum).
 # ─────────────────────────────────────────────────────────────────────────────
 
-def get_attribution_scores_edge(model, data, batch=None):
+def get_attribution_scores_edge(model, data, batch=None, method='explain'):
     """B-COS attribution for edge-attr models (multi-class GINE).
 
-    Uses ``explain_edge_attr`` with the predicted class as the target.
+    Uses ``explain_edge_attr`` or `input_x_gradient` with the predicted class as the target.
     Node scores are the L1 norm of the node feature contribution map,
     which is always non-negative and does not require sign flipping.
 
@@ -282,6 +296,7 @@ def get_attribution_scores_edge(model, data, batch=None):
     pred_class : int
     """
     from bcosgnn.explain_edge_attr import explain as _explain_edge
+    from bcosgnn.explain import input_x_gradient as _input_x_gradient
 
     if batch is None:
         batch = torch.zeros(data.x.size(0), dtype=torch.long, device=data.x.device)
@@ -292,22 +307,33 @@ def get_attribution_scores_edge(model, data, batch=None):
         out = model(data.x, data.edge_index, getattr(data, "edge_attr", None), batch)
     pred_class = int(out.view(1, -1).argmax(dim=-1).item())
 
-    contrib = _explain_edge(
-        model,
-        data.x,
-        data.edge_index,
-        getattr(data, "edge_attr", None),
-        batch,
-        target=pred_class,
-    )
-    # Sum absolute attributions across feature dimension → scalar per node
-    scores = contrib["x"].abs().sum(dim=-1).detach().cpu().numpy()
+    if method == "input_x_gradient":
+        contrib = _input_x_gradient(
+            model,
+            data.x,
+            data.edge_index,
+            getattr(data, "edge_attr", None),
+            batch,
+        )
+        scores = contrib.abs().sum(dim=-1).detach().cpu().numpy()
+    else:
+        contrib = _explain_edge(
+            model,
+            data.x,
+            data.edge_index,
+            getattr(data, "edge_attr", None),
+            batch,
+            target=pred_class,
+        )
+        # Sum absolute attributions across feature dimension → scalar per node
+        scores = contrib["x"].abs().sum(dim=-1).detach().cpu().numpy()
     return scores, pred_class
 
 
 def evaluate_jaccard_edge(
     model,
     dataset,
+    method='explain',
     transform=None,
     gt_attr: str = "explanation_mask",
 ):
@@ -333,7 +359,7 @@ def evaluate_jaccard_edge(
         try:
             data_t = data_t.to(device)
             batch = torch.zeros(data_t.x.size(0), dtype=torch.long, device=device)
-            scores, _ = get_attribution_scores_edge(model, data_t, batch)
+            scores, _ = get_attribution_scores_edge(model, data_t, batch, method=method)
             top_k  = set(np.argsort(scores)[-k:].tolist())
             gt_set = set(np.where(gt_mask)[0].tolist())
             inter  = len(gt_set & top_k)
@@ -348,6 +374,7 @@ def evaluate_jaccard_edge(
 def evaluate_auroc_edge(
     model,
     dataset,
+    method='explain',
     transform=None,
     gt_attr: str = "explanation_mask",
 ):
@@ -371,7 +398,7 @@ def evaluate_auroc_edge(
         try:
             data_t = data_t.to(device)
             batch = torch.zeros(data_t.x.size(0), dtype=torch.long, device=device)
-            scores, _ = get_attribution_scores_edge(model, data_t, batch)
+            scores, _ = get_attribution_scores_edge(model, data_t, batch, method=method)
             auroc_scores.append(roc_auc_score(gt_mask, scores))
         except Exception:
             pass
@@ -379,7 +406,7 @@ def evaluate_auroc_edge(
     return float(np.mean(auroc_scores)) if auroc_scores else float("nan")
 
 
-def evaluate_gnnexplainer_jaccard_edge(
+def evaluate_pyg_explainer_jaccard_edge(
     explainer,
     model,
     dataset,
@@ -389,7 +416,7 @@ def evaluate_gnnexplainer_jaccard_edge(
 ):
     """Jaccard@|GT| for GNNExplainer on edge-attr models (multi-class).
 
-    Reuses ``get_gnnexplainer_scores`` (which already forwards ``edge_attr``
+    Reuses ``get_pyg_explainer_scores`` (which already forwards ``edge_attr``
     and handles batch creation) but reads ground truth from ``gt_attr``.
     """
     jaccard_scores = []
@@ -406,7 +433,7 @@ def evaluate_gnnexplainer_jaccard_edge(
             continue
 
         try:
-            scores, _ = get_gnnexplainer_scores(explainer, model, data_t)
+            scores, _ = get_pyg_explainer_scores(explainer, model, data_t)
             top_k  = set(np.argsort(scores)[-k:].tolist())
             gt_set = set(np.where(gt_mask)[0].tolist())
             inter  = len(gt_set & top_k)
@@ -418,7 +445,7 @@ def evaluate_gnnexplainer_jaccard_edge(
     return float(np.mean(jaccard_scores)) if jaccard_scores else float("nan")
 
 
-def evaluate_gnnexplainer_auroc_edge(
+def evaluate_pyg_explainer_auroc_edge(
     explainer,
     model,
     dataset,
@@ -440,7 +467,124 @@ def evaluate_gnnexplainer_auroc_edge(
             continue
 
         try:
-            scores, _ = get_gnnexplainer_scores(explainer, model, data_t)
+            scores, _ = get_pyg_explainer_scores(explainer, model, data_t)
+            auroc_scores.append(roc_auc_score(gt_mask, scores))
+        except Exception:
+            pass
+
+    return float(np.mean(auroc_scores)) if auroc_scores else float("nan")
+
+
+def get_edge_level_attribution_scores(model, data, batch=None, method='explain'):
+    """B-COS attribution for edge-attr models (multi-class GINE), returning edge scores."""
+    from bcosgnn.explain_edge_attr import explain as _explain_edge
+    from bcosgnn.explain import input_x_gradient as _input_x_gradient
+
+    if batch is None:
+        batch = torch.zeros(data.x.size(0), dtype=torch.long, device=data.x.device)
+
+    model.eval()
+
+    with torch.no_grad():
+        out = model(data.x, data.edge_index, getattr(data, "edge_attr", None), batch)
+    pred_class = int(out.view(1, -1).argmax(dim=-1).item())
+
+    if method == "input_x_gradient":
+        contrib = _input_x_gradient(
+            model,
+            data.x,
+            data.edge_index,
+            getattr(data, "edge_attr", None),
+            batch,
+            target=pred_class,
+        )
+    else:
+        contrib = _explain_edge(
+            model,
+            data.x,
+            data.edge_index,
+            getattr(data, "edge_attr", None),
+            batch,
+            target=pred_class,
+        )
+    
+    if contrib.get("edge_attr") is not None:
+        scores = contrib["edge_attr"].abs().sum(dim=-1).detach().cpu().numpy()
+    else:
+        scores = np.zeros(data.edge_index.size(1))
+    return scores, pred_class
+
+def derive_edge_mask(data, gt_attr="explanation_mask"):
+    """Derives a ground-truth edge mask from a ground-truth node mask."""
+    gt = getattr(data, gt_attr, None)
+    if gt is None:
+        return None
+    node_mask = gt.squeeze().detach().cpu().numpy().astype(int)
+    
+    src, dst = data.edge_index.detach().cpu().numpy()
+    # Edge is in motif if BOTH source and destination nodes are in the motif
+    edge_mask = (node_mask[src] == 1) & (node_mask[dst] == 1)
+    return edge_mask.astype(int)
+
+def evaluate_edge_level_jaccard(
+    model,
+    dataset,
+    method='explain',
+    transform=None,
+    gt_attr: str = "explanation_mask",
+):
+    jaccard_scores = []
+    device = next(model.parameters()).device
+
+    for data in tqdm(dataset, desc="Evaluating Edge Jaccard (bcos_edge)"):
+        data_t = transform(data.clone()) if transform else data.clone()
+
+        gt_mask = derive_edge_mask(data_t, gt_attr)
+        if gt_mask is None:
+            continue
+        
+        k = int(gt_mask.sum())
+        if k == 0:
+            continue
+
+        try:
+            data_t = data_t.to(device)
+            batch = torch.zeros(data_t.x.size(0), dtype=torch.long, device=device)
+            scores, _ = get_edge_level_attribution_scores(model, data_t, batch, method=method)
+            top_k  = set(np.argsort(scores)[-k:].tolist())
+            gt_set = set(np.where(gt_mask)[0].tolist())
+            inter  = len(gt_set & top_k)
+            union  = len(gt_set | top_k)
+            jaccard_scores.append(inter / union if union > 0 else 0.0)
+        except Exception:
+            jaccard_scores.append(0.0)
+
+    return float(np.mean(jaccard_scores)) if jaccard_scores else float("nan")
+
+def evaluate_edge_level_auroc(
+    model,
+    dataset,
+    method='explain',
+    transform=None,
+    gt_attr: str = "explanation_mask",
+):
+    auroc_scores = []
+    device = next(model.parameters()).device
+
+    for data in tqdm(dataset, desc="Evaluating Edge AUROC (bcos_edge)"):
+        data_t = transform(data.clone()) if transform else data.clone()
+
+        gt_mask = derive_edge_mask(data_t, gt_attr)
+        if gt_mask is None:
+            continue
+        
+        if gt_mask.sum() == 0 or gt_mask.sum() == len(gt_mask):
+            continue
+
+        try:
+            data_t = data_t.to(device)
+            batch = torch.zeros(data_t.x.size(0), dtype=torch.long, device=device)
+            scores, _ = get_edge_level_attribution_scores(model, data_t, batch, method=method)
             auroc_scores.append(roc_auc_score(gt_mask, scores))
         except Exception:
             pass

@@ -1,0 +1,2928 @@
+Python version: Python 3.12.13
+Installing DGL and torchdata (submit-node safe)...
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pip in /home/moso00002/.local/lib/python3.12/site-packages (26.2)
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: dgl==2.1.0 in /home/moso00002/.local/lib/python3.12/site-packages (2.1.0)
+Requirement already satisfied: torchdata<0.8,>=0.7 in /home/moso00002/.local/lib/python3.12/site-packages (0.7.1)
+Requirement already satisfied: numpy>=1.14.0 in /home/moso00002/.local/lib/python3.12/site-packages (from dgl==2.1.0) (2.5.1)
+Requirement already satisfied: scipy>=1.1.0 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (1.16.3)
+Requirement already satisfied: networkx>=2.1 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (3.6.1)
+Requirement already satisfied: requests>=2.19.0 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (2.32.5)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (4.67.1)
+Requirement already satisfied: psutil>=5.8.0 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (7.2.1)
+Requirement already satisfied: urllib3>=1.25 in /usr/local/lib/python3.12/site-packages (from torchdata<0.8,>=0.7) (2.6.2)
+Requirement already satisfied: torch>=2 in /usr/local/lib/python3.12/site-packages (from torchdata<0.8,>=0.7) (2.9.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/site-packages (from requests>=2.19.0->dgl==2.1.0) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/site-packages (from requests>=2.19.0->dgl==2.1.0) (3.11)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.12/site-packages (from requests>=2.19.0->dgl==2.1.0) (2025.11.12)
+Requirement already satisfied: filelock in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.20.1)
+Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (4.15.0)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (80.9.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (1.14.0)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (2025.12.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (1.13.1.3)
+Requirement already satisfied: triton==3.5.1 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.5.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2->torchdata<0.8,>=0.7) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/site-packages (from jinja2->torch>=2->torchdata<0.8,>=0.7) (3.0.3)
+Running SUNNY-GNN Di-Halo Benzene...
+Loading data from: /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/multi_class_Zinc/zinc_di_halo_benzene_data/processed/data.pt
+Dataset size: 9000
+Node features: 10
+Edge features: 4
+Classes: 9
+CUDA detected but DGL CUDA backend unavailable ([12:39:55] /opt/dgl/src/runtime/c_runtime_api.cc:82: Check failed: allow_missing: Device API cuda is not enabled. Please install the cuda version of dgl.
+Stack trace:
+  [bt] (0) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dmlc::LogMessageFatal::~LogMessageFatal()+0x67) [0x7c5b36f621b7]
+  [bt] (1) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::DeviceAPIManager::GetAPI(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)+0x2a5) [0x7c5b373bae85]
+  [bt] (2) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::DeviceAPI::Get(DGLContext, bool)+0x1ea) [0x7c5b373b789a]
+  [bt] (3) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyFromTo(DGLArray*, DGLArray*)+0x180) [0x7c5b373cfd10]
+  [bt] (4) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xf9) [0x7c5b37405c89]
+  [bt] (5) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x1e7) [0x7c5b374f7e27]
+  [bt] (6) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xfa) [0x7c5b37411a0a]
+  [bt] (7) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(+0x6226d6) [0x7c5b374226d6]
+  [bt] (8) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(DGLFuncCall+0x4c) [0x7c5b373b9e2c]
+
+). Falling back to CPU.
+Using runtime device: cpu
+============================================================
+SEED 0
+============================================================
+Starting experiment: sunnygnn_gine_sum
+  train batch 0001 | loss=2.4100
+  train batch 0020 | loss=2.3065
+  train batch 0040 | loss=2.2942
+  train batch 0060 | loss=2.3161
+  train batch 0080 | loss=2.2986
+  train batch 0100 | loss=2.3155
+Epoch 001 | train_loss=2.3126 train_acc=0.1121 | val_loss=2.1949 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [901, 0, 0, 0, 0, 0, 0, 0, 0]
+  train batch 0001 | loss=2.2965
+  train batch 0020 | loss=2.0980
+  train batch 0040 | loss=1.8498
+  train batch 0060 | loss=1.8170
+  train batch 0080 | loss=1.7580
+  train batch 0100 | loss=1.6615
+  train batch 0001 | loss=1.4082
+  train batch 0020 | loss=1.3125
+  train batch 0040 | loss=1.3856
+  train batch 0060 | loss=1.2520
+  train batch 0080 | loss=1.3717
+  train batch 0100 | loss=1.2557
+  train batch 0001 | loss=1.3686
+  train batch 0020 | loss=1.2790
+  train batch 0040 | loss=1.2793
+  train batch 0060 | loss=1.4066
+  train batch 0080 | loss=1.2773
+  train batch 0100 | loss=1.2754
+  train batch 0001 | loss=1.2459
+  train batch 0020 | loss=1.2087
+  train batch 0040 | loss=1.2645
+  train batch 0060 | loss=1.2467
+  train batch 0080 | loss=1.2532
+  train batch 0100 | loss=1.2868
+  train batch 0001 | loss=1.2455
+  train batch 0020 | loss=1.2339
+  train batch 0040 | loss=1.2639
+  train batch 0060 | loss=1.2233
+  train batch 0080 | loss=1.2830
+  train batch 0100 | loss=1.2624
+  train batch 0001 | loss=1.2529
+  train batch 0020 | loss=1.2412
+  train batch 0040 | loss=1.2278
+  train batch 0060 | loss=1.1949
+  train batch 0080 | loss=1.2933
+  train batch 0100 | loss=1.2282
+  train batch 0001 | loss=1.2097
+  train batch 0020 | loss=1.3268
+  train batch 0040 | loss=1.2224
+  train batch 0060 | loss=1.2149
+  train batch 0080 | loss=1.2549
+  train batch 0100 | loss=1.2525
+  train batch 0001 | loss=1.2073
+  train batch 0020 | loss=1.2174
+  train batch 0040 | loss=1.3008
+  train batch 0060 | loss=1.2108
+  train batch 0080 | loss=1.2230
+  train batch 0100 | loss=1.3374
+  train batch 0001 | loss=1.2018
+  train batch 0020 | loss=1.2273
+  train batch 0040 | loss=1.2477
+  train batch 0060 | loss=1.2215
+  train batch 0080 | loss=1.3029
+  train batch 0100 | loss=1.1656
+Epoch 010 | train_loss=1.2404 train_acc=0.3295 | val_loss=1.1477 val_acc=0.3119 val_bal_acc=0.3122 val_macro_f1=0.1855 | lr=1.00e-03
+  val predicted-class counts: [211, 69, 20, 0, 300, 0, 1, 300, 0]
+  train batch 0001 | loss=1.2315
+  train batch 0020 | loss=1.2041
+  train batch 0040 | loss=1.2261
+  train batch 0060 | loss=1.2936
+  train batch 0080 | loss=1.2352
+  train batch 0100 | loss=1.2330
+  train batch 0001 | loss=1.2146
+  train batch 0020 | loss=1.2148
+  train batch 0040 | loss=1.2623
+  train batch 0060 | loss=1.2409
+  train batch 0080 | loss=1.2464
+  train batch 0100 | loss=1.3353
+  train batch 0001 | loss=1.1980
+  train batch 0020 | loss=1.2250
+  train batch 0040 | loss=1.2863
+  train batch 0060 | loss=1.2100
+  train batch 0080 | loss=1.2912
+  train batch 0100 | loss=1.2290
+  train batch 0001 | loss=1.2347
+  train batch 0020 | loss=1.2262
+  train batch 0040 | loss=1.2046
+  train batch 0060 | loss=1.2544
+  train batch 0080 | loss=1.2689
+  train batch 0100 | loss=1.2623
+  train batch 0001 | loss=1.2261
+  train batch 0020 | loss=1.2641
+  train batch 0040 | loss=1.1828
+  train batch 0060 | loss=1.2190
+  train batch 0080 | loss=1.2029
+  train batch 0100 | loss=1.2393
+  train batch 0001 | loss=1.2938
+  train batch 0020 | loss=1.3530
+  train batch 0040 | loss=1.1916
+  train batch 0060 | loss=1.2175
+  train batch 0080 | loss=1.2505
+  train batch 0100 | loss=1.2450
+  train batch 0001 | loss=1.2056
+  train batch 0020 | loss=1.2499
+  train batch 0040 | loss=1.1826
+  train batch 0060 | loss=1.2032
+  train batch 0080 | loss=1.2528
+  train batch 0100 | loss=1.2163
+  train batch 0001 | loss=1.2308
+  train batch 0020 | loss=1.2373
+  train batch 0040 | loss=1.1988
+  train batch 0060 | loss=1.2053
+  train batch 0080 | loss=1.2502
+  train batch 0100 | loss=1.2430
+  train batch 0001 | loss=1.2148
+  train batch 0020 | loss=1.2173
+  train batch 0040 | loss=1.2269
+  train batch 0060 | loss=1.2161
+  train batch 0080 | loss=1.1958
+  train batch 0100 | loss=1.2135
+  train batch 0001 | loss=1.2180
+  train batch 0020 | loss=1.2151
+  train batch 0040 | loss=1.2052
+  train batch 0060 | loss=1.2208
+  train batch 0080 | loss=1.2079
+  train batch 0100 | loss=1.2138
+Epoch 020 | train_loss=1.2278 train_acc=0.3270 | val_loss=1.1280 val_acc=0.3119 val_bal_acc=0.3122 val_macro_f1=0.1892 | lr=1.00e-03
+  val predicted-class counts: [206, 97, 2, 288, 2, 6, 3, 6, 291]
+  train batch 0001 | loss=1.2370
+  train batch 0020 | loss=1.2657
+  train batch 0040 | loss=1.2040
+  train batch 0060 | loss=1.2202
+  train batch 0080 | loss=1.2315
+  train batch 0100 | loss=1.2056
+  train batch 0001 | loss=1.2206
+  train batch 0020 | loss=1.2177
+  train batch 0040 | loss=1.2326
+  train batch 0060 | loss=1.2614
+  train batch 0080 | loss=1.1897
+  train batch 0100 | loss=1.2500
+  train batch 0001 | loss=1.2189
+  train batch 0020 | loss=1.2141
+  train batch 0040 | loss=1.2285
+  train batch 0060 | loss=1.1892
+  train batch 0080 | loss=1.2092
+  train batch 0100 | loss=1.2259
+  train batch 0001 | loss=1.2239
+  train batch 0020 | loss=1.2086
+  train batch 0040 | loss=1.2134
+  train batch 0060 | loss=1.2220
+  train batch 0080 | loss=1.2313
+  train batch 0100 | loss=1.1988
+  train batch 0001 | loss=1.2242
+  train batch 0020 | loss=1.2360
+  train batch 0040 | loss=1.2008
+  train batch 0060 | loss=1.2286
+  train batch 0080 | loss=1.2569
+  train batch 0100 | loss=1.2075
+  train batch 0001 | loss=1.2679
+  train batch 0020 | loss=1.2042
+  train batch 0040 | loss=1.2579
+  train batch 0060 | loss=1.2726
+  train batch 0080 | loss=1.2230
+  train batch 0100 | loss=1.2271
+  train batch 0001 | loss=1.2110
+  train batch 0020 | loss=1.2006
+  train batch 0040 | loss=1.2573
+  train batch 0060 | loss=1.2384
+  train batch 0080 | loss=1.2604
+  train batch 0100 | loss=1.2086
+  train batch 0001 | loss=1.2288
+  train batch 0020 | loss=1.1908
+  train batch 0040 | loss=1.2061
+  train batch 0060 | loss=1.2557
+  train batch 0080 | loss=1.2955
+  train batch 0100 | loss=1.2225
+  train batch 0001 | loss=1.2495
+  train batch 0020 | loss=1.2160
+  train batch 0040 | loss=1.2251
+  train batch 0060 | loss=1.1860
+  train batch 0080 | loss=1.2256
+  train batch 0100 | loss=1.2240
+  train batch 0001 | loss=1.1933
+  train batch 0020 | loss=1.2298
+  train batch 0040 | loss=1.1976
+  train batch 0060 | loss=1.2694
+  train batch 0080 | loss=1.2584
+  train batch 0100 | loss=1.2477
+Epoch 030 | train_loss=1.2397 train_acc=0.3207 | val_loss=1.1401 val_acc=0.3152 val_bal_acc=0.3148 val_macro_f1=0.2098 | lr=1.00e-03
+  val predicted-class counts: [296, 7, 4, 47, 32, 215, 265, 35, 0]
+  train batch 0001 | loss=1.2856
+  train batch 0020 | loss=1.2360
+  train batch 0040 | loss=1.2501
+  train batch 0060 | loss=1.2269
+  train batch 0080 | loss=1.2362
+  train batch 0100 | loss=1.2435
+  train batch 0001 | loss=1.2463
+  train batch 0020 | loss=1.2220
+  train batch 0040 | loss=1.2195
+  train batch 0060 | loss=1.2438
+  train batch 0080 | loss=1.2179
+  train batch 0100 | loss=1.2057
+  train batch 0001 | loss=1.2341
+  train batch 0020 | loss=1.2495
+  train batch 0040 | loss=1.1859
+  train batch 0060 | loss=1.2360
+  train batch 0080 | loss=1.2327
+  train batch 0100 | loss=1.2344
+  train batch 0001 | loss=1.2995
+  train batch 0020 | loss=1.1984
+  train batch 0040 | loss=1.2322
+  train batch 0060 | loss=1.2680
+  train batch 0080 | loss=1.2055
+  train batch 0100 | loss=1.1904
+  train batch 0001 | loss=1.2195
+  train batch 0020 | loss=1.2133
+  train batch 0040 | loss=1.2077
+  train batch 0060 | loss=1.2319
+  train batch 0080 | loss=1.2083
+  train batch 0100 | loss=1.2098
+  train batch 0001 | loss=1.2058
+  train batch 0020 | loss=1.2064
+  train batch 0040 | loss=1.2009
+  train batch 0060 | loss=1.2899
+  train batch 0080 | loss=1.3024
+  train batch 0100 | loss=1.1908
+  train batch 0001 | loss=1.2369
+  train batch 0020 | loss=1.2204
+  train batch 0040 | loss=1.1970
+  train batch 0060 | loss=1.2387
+  train batch 0080 | loss=1.2199
+  train batch 0100 | loss=1.1996
+  train batch 0001 | loss=1.2381
+  train batch 0020 | loss=1.2139
+  train batch 0040 | loss=1.1978
+  train batch 0060 | loss=1.2148
+  train batch 0080 | loss=1.2206
+  train batch 0100 | loss=1.2323
+  train batch 0001 | loss=1.2365
+  train batch 0020 | loss=1.1964
+  train batch 0040 | loss=1.2138
+  train batch 0060 | loss=1.2480
+  train batch 0080 | loss=1.2164
+  train batch 0100 | loss=1.2156
+  train batch 0001 | loss=1.2221
+  train batch 0020 | loss=1.1879
+  train batch 0040 | loss=1.2129
+  train batch 0060 | loss=1.1920
+  train batch 0080 | loss=1.2022
+  train batch 0100 | loss=1.2439
+Epoch 040 | train_loss=1.2200 train_acc=0.3263 | val_loss=1.1217 val_acc=0.3041 val_bal_acc=0.3044 val_macro_f1=0.1960 | lr=5.00e-04
+  val predicted-class counts: [232, 21, 50, 1, 279, 18, 13, 17, 270]
+  train batch 0001 | loss=1.2574
+  train batch 0020 | loss=1.2092
+  train batch 0040 | loss=1.2227
+  train batch 0060 | loss=1.2324
+  train batch 0080 | loss=1.1983
+  train batch 0100 | loss=1.1929
+  train batch 0001 | loss=1.2439
+  train batch 0020 | loss=1.2381
+  train batch 0040 | loss=1.2134
+  train batch 0060 | loss=1.2123
+  train batch 0080 | loss=1.1999
+  train batch 0100 | loss=1.2096
+  train batch 0001 | loss=1.2087
+  train batch 0020 | loss=1.2349
+  train batch 0040 | loss=1.2491
+  train batch 0060 | loss=1.2692
+  train batch 0080 | loss=1.1960
+  train batch 0100 | loss=1.2014
+  train batch 0001 | loss=1.2417
+  train batch 0020 | loss=1.2909
+  train batch 0040 | loss=1.2007
+  train batch 0060 | loss=1.2098
+  train batch 0080 | loss=1.2302
+  train batch 0100 | loss=1.2998
+  train batch 0001 | loss=1.2235
+  train batch 0020 | loss=1.2792
+  train batch 0040 | loss=1.2308
+  train batch 0060 | loss=1.2131
+  train batch 0080 | loss=1.2223
+  train batch 0100 | loss=1.2333
+  train batch 0001 | loss=1.1962
+  train batch 0020 | loss=1.2136
+  train batch 0040 | loss=1.2166
+  train batch 0060 | loss=1.2893
+  train batch 0080 | loss=1.2278
+  train batch 0100 | loss=1.2216
+  train batch 0001 | loss=1.2257
+  train batch 0020 | loss=1.1979
+  train batch 0040 | loss=1.2239
+  train batch 0060 | loss=1.2055
+  train batch 0080 | loss=1.2490
+  train batch 0100 | loss=1.2447
+  train batch 0001 | loss=1.2213
+  train batch 0020 | loss=1.1921
+  train batch 0040 | loss=1.2548
+  train batch 0060 | loss=1.2170
+  train batch 0080 | loss=1.2082
+  train batch 0100 | loss=1.1984
+  train batch 0001 | loss=1.1966
+  train batch 0020 | loss=1.2273
+  train batch 0040 | loss=1.2048
+  train batch 0060 | loss=1.1965
+  train batch 0080 | loss=1.2179
+  train batch 0100 | loss=1.2048
+  train batch 0001 | loss=1.2311
+  train batch 0020 | loss=1.2257
+  train batch 0040 | loss=1.2872
+  train batch 0060 | loss=1.1971
+  train batch 0080 | loss=1.2057
+  train batch 0100 | loss=1.2065
+Epoch 050 | train_loss=1.2157 train_acc=0.3280 | val_loss=1.1195 val_acc=0.2897 val_bal_acc=0.2896 val_macro_f1=0.2506 | lr=2.50e-04
+  val predicted-class counts: [19, 116, 169, 100, 46, 151, 222, 26, 52]
+  train batch 0001 | loss=1.2078
+  train batch 0020 | loss=1.2333
+  train batch 0040 | loss=1.2078
+  train batch 0060 | loss=1.1944
+  train batch 0080 | loss=1.2493
+  train batch 0100 | loss=1.1972
+  train batch 0001 | loss=1.2212
+  train batch 0020 | loss=1.2072
+  train batch 0040 | loss=1.2498
+  train batch 0060 | loss=1.2437
+  train batch 0080 | loss=1.2366
+  train batch 0100 | loss=1.2153
+  train batch 0001 | loss=1.1973
+  train batch 0020 | loss=1.2022
+  train batch 0040 | loss=1.2015
+  train batch 0060 | loss=1.2157
+  train batch 0080 | loss=1.1975
+  train batch 0100 | loss=1.2104
+  train batch 0001 | loss=1.2051
+  train batch 0020 | loss=1.1992
+  train batch 0040 | loss=1.2288
+  train batch 0060 | loss=1.1882
+  train batch 0080 | loss=1.2189
+  train batch 0100 | loss=1.2116
+  train batch 0001 | loss=1.2119
+  train batch 0020 | loss=1.2096
+  train batch 0040 | loss=1.2108
+  train batch 0060 | loss=1.2102
+  train batch 0080 | loss=1.2322
+  train batch 0100 | loss=1.2955
+  train batch 0001 | loss=1.1962
+  train batch 0020 | loss=1.2687
+  train batch 0040 | loss=1.2077
+  train batch 0060 | loss=1.1987
+  train batch 0080 | loss=1.1942
+  train batch 0100 | loss=1.2739
+  train batch 0001 | loss=1.2062
+  train batch 0020 | loss=1.2014
+  train batch 0040 | loss=1.2050
+  train batch 0060 | loss=1.1955
+  train batch 0080 | loss=1.2230
+  train batch 0100 | loss=1.1997
+  train batch 0001 | loss=1.2050
+  train batch 0020 | loss=1.1895
+  train batch 0040 | loss=1.2065
+  train batch 0060 | loss=1.2173
+  train batch 0080 | loss=1.2056
+  train batch 0100 | loss=1.2595
+  train batch 0001 | loss=1.2122
+  train batch 0020 | loss=1.2043
+  train batch 0040 | loss=1.2241
+  train batch 0060 | loss=1.2074
+  train batch 0080 | loss=1.2354
+  train batch 0100 | loss=1.1978
+  train batch 0001 | loss=1.2134
+  train batch 0020 | loss=1.2059
+  train batch 0040 | loss=1.2825
+  train batch 0060 | loss=1.2241
+  train batch 0080 | loss=1.2139
+  train batch 0100 | loss=1.2136
+Epoch 060 | train_loss=1.2139 train_acc=0.3306 | val_loss=1.1206 val_acc=0.2797 val_bal_acc=0.2799 val_macro_f1=0.2018 | lr=2.50e-04
+  val predicted-class counts: [238, 14, 46, 227, 4, 72, 0, 91, 209]
+  train batch 0001 | loss=1.2641
+  train batch 0020 | loss=1.2118
+  train batch 0040 | loss=1.1967
+  train batch 0060 | loss=1.2182
+  train batch 0080 | loss=1.2001
+  train batch 0100 | loss=1.2046
+  train batch 0001 | loss=1.2012
+  train batch 0020 | loss=1.2009
+  train batch 0040 | loss=1.1950
+  train batch 0060 | loss=1.1945
+  train batch 0080 | loss=1.1887
+  train batch 0100 | loss=1.2133
+  train batch 0001 | loss=1.1900
+  train batch 0020 | loss=1.2314
+  train batch 0040 | loss=1.2166
+  train batch 0060 | loss=1.2128
+  train batch 0080 | loss=1.2043
+  train batch 0100 | loss=1.2156
+  train batch 0001 | loss=1.2103
+  train batch 0020 | loss=1.2007
+  train batch 0040 | loss=1.2169
+  train batch 0060 | loss=1.2416
+  train batch 0080 | loss=1.1903
+  train batch 0100 | loss=1.2480
+  train batch 0001 | loss=1.2004
+  train batch 0020 | loss=1.2090
+  train batch 0040 | loss=1.2531
+  train batch 0060 | loss=1.1994
+  train batch 0080 | loss=1.2111
+  train batch 0100 | loss=1.2150
+  train batch 0001 | loss=1.2034
+  train batch 0020 | loss=1.2057
+  train batch 0040 | loss=1.1925
+  train batch 0060 | loss=1.1948
+  train batch 0080 | loss=1.2251
+  train batch 0100 | loss=1.2440
+  train batch 0001 | loss=1.2269
+  train batch 0020 | loss=1.2062
+  train batch 0040 | loss=1.2202
+  train batch 0060 | loss=1.2098
+  train batch 0080 | loss=1.2285
+  train batch 0100 | loss=1.2405
+  train batch 0001 | loss=1.2087
+  train batch 0020 | loss=1.2009
+  train batch 0040 | loss=1.2154
+  train batch 0060 | loss=1.2000
+  train batch 0080 | loss=1.1869
+  train batch 0100 | loss=1.2044
+  train batch 0001 | loss=1.1968
+  train batch 0020 | loss=1.2052
+  train batch 0040 | loss=1.2204
+  train batch 0060 | loss=1.2574
+  train batch 0080 | loss=1.2109
+  train batch 0100 | loss=1.2601
+  train batch 0001 | loss=1.2362
+  train batch 0020 | loss=1.2122
+  train batch 0040 | loss=1.2202
+  train batch 0060 | loss=1.2037
+  train batch 0080 | loss=1.2111
+  train batch 0100 | loss=1.2016
+Epoch 070 | train_loss=1.2121 train_acc=0.3316 | val_loss=1.1203 val_acc=0.2852 val_bal_acc=0.2853 val_macro_f1=0.2306 | lr=1.25e-04
+  val predicted-class counts: [217, 39, 48, 40, 150, 107, 13, 35, 252]
+  train batch 0001 | loss=1.2405
+  train batch 0020 | loss=1.2283
+  train batch 0040 | loss=1.1970
+  train batch 0060 | loss=1.1973
+  train batch 0080 | loss=1.2265
+  train batch 0100 | loss=1.1829
+  train batch 0001 | loss=1.2085
+  train batch 0020 | loss=1.2295
+  train batch 0040 | loss=1.1927
+  train batch 0060 | loss=1.2384
+  train batch 0080 | loss=1.1957
+  train batch 0100 | loss=1.2387
+  train batch 0001 | loss=1.2215
+  train batch 0020 | loss=1.2053
+  train batch 0040 | loss=1.2286
+  train batch 0060 | loss=1.2557
+  train batch 0080 | loss=1.2077
+  train batch 0100 | loss=1.1953
+  train batch 0001 | loss=1.1955
+  train batch 0020 | loss=1.2286
+  train batch 0040 | loss=1.2056
+  train batch 0060 | loss=1.2206
+  train batch 0080 | loss=1.2464
+  train batch 0100 | loss=1.2043
+  train batch 0001 | loss=1.2141
+  train batch 0020 | loss=1.2403
+  train batch 0040 | loss=1.2037
+  train batch 0060 | loss=1.1974
+  train batch 0080 | loss=1.2058
+  train batch 0100 | loss=1.2147
+Early stopping at epoch 75 (best_epoch=50, best_val_loss=1.1195)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_sum
+Test Acc            : 0.3289
+Test Balanced Acc   : 0.3289
+Test Macro F1       : 0.2847
+Test AUROC          : 0.8690
+Test class counts   : [14, 136, 158, 113, 38, 139, 216, 23, 63]
+Test Jaccard (node) : 0.2812
+Test AUROC (node)   : 0.2780
+Test Jaccard (edge) : 0.0589
+Test AUROC (edge)   : 0.4207
+--------------------------
+
+Starting experiment: sunnygnn_gine_mean
+  train batch 0001 | loss=2.3217
+  train batch 0020 | loss=2.3069
+  train batch 0040 | loss=2.3050
+  train batch 0060 | loss=2.3032
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3003
+Epoch 001 | train_loss=2.3047 train_acc=0.1058 | val_loss=2.1973 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [0, 0, 0, 0, 0, 0, 0, 901, 0]
+  train batch 0001 | loss=2.3004
+  train batch 0020 | loss=2.3052
+  train batch 0040 | loss=2.2999
+  train batch 0060 | loss=2.3019
+  train batch 0080 | loss=2.3045
+  train batch 0100 | loss=2.3051
+  train batch 0001 | loss=2.3040
+  train batch 0020 | loss=2.3019
+  train batch 0040 | loss=2.3013
+  train batch 0060 | loss=2.3001
+  train batch 0080 | loss=2.3002
+  train batch 0100 | loss=2.3013
+  train batch 0001 | loss=2.3035
+  train batch 0020 | loss=2.2959
+  train batch 0040 | loss=2.3012
+  train batch 0060 | loss=2.3006
+  train batch 0080 | loss=2.3022
+  train batch 0100 | loss=2.3043
+  train batch 0001 | loss=2.3001
+  train batch 0020 | loss=2.3030
+  train batch 0040 | loss=2.3036
+  train batch 0060 | loss=2.2994
+  train batch 0080 | loss=2.3039
+  train batch 0100 | loss=2.3017
+  train batch 0001 | loss=2.3007
+  train batch 0020 | loss=2.3023
+  train batch 0040 | loss=2.3025
+  train batch 0060 | loss=2.3012
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3017
+  train batch 0001 | loss=2.3029
+  train batch 0020 | loss=2.3023
+  train batch 0040 | loss=2.3022
+  train batch 0060 | loss=2.3040
+  train batch 0080 | loss=2.3090
+  train batch 0100 | loss=2.3067
+  train batch 0001 | loss=2.3021
+  train batch 0020 | loss=2.3033
+  train batch 0040 | loss=2.3014
+  train batch 0060 | loss=2.3074
+  train batch 0080 | loss=2.3001
+  train batch 0100 | loss=2.3023
+  train batch 0001 | loss=2.3036
+  train batch 0020 | loss=2.3015
+  train batch 0040 | loss=2.3014
+  train batch 0060 | loss=2.3029
+  train batch 0080 | loss=2.3021
+  train batch 0100 | loss=2.3005
+  train batch 0001 | loss=2.3014
+  train batch 0020 | loss=2.3017
+  train batch 0040 | loss=2.3022
+  train batch 0060 | loss=2.3040
+  train batch 0080 | loss=2.3017
+  train batch 0100 | loss=2.3023
+Epoch 010 | train_loss=2.3021 train_acc=0.1058 | val_loss=2.1972 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [0, 0, 0, 0, 0, 0, 0, 901, 0]
+  train batch 0001 | loss=2.3011
+  train batch 0020 | loss=2.3009
+  train batch 0040 | loss=2.3012
+  train batch 0060 | loss=2.3009
+  train batch 0080 | loss=2.3009
+  train batch 0100 | loss=2.3017
+  train batch 0001 | loss=2.3005
+  train batch 0020 | loss=2.3003
+  train batch 0040 | loss=2.3015
+  train batch 0060 | loss=2.3008
+  train batch 0080 | loss=2.3020
+  train batch 0100 | loss=2.3027
+  train batch 0001 | loss=2.3009
+  train batch 0020 | loss=2.2998
+  train batch 0040 | loss=2.3007
+  train batch 0060 | loss=2.3025
+  train batch 0080 | loss=2.3003
+  train batch 0100 | loss=2.3018
+  train batch 0001 | loss=2.3017
+  train batch 0020 | loss=2.3020
+  train batch 0040 | loss=2.3022
+  train batch 0060 | loss=2.3017
+  train batch 0080 | loss=2.3017
+  train batch 0100 | loss=2.3017
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.3021
+  train batch 0040 | loss=2.3016
+  train batch 0060 | loss=2.3020
+  train batch 0080 | loss=2.3016
+  train batch 0100 | loss=2.3019
+  train batch 0001 | loss=2.3018
+  train batch 0020 | loss=2.3015
+  train batch 0040 | loss=2.3019
+  train batch 0060 | loss=2.3017
+  train batch 0080 | loss=2.3019
+  train batch 0100 | loss=2.3030
+  train batch 0001 | loss=2.3023
+  train batch 0020 | loss=2.3034
+  train batch 0040 | loss=2.3037
+  train batch 0060 | loss=2.3024
+  train batch 0080 | loss=2.3015
+  train batch 0100 | loss=2.3022
+  train batch 0001 | loss=2.3023
+  train batch 0020 | loss=2.3016
+  train batch 0040 | loss=2.3014
+  train batch 0060 | loss=2.3032
+  train batch 0080 | loss=2.3021
+  train batch 0100 | loss=2.3012
+  train batch 0001 | loss=2.3019
+  train batch 0020 | loss=2.3023
+  train batch 0040 | loss=2.3025
+  train batch 0060 | loss=2.3019
+  train batch 0080 | loss=2.3022
+  train batch 0100 | loss=2.3030
+  train batch 0001 | loss=2.3019
+  train batch 0020 | loss=2.3019
+  train batch 0040 | loss=2.3023
+  train batch 0060 | loss=2.3022
+  train batch 0080 | loss=2.3018
+  train batch 0100 | loss=2.3017
+Epoch 020 | train_loss=2.3020 train_acc=0.1039 | val_loss=2.1972 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=5.00e-04
+  val predicted-class counts: [0, 0, 0, 0, 0, 0, 901, 0, 0]
+  train batch 0001 | loss=2.3017
+  train batch 0020 | loss=2.3012
+  train batch 0040 | loss=2.3019
+  train batch 0060 | loss=2.3023
+  train batch 0080 | loss=2.3017
+  train batch 0100 | loss=2.3018
+  train batch 0001 | loss=2.3022
+  train batch 0020 | loss=2.3025
+  train batch 0040 | loss=2.3014
+  train batch 0060 | loss=2.3030
+  train batch 0080 | loss=2.3026
+  train batch 0100 | loss=2.3026
+  train batch 0001 | loss=2.3022
+  train batch 0020 | loss=2.3024
+  train batch 0040 | loss=2.3025
+  train batch 0060 | loss=2.3025
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3015
+  train batch 0001 | loss=2.3020
+  train batch 0020 | loss=2.3022
+  train batch 0040 | loss=2.3015
+  train batch 0060 | loss=2.3013
+  train batch 0080 | loss=2.3018
+  train batch 0100 | loss=2.3014
+  train batch 0001 | loss=2.3015
+  train batch 0020 | loss=2.3012
+  train batch 0040 | loss=2.3018
+  train batch 0060 | loss=2.3011
+  train batch 0080 | loss=2.3016
+  train batch 0100 | loss=2.3007
+  train batch 0001 | loss=2.3018
+  train batch 0020 | loss=2.3015
+  train batch 0040 | loss=2.3019
+  train batch 0060 | loss=2.3013
+  train batch 0080 | loss=2.3020
+  train batch 0100 | loss=2.3010
+Early stopping at epoch 26 (best_epoch=1, best_val_loss=2.1973)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_mean
+Test Acc            : 0.1111
+Test Balanced Acc   : 0.1111
+Test Macro F1       : 0.0222
+Test AUROC          : 0.5125
+Test class counts   : [0, 0, 0, 0, 0, 0, 0, 900, 0]
+Test Jaccard (node) : 0.2093
+Test AUROC (node)   : 0.4010
+Test Jaccard (edge) : 0.1208
+Test AUROC (edge)   : 0.3400
+--------------------------
+
+Starting experiment: sunnygnn_gine_max
+  train batch 0001 | loss=2.3000
+  train batch 0020 | loss=2.3010
+  train batch 0040 | loss=2.3072
+  train batch 0060 | loss=2.2308
+  train batch 0080 | loss=2.0786
+  train batch 0100 | loss=1.8494
+Epoch 001 | train_loss=2.1613 train_acc=0.1503 | val_loss=1.8005 val_acc=0.2031 val_bal_acc=0.2025 val_macro_f1=0.0925 | lr=1.00e-03
+  val predicted-class counts: [598, 0, 59, 2, 0, 236, 5, 1, 0]
+  train batch 0001 | loss=1.9171
+  train batch 0020 | loss=1.7733
+  train batch 0040 | loss=1.7866
+  train batch 0060 | loss=1.8394
+  train batch 0080 | loss=1.7577
+  train batch 0100 | loss=1.4953
+  train batch 0001 | loss=1.5882
+  train batch 0020 | loss=1.4796
+  train batch 0040 | loss=1.3783
+  train batch 0060 | loss=1.4493
+  train batch 0080 | loss=1.3419
+  train batch 0100 | loss=1.3230
+  train batch 0001 | loss=1.4654
+  train batch 0020 | loss=1.5545
+  train batch 0040 | loss=1.3737
+  train batch 0060 | loss=1.4221
+  train batch 0080 | loss=1.4397
+  train batch 0100 | loss=1.3485
+  train batch 0001 | loss=1.4202
+  train batch 0020 | loss=1.5193
+  train batch 0040 | loss=1.3662
+  train batch 0060 | loss=1.4072
+  train batch 0080 | loss=1.2528
+  train batch 0100 | loss=1.1687
+  train batch 0001 | loss=1.4641
+  train batch 0020 | loss=1.0516
+  train batch 0040 | loss=1.1673
+  train batch 0060 | loss=1.4928
+  train batch 0080 | loss=1.0806
+  train batch 0100 | loss=1.0866
+  train batch 0001 | loss=0.9775
+  train batch 0020 | loss=0.9885
+  train batch 0040 | loss=0.9698
+  train batch 0060 | loss=0.6781
+  train batch 0080 | loss=0.2084
+  train batch 0100 | loss=0.1643
+  train batch 0001 | loss=0.1164
+  train batch 0020 | loss=0.1318
+  train batch 0040 | loss=0.1097
+  train batch 0060 | loss=0.0983
+  train batch 0080 | loss=0.0958
+  train batch 0100 | loss=0.0967
+  train batch 0001 | loss=0.0952
+  train batch 0020 | loss=0.0968
+  train batch 0040 | loss=0.0950
+  train batch 0060 | loss=0.0949
+  train batch 0080 | loss=0.0947
+  train batch 0100 | loss=0.0961
+  train batch 0001 | loss=0.0966
+  train batch 0020 | loss=0.0951
+  train batch 0040 | loss=0.0940
+  train batch 0060 | loss=0.0947
+  train batch 0080 | loss=0.0936
+  train batch 0100 | loss=0.0948
+Epoch 010 | train_loss=0.0947 train_acc=1.0000 | val_loss=0.0069 val_acc=0.9989 val_bal_acc=0.9989 val_macro_f1=0.9989 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 99, 100, 100, 101, 100, 100, 101]
+  train batch 0001 | loss=0.0955
+  train batch 0020 | loss=0.0939
+  train batch 0040 | loss=0.0949
+  train batch 0060 | loss=0.0951
+  train batch 0080 | loss=0.0937
+  train batch 0100 | loss=0.0943
+  train batch 0001 | loss=0.0946
+  train batch 0020 | loss=0.0945
+  train batch 0040 | loss=0.0942
+  train batch 0060 | loss=0.0934
+  train batch 0080 | loss=0.0938
+  train batch 0100 | loss=0.0937
+  train batch 0001 | loss=0.0921
+  train batch 0020 | loss=0.0951
+  train batch 0040 | loss=0.0947
+  train batch 0060 | loss=0.0937
+  train batch 0080 | loss=0.0940
+  train batch 0100 | loss=0.0952
+  train batch 0001 | loss=0.0956
+  train batch 0020 | loss=0.0949
+  train batch 0040 | loss=0.0958
+  train batch 0060 | loss=0.0943
+  train batch 0080 | loss=0.0940
+  train batch 0100 | loss=0.0938
+  train batch 0001 | loss=0.0947
+  train batch 0020 | loss=0.0946
+  train batch 0040 | loss=0.0945
+  train batch 0060 | loss=0.0934
+  train batch 0080 | loss=0.0942
+  train batch 0100 | loss=0.0948
+  train batch 0001 | loss=0.0947
+  train batch 0020 | loss=0.0943
+  train batch 0040 | loss=0.0953
+  train batch 0060 | loss=0.0947
+  train batch 0080 | loss=0.0957
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0938
+  train batch 0020 | loss=0.0954
+  train batch 0040 | loss=0.0944
+  train batch 0060 | loss=0.0955
+  train batch 0080 | loss=0.0960
+  train batch 0100 | loss=0.0953
+  train batch 0001 | loss=0.0944
+  train batch 0020 | loss=0.0943
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0940
+  train batch 0080 | loss=0.0945
+  train batch 0100 | loss=0.0948
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0933
+  train batch 0040 | loss=0.0958
+  train batch 0060 | loss=0.0935
+  train batch 0080 | loss=0.0940
+  train batch 0100 | loss=0.0941
+  train batch 0001 | loss=0.0948
+  train batch 0020 | loss=0.0942
+  train batch 0040 | loss=0.0933
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0950
+  train batch 0100 | loss=0.0939
+Epoch 020 | train_loss=0.0941 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0932
+  train batch 0020 | loss=0.0936
+  train batch 0040 | loss=0.0936
+  train batch 0060 | loss=0.0936
+  train batch 0080 | loss=0.0949
+  train batch 0100 | loss=0.0941
+  train batch 0001 | loss=0.0942
+  train batch 0020 | loss=0.0938
+  train batch 0040 | loss=0.0933
+  train batch 0060 | loss=0.0949
+  train batch 0080 | loss=0.0935
+  train batch 0100 | loss=0.0934
+  train batch 0001 | loss=0.0943
+  train batch 0020 | loss=0.0935
+  train batch 0040 | loss=0.0937
+  train batch 0060 | loss=0.0973
+  train batch 0080 | loss=0.1177
+  train batch 0100 | loss=1.1611
+  train batch 0001 | loss=0.1338
+  train batch 0020 | loss=0.0949
+  train batch 0040 | loss=0.0958
+  train batch 0060 | loss=0.0939
+  train batch 0080 | loss=0.0937
+  train batch 0100 | loss=0.0942
+  train batch 0001 | loss=0.0942
+  train batch 0020 | loss=0.0948
+  train batch 0040 | loss=0.0938
+  train batch 0060 | loss=0.0930
+  train batch 0080 | loss=0.0943
+  train batch 0100 | loss=0.0942
+  train batch 0001 | loss=0.0948
+  train batch 0020 | loss=0.0950
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0941
+  train batch 0080 | loss=0.0931
+  train batch 0100 | loss=0.0931
+  train batch 0001 | loss=0.0938
+  train batch 0020 | loss=0.0929
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0930
+  train batch 0080 | loss=0.0928
+  train batch 0100 | loss=0.0954
+  train batch 0001 | loss=0.0944
+  train batch 0020 | loss=0.0945
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0930
+  train batch 0080 | loss=0.0941
+  train batch 0100 | loss=0.0947
+  train batch 0001 | loss=0.0928
+  train batch 0020 | loss=0.0938
+  train batch 0040 | loss=0.0936
+  train batch 0060 | loss=0.0941
+  train batch 0080 | loss=0.0935
+  train batch 0100 | loss=0.0929
+  train batch 0001 | loss=0.0932
+  train batch 0020 | loss=0.0938
+  train batch 0040 | loss=0.0934
+  train batch 0060 | loss=0.0932
+  train batch 0080 | loss=0.0943
+  train batch 0100 | loss=0.0942
+Epoch 030 | train_loss=0.0933 train_acc=1.0000 | val_loss=0.0032 val_acc=0.9989 val_bal_acc=0.9989 val_macro_f1=0.9989 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 99, 100, 100, 101, 100, 100, 101]
+  train batch 0001 | loss=0.0926
+  train batch 0020 | loss=0.0933
+  train batch 0040 | loss=0.0937
+  train batch 0060 | loss=0.0928
+  train batch 0080 | loss=0.0933
+  train batch 0100 | loss=0.0929
+  train batch 0001 | loss=0.0935
+  train batch 0020 | loss=0.0932
+  train batch 0040 | loss=0.0921
+  train batch 0060 | loss=0.0944
+  train batch 0080 | loss=0.0922
+  train batch 0100 | loss=0.0932
+  train batch 0001 | loss=0.0925
+  train batch 0020 | loss=0.0938
+  train batch 0040 | loss=0.0924
+  train batch 0060 | loss=0.0922
+  train batch 0080 | loss=0.0938
+  train batch 0100 | loss=0.0931
+  train batch 0001 | loss=0.0930
+  train batch 0020 | loss=0.0935
+  train batch 0040 | loss=0.0944
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0930
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0939
+  train batch 0020 | loss=0.0926
+  train batch 0040 | loss=0.0932
+  train batch 0060 | loss=0.0929
+  train batch 0080 | loss=0.0943
+  train batch 0100 | loss=0.0924
+  train batch 0001 | loss=0.0937
+  train batch 0020 | loss=0.0929
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0934
+  train batch 0080 | loss=0.0914
+  train batch 0100 | loss=0.0947
+  train batch 0001 | loss=0.0930
+  train batch 0020 | loss=0.0928
+  train batch 0040 | loss=0.0946
+  train batch 0060 | loss=0.0937
+  train batch 0080 | loss=0.0936
+  train batch 0100 | loss=0.0931
+  train batch 0001 | loss=0.0946
+  train batch 0020 | loss=0.0939
+  train batch 0040 | loss=0.0924
+  train batch 0060 | loss=0.0925
+  train batch 0080 | loss=0.0947
+  train batch 0100 | loss=0.0937
+  train batch 0001 | loss=0.0927
+  train batch 0020 | loss=0.0945
+  train batch 0040 | loss=0.0934
+  train batch 0060 | loss=0.0941
+  train batch 0080 | loss=0.0932
+  train batch 0100 | loss=0.0926
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0934
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0930
+  train batch 0100 | loss=0.0941
+Epoch 040 | train_loss=0.0932 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=5.00e-04
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0935
+  train batch 0040 | loss=0.0926
+  train batch 0060 | loss=0.0936
+  train batch 0080 | loss=0.0938
+  train batch 0100 | loss=0.0933
+  train batch 0001 | loss=0.0944
+  train batch 0020 | loss=0.0924
+  train batch 0040 | loss=0.0932
+  train batch 0060 | loss=0.0936
+  train batch 0080 | loss=0.0945
+  train batch 0100 | loss=0.0931
+  train batch 0001 | loss=0.0938
+  train batch 0020 | loss=0.0938
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0938
+  train batch 0080 | loss=0.0934
+  train batch 0100 | loss=0.0939
+  train batch 0001 | loss=0.0938
+  train batch 0020 | loss=0.0930
+  train batch 0040 | loss=0.0933
+  train batch 0060 | loss=0.0935
+  train batch 0080 | loss=0.0939
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0929
+  train batch 0020 | loss=0.0939
+  train batch 0040 | loss=0.0942
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0930
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0928
+  train batch 0040 | loss=0.0926
+  train batch 0060 | loss=0.0930
+  train batch 0080 | loss=0.0923
+  train batch 0100 | loss=0.0938
+  train batch 0001 | loss=0.0919
+  train batch 0020 | loss=0.1107
+  train batch 0040 | loss=0.0941
+  train batch 0060 | loss=0.1000
+  train batch 0080 | loss=0.0937
+  train batch 0100 | loss=0.0945
+  train batch 0001 | loss=0.0946
+  train batch 0020 | loss=0.0931
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0924
+  train batch 0080 | loss=0.0947
+  train batch 0100 | loss=0.0924
+  train batch 0001 | loss=0.0939
+  train batch 0020 | loss=0.0925
+  train batch 0040 | loss=0.0925
+  train batch 0060 | loss=0.0928
+  train batch 0080 | loss=0.0931
+  train batch 0100 | loss=0.0930
+  train batch 0001 | loss=0.0924
+  train batch 0020 | loss=0.0934
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0923
+  train batch 0080 | loss=0.0926
+  train batch 0100 | loss=0.0926
+Epoch 050 | train_loss=0.0928 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=5.00e-04
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0927
+  train batch 0020 | loss=0.0932
+  train batch 0040 | loss=0.0938
+  train batch 0060 | loss=0.0929
+  train batch 0080 | loss=0.0932
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0924
+  train batch 0020 | loss=0.0924
+  train batch 0040 | loss=0.0930
+  train batch 0060 | loss=0.0925
+  train batch 0080 | loss=0.0921
+  train batch 0100 | loss=0.0931
+  train batch 0001 | loss=0.0935
+  train batch 0020 | loss=0.0929
+  train batch 0040 | loss=0.0929
+  train batch 0060 | loss=0.0947
+  train batch 0080 | loss=0.0918
+  train batch 0100 | loss=0.0926
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0934
+  train batch 0040 | loss=0.0944
+  train batch 0060 | loss=0.0929
+  train batch 0080 | loss=0.0929
+  train batch 0100 | loss=0.0935
+  train batch 0001 | loss=0.0929
+  train batch 0020 | loss=0.0926
+  train batch 0040 | loss=0.0928
+  train batch 0060 | loss=0.0936
+  train batch 0080 | loss=0.0916
+  train batch 0100 | loss=0.0915
+  train batch 0001 | loss=0.0926
+  train batch 0020 | loss=0.0920
+  train batch 0040 | loss=0.0927
+  train batch 0060 | loss=0.0917
+  train batch 0080 | loss=0.0935
+  train batch 0100 | loss=0.0918
+  train batch 0001 | loss=0.0922
+  train batch 0020 | loss=0.0935
+  train batch 0040 | loss=0.0930
+  train batch 0060 | loss=0.0933
+  train batch 0080 | loss=0.0943
+  train batch 0100 | loss=0.0913
+  train batch 0001 | loss=0.0922
+  train batch 0020 | loss=0.0926
+  train batch 0040 | loss=0.0930
+  train batch 0060 | loss=0.0924
+  train batch 0080 | loss=0.0921
+  train batch 0100 | loss=0.0913
+  train batch 0001 | loss=0.0923
+  train batch 0020 | loss=0.0927
+  train batch 0040 | loss=0.0926
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0923
+  train batch 0100 | loss=0.0927
+  train batch 0001 | loss=0.0933
+  train batch 0020 | loss=0.0928
+  train batch 0040 | loss=0.0928
+  train batch 0060 | loss=0.0934
+  train batch 0080 | loss=0.0933
+  train batch 0100 | loss=0.0941
+Epoch 060 | train_loss=0.0927 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=2.50e-04
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0933
+  train batch 0020 | loss=0.0951
+  train batch 0040 | loss=0.0932
+  train batch 0060 | loss=0.0954
+  train batch 0080 | loss=0.0939
+  train batch 0100 | loss=0.0922
+  train batch 0001 | loss=0.0929
+  train batch 0020 | loss=0.0926
+  train batch 0040 | loss=0.0925
+  train batch 0060 | loss=0.0923
+  train batch 0080 | loss=0.0921
+  train batch 0100 | loss=0.0931
+Early stopping at epoch 62 (best_epoch=37, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_max
+Test Acc            : 1.0000
+Test Balanced Acc   : 1.0000
+Test Macro F1       : 1.0000
+Test AUROC          : 1.0000
+Test class counts   : [100, 100, 100, 100, 100, 100, 100, 100, 100]
+Test Jaccard (node) : 0.9911
+Test AUROC (node)   : 0.5273
+Test Jaccard (edge) : 0.7662
+Test AUROC (edge)   : 0.5535
+--------------------------
+
+============================================================
+SEED 1
+============================================================
+Starting experiment: sunnygnn_gine_sum
+  train batch 0001 | loss=2.4042
+  train batch 0020 | loss=2.3114
+  train batch 0040 | loss=2.3311
+  train batch 0060 | loss=2.3155
+  train batch 0080 | loss=2.3116
+  train batch 0100 | loss=2.2715
+Epoch 001 | train_loss=2.2874 train_acc=0.1253 | val_loss=1.7072 val_acc=0.2164 val_bal_acc=0.2167 val_macro_f1=0.0963 | lr=1.00e-03
+  val predicted-class counts: [0, 633, 0, 0, 258, 0, 0, 0, 10]
+  train batch 0001 | loss=1.7352
+  train batch 0020 | loss=1.3182
+  train batch 0040 | loss=1.3276
+  train batch 0060 | loss=1.3124
+  train batch 0080 | loss=1.3297
+  train batch 0100 | loss=1.2818
+  train batch 0001 | loss=1.2613
+  train batch 0020 | loss=1.2942
+  train batch 0040 | loss=1.2801
+  train batch 0060 | loss=1.3057
+  train batch 0080 | loss=1.2406
+  train batch 0100 | loss=1.2206
+  train batch 0001 | loss=1.3052
+  train batch 0020 | loss=1.2358
+  train batch 0040 | loss=1.3467
+  train batch 0060 | loss=1.2986
+  train batch 0080 | loss=1.2593
+  train batch 0100 | loss=1.2403
+  train batch 0001 | loss=1.2267
+  train batch 0020 | loss=1.2190
+  train batch 0040 | loss=1.2586
+  train batch 0060 | loss=1.2378
+  train batch 0080 | loss=1.2168
+  train batch 0100 | loss=1.3239
+  train batch 0001 | loss=1.2437
+  train batch 0020 | loss=1.2177
+  train batch 0040 | loss=1.2217
+  train batch 0060 | loss=1.2658
+  train batch 0080 | loss=1.2146
+  train batch 0100 | loss=1.2245
+  train batch 0001 | loss=1.2387
+  train batch 0020 | loss=1.2703
+  train batch 0040 | loss=1.2497
+  train batch 0060 | loss=1.3346
+  train batch 0080 | loss=1.2509
+  train batch 0100 | loss=1.2364
+  train batch 0001 | loss=1.2178
+  train batch 0020 | loss=1.2127
+  train batch 0040 | loss=1.3411
+  train batch 0060 | loss=1.2923
+  train batch 0080 | loss=1.1995
+  train batch 0100 | loss=1.2452
+  train batch 0001 | loss=1.2304
+  train batch 0020 | loss=1.3038
+  train batch 0040 | loss=1.2536
+  train batch 0060 | loss=1.2133
+  train batch 0080 | loss=1.2455
+  train batch 0100 | loss=1.2267
+  train batch 0001 | loss=1.2109
+  train batch 0020 | loss=1.1989
+  train batch 0040 | loss=1.2629
+  train batch 0060 | loss=1.2683
+  train batch 0080 | loss=1.2642
+  train batch 0100 | loss=1.2296
+Epoch 010 | train_loss=1.2362 train_acc=0.3245 | val_loss=1.1604 val_acc=0.3163 val_bal_acc=0.3166 val_macro_f1=0.2029 | lr=1.00e-03
+  val predicted-class counts: [1, 281, 31, 0, 249, 29, 8, 250, 52]
+  train batch 0001 | loss=1.2113
+  train batch 0020 | loss=1.2171
+  train batch 0040 | loss=1.3128
+  train batch 0060 | loss=1.2332
+  train batch 0080 | loss=1.2927
+  train batch 0100 | loss=1.2314
+  train batch 0001 | loss=1.2612
+  train batch 0020 | loss=1.2155
+  train batch 0040 | loss=1.2059
+  train batch 0060 | loss=1.2694
+  train batch 0080 | loss=1.2256
+  train batch 0100 | loss=1.2115
+  train batch 0001 | loss=1.2433
+  train batch 0020 | loss=1.2468
+  train batch 0040 | loss=1.2325
+  train batch 0060 | loss=1.2456
+  train batch 0080 | loss=1.2645
+  train batch 0100 | loss=1.2048
+  train batch 0001 | loss=1.2273
+  train batch 0020 | loss=1.2667
+  train batch 0040 | loss=1.2446
+  train batch 0060 | loss=1.2093
+  train batch 0080 | loss=1.2336
+  train batch 0100 | loss=1.2240
+  train batch 0001 | loss=1.1969
+  train batch 0020 | loss=1.1962
+  train batch 0040 | loss=1.2337
+  train batch 0060 | loss=1.1927
+  train batch 0080 | loss=1.2648
+  train batch 0100 | loss=1.2245
+  train batch 0001 | loss=1.2270
+  train batch 0020 | loss=1.2581
+  train batch 0040 | loss=1.2195
+  train batch 0060 | loss=1.2691
+  train batch 0080 | loss=1.2386
+  train batch 0100 | loss=1.2513
+  train batch 0001 | loss=1.2100
+  train batch 0020 | loss=1.2614
+  train batch 0040 | loss=1.2390
+  train batch 0060 | loss=1.2332
+  train batch 0080 | loss=1.2079
+  train batch 0100 | loss=1.3017
+  train batch 0001 | loss=1.2782
+  train batch 0020 | loss=1.1960
+  train batch 0040 | loss=1.2586
+  train batch 0060 | loss=1.1913
+  train batch 0080 | loss=1.2561
+  train batch 0100 | loss=1.2084
+  train batch 0001 | loss=1.1933
+  train batch 0020 | loss=1.2149
+  train batch 0040 | loss=1.2005
+  train batch 0060 | loss=1.1893
+  train batch 0080 | loss=1.3261
+  train batch 0100 | loss=1.2275
+  train batch 0001 | loss=1.2115
+  train batch 0020 | loss=1.2257
+  train batch 0040 | loss=1.2230
+  train batch 0060 | loss=1.2394
+  train batch 0080 | loss=1.2312
+  train batch 0100 | loss=1.2436
+Epoch 020 | train_loss=1.2326 train_acc=0.3198 | val_loss=1.1462 val_acc=0.3141 val_bal_acc=0.3134 val_macro_f1=0.1737 | lr=1.00e-03
+  val predicted-class counts: [10, 271, 32, 2, 2, 283, 8, 289, 4]
+  train batch 0001 | loss=1.2412
+  train batch 0020 | loss=1.2381
+  train batch 0040 | loss=1.2863
+  train batch 0060 | loss=1.1940
+  train batch 0080 | loss=1.2329
+  train batch 0100 | loss=1.2208
+  train batch 0001 | loss=1.2726
+  train batch 0020 | loss=1.1912
+  train batch 0040 | loss=1.3238
+  train batch 0060 | loss=1.2810
+  train batch 0080 | loss=1.3193
+  train batch 0100 | loss=1.2486
+  train batch 0001 | loss=1.2074
+  train batch 0020 | loss=1.2494
+  train batch 0040 | loss=1.1941
+  train batch 0060 | loss=1.2321
+  train batch 0080 | loss=1.2201
+  train batch 0100 | loss=1.2581
+  train batch 0001 | loss=1.2113
+  train batch 0020 | loss=1.2727
+  train batch 0040 | loss=1.2210
+  train batch 0060 | loss=1.2309
+  train batch 0080 | loss=1.2012
+  train batch 0100 | loss=1.3326
+  train batch 0001 | loss=1.2024
+  train batch 0020 | loss=1.2044
+  train batch 0040 | loss=1.1991
+  train batch 0060 | loss=1.2137
+  train batch 0080 | loss=1.2022
+  train batch 0100 | loss=1.2042
+  train batch 0001 | loss=1.2554
+  train batch 0020 | loss=1.2096
+  train batch 0040 | loss=1.2368
+  train batch 0060 | loss=1.2465
+  train batch 0080 | loss=1.2312
+  train batch 0100 | loss=1.2072
+  train batch 0001 | loss=1.2138
+  train batch 0020 | loss=1.2077
+  train batch 0040 | loss=1.2184
+  train batch 0060 | loss=1.2409
+  train batch 0080 | loss=1.2730
+  train batch 0100 | loss=1.2284
+  train batch 0001 | loss=1.2358
+  train batch 0020 | loss=1.2064
+  train batch 0040 | loss=1.2101
+  train batch 0060 | loss=1.2829
+  train batch 0080 | loss=1.2722
+  train batch 0100 | loss=1.2438
+  train batch 0001 | loss=1.2107
+  train batch 0020 | loss=1.1801
+  train batch 0040 | loss=1.2836
+  train batch 0060 | loss=1.2263
+  train batch 0080 | loss=1.2292
+  train batch 0100 | loss=1.2078
+  train batch 0001 | loss=1.2148
+  train batch 0020 | loss=1.2289
+  train batch 0040 | loss=1.2776
+  train batch 0060 | loss=1.1840
+  train batch 0080 | loss=1.2168
+  train batch 0100 | loss=1.3451
+Epoch 030 | train_loss=1.2315 train_acc=0.3294 | val_loss=1.1719 val_acc=0.3208 val_bal_acc=0.3211 val_macro_f1=0.1676 | lr=1.00e-03
+  val predicted-class counts: [0, 4, 314, 0, 279, 7, 9, 0, 288]
+  train batch 0001 | loss=1.2603
+  train batch 0020 | loss=1.1894
+  train batch 0040 | loss=1.2758
+  train batch 0060 | loss=1.2514
+  train batch 0080 | loss=1.1910
+  train batch 0100 | loss=1.2103
+  train batch 0001 | loss=1.1990
+  train batch 0020 | loss=1.2111
+  train batch 0040 | loss=1.2712
+  train batch 0060 | loss=1.2128
+  train batch 0080 | loss=1.2171
+  train batch 0100 | loss=1.2924
+  train batch 0001 | loss=1.2406
+  train batch 0020 | loss=1.2444
+  train batch 0040 | loss=1.2580
+  train batch 0060 | loss=1.2057
+  train batch 0080 | loss=1.2230
+  train batch 0100 | loss=1.2371
+  train batch 0001 | loss=1.2185
+  train batch 0020 | loss=1.1899
+  train batch 0040 | loss=1.2308
+  train batch 0060 | loss=1.3020
+  train batch 0080 | loss=1.2936
+  train batch 0100 | loss=1.2188
+  train batch 0001 | loss=1.2409
+  train batch 0020 | loss=1.2089
+  train batch 0040 | loss=1.2195
+  train batch 0060 | loss=1.2061
+  train batch 0080 | loss=1.2664
+  train batch 0100 | loss=1.2002
+  train batch 0001 | loss=1.2440
+  train batch 0020 | loss=1.2664
+  train batch 0040 | loss=1.1987
+  train batch 0060 | loss=1.1986
+  train batch 0080 | loss=1.2233
+  train batch 0100 | loss=1.2407
+  train batch 0001 | loss=1.2252
+  train batch 0020 | loss=1.2321
+  train batch 0040 | loss=1.2524
+  train batch 0060 | loss=1.2128
+  train batch 0080 | loss=1.2610
+  train batch 0100 | loss=1.2151
+  train batch 0001 | loss=1.1961
+  train batch 0020 | loss=1.2454
+  train batch 0040 | loss=1.2407
+  train batch 0060 | loss=1.2107
+  train batch 0080 | loss=1.2725
+  train batch 0100 | loss=1.2449
+  train batch 0001 | loss=1.2265
+  train batch 0020 | loss=1.2169
+  train batch 0040 | loss=1.2210
+  train batch 0060 | loss=1.2251
+  train batch 0080 | loss=1.2434
+  train batch 0100 | loss=1.1918
+  train batch 0001 | loss=1.2061
+  train batch 0020 | loss=1.1981
+  train batch 0040 | loss=1.2187
+  train batch 0060 | loss=1.2014
+  train batch 0080 | loss=1.2477
+  train batch 0100 | loss=1.1860
+Epoch 040 | train_loss=1.2226 train_acc=0.3381 | val_loss=1.1658 val_acc=0.3185 val_bal_acc=0.3188 val_macro_f1=0.1826 | lr=1.00e-03
+  val predicted-class counts: [283, 16, 14, 253, 2, 32, 0, 301, 0]
+  train batch 0001 | loss=1.2570
+  train batch 0020 | loss=1.2315
+  train batch 0040 | loss=1.2252
+  train batch 0060 | loss=1.1875
+  train batch 0080 | loss=1.1819
+  train batch 0100 | loss=1.2405
+  train batch 0001 | loss=1.1972
+  train batch 0020 | loss=1.2087
+  train batch 0040 | loss=1.2047
+  train batch 0060 | loss=1.2191
+  train batch 0080 | loss=1.2108
+  train batch 0100 | loss=1.2161
+  train batch 0001 | loss=1.2423
+  train batch 0020 | loss=1.2326
+  train batch 0040 | loss=1.2022
+  train batch 0060 | loss=1.2261
+  train batch 0080 | loss=1.1953
+  train batch 0100 | loss=1.3006
+  train batch 0001 | loss=1.2036
+  train batch 0020 | loss=1.2259
+  train batch 0040 | loss=1.2125
+  train batch 0060 | loss=1.2450
+  train batch 0080 | loss=1.2267
+  train batch 0100 | loss=1.2012
+  train batch 0001 | loss=1.2091
+  train batch 0020 | loss=1.2173
+  train batch 0040 | loss=1.2305
+  train batch 0060 | loss=1.2540
+  train batch 0080 | loss=1.1972
+  train batch 0100 | loss=1.2047
+  train batch 0001 | loss=1.2678
+  train batch 0020 | loss=1.1822
+  train batch 0040 | loss=1.2020
+  train batch 0060 | loss=1.2357
+  train batch 0080 | loss=1.2236
+  train batch 0100 | loss=1.2494
+  train batch 0001 | loss=1.2255
+  train batch 0020 | loss=1.2572
+  train batch 0040 | loss=1.2556
+  train batch 0060 | loss=1.2096
+  train batch 0080 | loss=1.2622
+  train batch 0100 | loss=1.2505
+  train batch 0001 | loss=1.1908
+  train batch 0020 | loss=1.2398
+  train batch 0040 | loss=1.1989
+  train batch 0060 | loss=1.1970
+  train batch 0080 | loss=1.2247
+  train batch 0100 | loss=1.2212
+  train batch 0001 | loss=1.2105
+  train batch 0020 | loss=1.1976
+  train batch 0040 | loss=1.2675
+  train batch 0060 | loss=1.2390
+  train batch 0080 | loss=1.2659
+  train batch 0100 | loss=1.2533
+  train batch 0001 | loss=1.2487
+  train batch 0020 | loss=1.2109
+  train batch 0040 | loss=1.2097
+  train batch 0060 | loss=1.2809
+  train batch 0080 | loss=1.2255
+  train batch 0100 | loss=1.1950
+Epoch 050 | train_loss=1.2262 train_acc=0.3264 | val_loss=1.1449 val_acc=0.3130 val_bal_acc=0.3124 val_macro_f1=0.1765 | lr=1.00e-03
+  val predicted-class counts: [284, 0, 29, 0, 28, 259, 296, 0, 5]
+  train batch 0001 | loss=1.2006
+  train batch 0020 | loss=1.2083
+  train batch 0040 | loss=1.2137
+  train batch 0060 | loss=1.2340
+  train batch 0080 | loss=1.2131
+  train batch 0100 | loss=1.1982
+  train batch 0001 | loss=1.2646
+  train batch 0020 | loss=1.2116
+  train batch 0040 | loss=1.2468
+  train batch 0060 | loss=1.2302
+  train batch 0080 | loss=1.2086
+  train batch 0100 | loss=1.2438
+  train batch 0001 | loss=1.2649
+  train batch 0020 | loss=1.1985
+  train batch 0040 | loss=1.2066
+  train batch 0060 | loss=1.2034
+  train batch 0080 | loss=1.2154
+  train batch 0100 | loss=1.2286
+  train batch 0001 | loss=1.2433
+  train batch 0020 | loss=1.2185
+  train batch 0040 | loss=1.2075
+  train batch 0060 | loss=1.2004
+  train batch 0080 | loss=1.2022
+  train batch 0100 | loss=1.2372
+  train batch 0001 | loss=1.2323
+  train batch 0020 | loss=1.2084
+  train batch 0040 | loss=1.2352
+  train batch 0060 | loss=1.2291
+  train batch 0080 | loss=1.1860
+  train batch 0100 | loss=1.1936
+  train batch 0001 | loss=1.2314
+  train batch 0020 | loss=1.2240
+  train batch 0040 | loss=1.2152
+  train batch 0060 | loss=1.2192
+  train batch 0080 | loss=1.2145
+  train batch 0100 | loss=1.2129
+  train batch 0001 | loss=1.2102
+  train batch 0020 | loss=1.1881
+  train batch 0040 | loss=1.2726
+  train batch 0060 | loss=1.1897
+  train batch 0080 | loss=1.2666
+  train batch 0100 | loss=1.2509
+  train batch 0001 | loss=1.2009
+  train batch 0020 | loss=1.1904
+  train batch 0040 | loss=1.2188
+  train batch 0060 | loss=1.2189
+  train batch 0080 | loss=1.2055
+  train batch 0100 | loss=1.2244
+  train batch 0001 | loss=1.1966
+  train batch 0020 | loss=1.2255
+  train batch 0040 | loss=1.2321
+  train batch 0060 | loss=1.2271
+  train batch 0080 | loss=1.2024
+  train batch 0100 | loss=1.2270
+  train batch 0001 | loss=1.1891
+  train batch 0020 | loss=1.2042
+  train batch 0040 | loss=1.2039
+  train batch 0060 | loss=1.1981
+  train batch 0080 | loss=1.1956
+  train batch 0100 | loss=1.2069
+Epoch 060 | train_loss=1.2199 train_acc=0.3278 | val_loss=1.1399 val_acc=0.3230 val_bal_acc=0.3233 val_macro_f1=0.1724 | lr=1.00e-03
+  val predicted-class counts: [0, 279, 34, 1, 281, 0, 1, 3, 302]
+  train batch 0001 | loss=1.2353
+  train batch 0020 | loss=1.2752
+  train batch 0040 | loss=1.2269
+  train batch 0060 | loss=1.2352
+  train batch 0080 | loss=1.2101
+  train batch 0100 | loss=1.2045
+  train batch 0001 | loss=1.2009
+  train batch 0020 | loss=1.2842
+  train batch 0040 | loss=1.2055
+  train batch 0060 | loss=1.2346
+  train batch 0080 | loss=1.2419
+  train batch 0100 | loss=1.3296
+  train batch 0001 | loss=1.2560
+  train batch 0020 | loss=1.2401
+  train batch 0040 | loss=1.2212
+  train batch 0060 | loss=1.2260
+  train batch 0080 | loss=1.1901
+  train batch 0100 | loss=1.2445
+  train batch 0001 | loss=1.2046
+  train batch 0020 | loss=1.1995
+  train batch 0040 | loss=1.4658
+  train batch 0060 | loss=1.2397
+  train batch 0080 | loss=1.2264
+  train batch 0100 | loss=1.2167
+  train batch 0001 | loss=1.2022
+  train batch 0020 | loss=1.2399
+  train batch 0040 | loss=1.2205
+  train batch 0060 | loss=1.2453
+  train batch 0080 | loss=1.2061
+  train batch 0100 | loss=1.1935
+  train batch 0001 | loss=1.2455
+  train batch 0020 | loss=1.2201
+  train batch 0040 | loss=1.2504
+  train batch 0060 | loss=1.2120
+  train batch 0080 | loss=1.1997
+  train batch 0100 | loss=1.2130
+  train batch 0001 | loss=1.2026
+  train batch 0020 | loss=1.2047
+  train batch 0040 | loss=1.2426
+  train batch 0060 | loss=1.2140
+  train batch 0080 | loss=1.1850
+  train batch 0100 | loss=1.2333
+  train batch 0001 | loss=1.2039
+  train batch 0020 | loss=1.2099
+  train batch 0040 | loss=1.2221
+  train batch 0060 | loss=1.1992
+  train batch 0080 | loss=1.2147
+  train batch 0100 | loss=1.1949
+  train batch 0001 | loss=1.2267
+  train batch 0020 | loss=1.2105
+  train batch 0040 | loss=1.2103
+  train batch 0060 | loss=1.2563
+  train batch 0080 | loss=1.1966
+  train batch 0100 | loss=1.2160
+  train batch 0001 | loss=1.2715
+  train batch 0020 | loss=1.2211
+  train batch 0040 | loss=1.1994
+  train batch 0060 | loss=1.2086
+  train batch 0080 | loss=1.1873
+  train batch 0100 | loss=1.2117
+Epoch 070 | train_loss=1.2193 train_acc=0.3219 | val_loss=1.1331 val_acc=0.3152 val_bal_acc=0.3154 val_macro_f1=0.1823 | lr=1.00e-03
+  val predicted-class counts: [0, 313, 0, 216, 2, 69, 11, 0, 290]
+  train batch 0001 | loss=1.1973
+  train batch 0020 | loss=1.2074
+  train batch 0040 | loss=1.2198
+  train batch 0060 | loss=1.1852
+  train batch 0080 | loss=1.2180
+  train batch 0100 | loss=1.2172
+  train batch 0001 | loss=1.2268
+  train batch 0020 | loss=1.1986
+  train batch 0040 | loss=1.2070
+  train batch 0060 | loss=1.2617
+  train batch 0080 | loss=1.2476
+  train batch 0100 | loss=1.2010
+  train batch 0001 | loss=1.1971
+  train batch 0020 | loss=1.2344
+  train batch 0040 | loss=1.2235
+  train batch 0060 | loss=1.2330
+  train batch 0080 | loss=1.2230
+  train batch 0100 | loss=1.2737
+  train batch 0001 | loss=1.2194
+  train batch 0020 | loss=1.2120
+  train batch 0040 | loss=1.2134
+  train batch 0060 | loss=1.2470
+  train batch 0080 | loss=1.2127
+  train batch 0100 | loss=1.1930
+  train batch 0001 | loss=1.2170
+  train batch 0020 | loss=1.1840
+  train batch 0040 | loss=1.2288
+  train batch 0060 | loss=1.2093
+  train batch 0080 | loss=1.2165
+  train batch 0100 | loss=1.1975
+  train batch 0001 | loss=1.2441
+  train batch 0020 | loss=1.1947
+  train batch 0040 | loss=1.3524
+  train batch 0060 | loss=1.2029
+  train batch 0080 | loss=1.1905
+  train batch 0100 | loss=1.2114
+  train batch 0001 | loss=1.1900
+  train batch 0020 | loss=1.2065
+  train batch 0040 | loss=1.2140
+  train batch 0060 | loss=1.2514
+  train batch 0080 | loss=1.2137
+  train batch 0100 | loss=1.2184
+  train batch 0001 | loss=1.2201
+  train batch 0020 | loss=1.2567
+  train batch 0040 | loss=1.1970
+  train batch 0060 | loss=1.2226
+  train batch 0080 | loss=1.2076
+  train batch 0100 | loss=1.2065
+  train batch 0001 | loss=1.1954
+  train batch 0020 | loss=1.2009
+  train batch 0040 | loss=1.1894
+  train batch 0060 | loss=1.1955
+  train batch 0080 | loss=1.2169
+  train batch 0100 | loss=1.2010
+  train batch 0001 | loss=1.1913
+  train batch 0020 | loss=1.1886
+  train batch 0040 | loss=1.2062
+  train batch 0060 | loss=1.2226
+  train batch 0080 | loss=1.1917
+  train batch 0100 | loss=1.2211
+Epoch 080 | train_loss=1.2143 train_acc=0.3248 | val_loss=1.1311 val_acc=0.3085 val_bal_acc=0.3088 val_macro_f1=0.1887 | lr=5.00e-04
+  val predicted-class counts: [281, 2, 29, 228, 26, 34, 1, 9, 291]
+  train batch 0001 | loss=1.2137
+  train batch 0020 | loss=1.2112
+  train batch 0040 | loss=1.2057
+  train batch 0060 | loss=1.2450
+  train batch 0080 | loss=1.1971
+  train batch 0100 | loss=1.2050
+  train batch 0001 | loss=1.2203
+  train batch 0020 | loss=1.2082
+  train batch 0040 | loss=1.2516
+  train batch 0060 | loss=1.1998
+  train batch 0080 | loss=1.2162
+  train batch 0100 | loss=1.1959
+  train batch 0001 | loss=1.1940
+  train batch 0020 | loss=1.1826
+  train batch 0040 | loss=1.2123
+  train batch 0060 | loss=1.2027
+  train batch 0080 | loss=1.2008
+  train batch 0100 | loss=1.1985
+  train batch 0001 | loss=1.1930
+  train batch 0020 | loss=1.2453
+  train batch 0040 | loss=1.2141
+  train batch 0060 | loss=1.2131
+  train batch 0080 | loss=1.2829
+  train batch 0100 | loss=1.2403
+  train batch 0001 | loss=1.1943
+  train batch 0020 | loss=1.1901
+  train batch 0040 | loss=1.2357
+  train batch 0060 | loss=1.2363
+  train batch 0080 | loss=1.2162
+  train batch 0100 | loss=1.1945
+  train batch 0001 | loss=1.2151
+  train batch 0020 | loss=1.2130
+  train batch 0040 | loss=1.2447
+  train batch 0060 | loss=1.2666
+  train batch 0080 | loss=1.2043
+  train batch 0100 | loss=1.2270
+  train batch 0001 | loss=1.1957
+  train batch 0020 | loss=1.1971
+  train batch 0040 | loss=1.1889
+  train batch 0060 | loss=1.2924
+  train batch 0080 | loss=1.2111
+  train batch 0100 | loss=1.2000
+Early stopping at epoch 87 (best_epoch=62, best_val_loss=1.1280)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_sum
+Test Acc            : 0.3200
+Test Balanced Acc   : 0.3200
+Test Macro F1       : 0.1940
+Test AUROC          : 0.8681
+Test class counts   : [0, 285, 18, 13, 21, 263, 0, 286, 14]
+Test Jaccard (node) : 0.0941
+Test AUROC (node)   : 0.1705
+Test Jaccard (edge) : 0.0206
+Test AUROC (edge)   : 0.2623
+--------------------------
+
+Starting experiment: sunnygnn_gine_mean
+  train batch 0001 | loss=2.3193
+  train batch 0020 | loss=2.3021
+  train batch 0040 | loss=2.3032
+  train batch 0060 | loss=2.3025
+  train batch 0080 | loss=2.3012
+  train batch 0100 | loss=2.3048
+Epoch 001 | train_loss=2.3048 train_acc=0.0968 | val_loss=2.1974 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [0, 0, 0, 0, 0, 0, 0, 901, 0]
+  train batch 0001 | loss=2.3021
+  train batch 0020 | loss=2.2993
+  train batch 0040 | loss=2.2967
+  train batch 0060 | loss=2.2988
+  train batch 0080 | loss=2.3035
+  train batch 0100 | loss=2.3020
+  train batch 0001 | loss=2.3003
+  train batch 0020 | loss=2.3037
+  train batch 0040 | loss=2.3039
+  train batch 0060 | loss=2.3033
+  train batch 0080 | loss=2.2988
+  train batch 0100 | loss=2.3010
+  train batch 0001 | loss=2.3009
+  train batch 0020 | loss=2.3026
+  train batch 0040 | loss=2.3008
+  train batch 0060 | loss=2.2983
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3047
+  train batch 0001 | loss=2.3016
+  train batch 0020 | loss=2.3023
+  train batch 0040 | loss=2.3032
+  train batch 0060 | loss=2.3006
+  train batch 0080 | loss=2.2989
+  train batch 0100 | loss=2.3022
+  train batch 0001 | loss=2.2999
+  train batch 0020 | loss=2.3010
+  train batch 0040 | loss=2.3015
+  train batch 0060 | loss=2.3007
+  train batch 0080 | loss=2.3017
+  train batch 0100 | loss=2.3018
+  train batch 0001 | loss=2.3020
+  train batch 0020 | loss=2.3008
+  train batch 0040 | loss=2.3000
+  train batch 0060 | loss=2.3019
+  train batch 0080 | loss=2.3016
+  train batch 0100 | loss=2.3029
+  train batch 0001 | loss=2.3006
+  train batch 0020 | loss=2.2997
+  train batch 0040 | loss=2.2983
+  train batch 0060 | loss=2.3009
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3018
+  train batch 0001 | loss=2.3024
+  train batch 0020 | loss=2.3019
+  train batch 0040 | loss=2.3015
+  train batch 0060 | loss=2.3020
+  train batch 0080 | loss=2.3008
+  train batch 0100 | loss=2.3004
+  train batch 0001 | loss=2.3026
+  train batch 0020 | loss=2.3024
+  train batch 0040 | loss=2.3012
+  train batch 0060 | loss=2.3020
+  train batch 0080 | loss=2.2995
+  train batch 0100 | loss=2.3025
+Epoch 010 | train_loss=2.3015 train_acc=0.1071 | val_loss=2.1972 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [0, 0, 0, 0, 0, 0, 0, 0, 901]
+  train batch 0001 | loss=2.3005
+  train batch 0020 | loss=2.3026
+  train batch 0040 | loss=2.3023
+  train batch 0060 | loss=2.2999
+  train batch 0080 | loss=2.2987
+  train batch 0100 | loss=2.3015
+  train batch 0001 | loss=2.3015
+  train batch 0020 | loss=2.3003
+  train batch 0040 | loss=2.3004
+  train batch 0060 | loss=2.3032
+  train batch 0080 | loss=2.2996
+  train batch 0100 | loss=2.3039
+  train batch 0001 | loss=2.3002
+  train batch 0020 | loss=2.3019
+  train batch 0040 | loss=2.2996
+  train batch 0060 | loss=2.3013
+  train batch 0080 | loss=2.3031
+  train batch 0100 | loss=2.3011
+  train batch 0001 | loss=2.3013
+  train batch 0020 | loss=2.3009
+  train batch 0040 | loss=2.3006
+  train batch 0060 | loss=2.3006
+  train batch 0080 | loss=2.3010
+  train batch 0100 | loss=2.3008
+  train batch 0001 | loss=2.3009
+  train batch 0020 | loss=2.3022
+  train batch 0040 | loss=2.3015
+  train batch 0060 | loss=2.3027
+  train batch 0080 | loss=2.3008
+  train batch 0100 | loss=2.3021
+  train batch 0001 | loss=2.3015
+  train batch 0020 | loss=2.3013
+  train batch 0040 | loss=2.3019
+  train batch 0060 | loss=2.3021
+  train batch 0080 | loss=2.3019
+  train batch 0100 | loss=2.3009
+  train batch 0001 | loss=2.3010
+  train batch 0020 | loss=2.3017
+  train batch 0040 | loss=2.3018
+  train batch 0060 | loss=2.3013
+  train batch 0080 | loss=2.3018
+  train batch 0100 | loss=2.3012
+  train batch 0001 | loss=2.3014
+  train batch 0020 | loss=2.3009
+  train batch 0040 | loss=2.3005
+  train batch 0060 | loss=2.3019
+  train batch 0080 | loss=2.3021
+  train batch 0100 | loss=2.3013
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.3017
+  train batch 0040 | loss=2.3006
+  train batch 0060 | loss=2.3010
+  train batch 0080 | loss=2.3049
+  train batch 0100 | loss=2.3014
+  train batch 0001 | loss=2.3008
+  train batch 0020 | loss=2.3012
+  train batch 0040 | loss=2.3018
+  train batch 0060 | loss=2.3007
+  train batch 0080 | loss=2.3015
+  train batch 0100 | loss=2.3014
+Epoch 020 | train_loss=2.3013 train_acc=0.1010 | val_loss=2.1972 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=5.00e-04
+  val predicted-class counts: [0, 0, 0, 0, 0, 0, 0, 901, 0]
+  train batch 0001 | loss=2.3017
+  train batch 0020 | loss=2.3009
+  train batch 0040 | loss=2.3016
+  train batch 0060 | loss=2.3018
+  train batch 0080 | loss=2.3018
+  train batch 0100 | loss=2.3010
+  train batch 0001 | loss=2.3007
+  train batch 0020 | loss=2.3017
+  train batch 0040 | loss=2.3006
+  train batch 0060 | loss=2.3015
+  train batch 0080 | loss=2.3012
+  train batch 0100 | loss=2.3013
+  train batch 0001 | loss=2.3004
+  train batch 0020 | loss=2.3005
+  train batch 0040 | loss=2.3000
+  train batch 0060 | loss=2.3010
+  train batch 0080 | loss=2.3021
+  train batch 0100 | loss=2.3014
+  train batch 0001 | loss=2.3009
+  train batch 0020 | loss=2.3004
+  train batch 0040 | loss=2.3010
+  train batch 0060 | loss=2.3007
+  train batch 0080 | loss=2.3015
+  train batch 0100 | loss=2.3011
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.3016
+  train batch 0040 | loss=2.3014
+  train batch 0060 | loss=2.3010
+  train batch 0080 | loss=2.3011
+  train batch 0100 | loss=2.3012
+  train batch 0001 | loss=2.3008
+  train batch 0020 | loss=2.3016
+  train batch 0040 | loss=2.3022
+  train batch 0060 | loss=2.3017
+  train batch 0080 | loss=2.3020
+  train batch 0100 | loss=2.3016
+  train batch 0001 | loss=2.3006
+  train batch 0020 | loss=2.3010
+  train batch 0040 | loss=2.3007
+  train batch 0060 | loss=2.3006
+  train batch 0080 | loss=2.3018
+  train batch 0100 | loss=2.3008
+Early stopping at epoch 27 (best_epoch=2, best_val_loss=2.1973)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_mean
+Test Acc            : 0.1111
+Test Balanced Acc   : 0.1111
+Test Macro F1       : 0.0222
+Test AUROC          : 0.5270
+Test class counts   : [900, 0, 0, 0, 0, 0, 0, 0, 0]
+Test Jaccard (node) : 0.2562
+Test AUROC (node)   : 0.4221
+Test Jaccard (edge) : 0.1228
+Test AUROC (edge)   : 0.3405
+--------------------------
+
+Starting experiment: sunnygnn_gine_max
+  train batch 0001 | loss=2.3010
+  train batch 0020 | loss=2.3053
+  train batch 0040 | loss=2.3032
+  train batch 0060 | loss=2.3009
+  train batch 0080 | loss=1.9882
+  train batch 0100 | loss=1.6396
+Epoch 001 | train_loss=2.1150 train_acc=0.1697 | val_loss=1.4052 val_acc=0.2930 val_bal_acc=0.2933 val_macro_f1=0.1667 | lr=1.00e-03
+  val predicted-class counts: [233, 0, 94, 0, 236, 0, 338, 0, 0]
+  train batch 0001 | loss=1.7106
+  train batch 0020 | loss=1.4921
+  train batch 0040 | loss=1.4116
+  train batch 0060 | loss=1.4968
+  train batch 0080 | loss=1.3840
+  train batch 0100 | loss=1.3957
+  train batch 0001 | loss=1.3333
+  train batch 0020 | loss=1.2769
+  train batch 0040 | loss=1.2705
+  train batch 0060 | loss=1.2173
+  train batch 0080 | loss=0.9023
+  train batch 0100 | loss=0.8224
+  train batch 0001 | loss=1.1029
+  train batch 0020 | loss=0.8389
+  train batch 0040 | loss=0.6531
+  train batch 0060 | loss=0.7864
+  train batch 0080 | loss=0.5252
+  train batch 0100 | loss=0.4754
+  train batch 0001 | loss=0.2682
+  train batch 0020 | loss=0.2612
+  train batch 0040 | loss=0.1070
+  train batch 0060 | loss=0.1046
+  train batch 0080 | loss=0.2723
+  train batch 0100 | loss=0.0976
+  train batch 0001 | loss=0.2356
+  train batch 0020 | loss=0.0977
+  train batch 0040 | loss=0.0986
+  train batch 0060 | loss=0.0960
+  train batch 0080 | loss=0.0975
+  train batch 0100 | loss=0.0969
+  train batch 0001 | loss=0.1145
+  train batch 0020 | loss=0.0982
+  train batch 0040 | loss=0.0969
+  train batch 0060 | loss=0.1281
+  train batch 0080 | loss=0.0956
+  train batch 0100 | loss=0.0946
+  train batch 0001 | loss=0.0954
+  train batch 0020 | loss=0.0946
+  train batch 0040 | loss=0.0952
+  train batch 0060 | loss=0.1977
+  train batch 0080 | loss=0.0972
+  train batch 0100 | loss=0.0966
+  train batch 0001 | loss=0.4198
+  train batch 0020 | loss=0.0957
+  train batch 0040 | loss=0.0960
+  train batch 0060 | loss=0.0977
+  train batch 0080 | loss=0.0954
+  train batch 0100 | loss=0.0953
+  train batch 0001 | loss=0.0963
+  train batch 0020 | loss=0.1185
+  train batch 0040 | loss=0.0960
+  train batch 0060 | loss=0.0950
+  train batch 0080 | loss=0.0957
+  train batch 0100 | loss=0.0953
+Epoch 010 | train_loss=0.1009 train_acc=0.9976 | val_loss=0.0014 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0967
+  train batch 0020 | loss=0.0955
+  train batch 0040 | loss=0.0946
+  train batch 0060 | loss=0.0943
+  train batch 0080 | loss=0.0957
+  train batch 0100 | loss=0.0984
+  train batch 0001 | loss=0.0954
+  train batch 0020 | loss=0.0940
+  train batch 0040 | loss=0.0940
+  train batch 0060 | loss=0.0954
+  train batch 0080 | loss=0.0938
+  train batch 0100 | loss=0.0952
+  train batch 0001 | loss=0.0947
+  train batch 0020 | loss=0.0939
+  train batch 0040 | loss=0.0951
+  train batch 0060 | loss=0.0944
+  train batch 0080 | loss=0.0940
+  train batch 0100 | loss=0.0951
+  train batch 0001 | loss=0.0944
+  train batch 0020 | loss=0.0941
+  train batch 0040 | loss=0.0941
+  train batch 0060 | loss=0.0955
+  train batch 0080 | loss=0.0943
+  train batch 0100 | loss=0.0955
+  train batch 0001 | loss=0.0950
+  train batch 0020 | loss=0.0945
+  train batch 0040 | loss=0.0941
+  train batch 0060 | loss=0.0948
+  train batch 0080 | loss=0.0957
+  train batch 0100 | loss=0.0942
+  train batch 0001 | loss=0.0941
+  train batch 0020 | loss=0.0936
+  train batch 0040 | loss=0.0946
+  train batch 0060 | loss=0.0938
+  train batch 0080 | loss=0.0944
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0949
+  train batch 0020 | loss=0.0936
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0958
+  train batch 0080 | loss=0.0971
+  train batch 0100 | loss=0.3816
+  train batch 0001 | loss=0.0983
+  train batch 0020 | loss=0.0961
+  train batch 0040 | loss=0.0988
+  train batch 0060 | loss=0.0961
+  train batch 0080 | loss=0.0944
+  train batch 0100 | loss=0.0947
+  train batch 0001 | loss=0.2932
+  train batch 0020 | loss=0.0967
+  train batch 0040 | loss=0.0943
+  train batch 0060 | loss=0.0953
+  train batch 0080 | loss=0.0973
+  train batch 0100 | loss=0.0966
+  train batch 0001 | loss=0.0937
+  train batch 0020 | loss=0.0932
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0939
+  train batch 0080 | loss=0.0942
+  train batch 0100 | loss=0.0942
+Epoch 020 | train_loss=0.0941 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0937
+  train batch 0040 | loss=0.1013
+  train batch 0060 | loss=0.0944
+  train batch 0080 | loss=0.0956
+  train batch 0100 | loss=0.0937
+  train batch 0001 | loss=0.0954
+  train batch 0020 | loss=0.0958
+  train batch 0040 | loss=0.0950
+  train batch 0060 | loss=0.0934
+  train batch 0080 | loss=0.0942
+  train batch 0100 | loss=0.0932
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0955
+  train batch 0040 | loss=0.0938
+  train batch 0060 | loss=0.0937
+  train batch 0080 | loss=0.0939
+  train batch 0100 | loss=0.0940
+  train batch 0001 | loss=0.0937
+  train batch 0020 | loss=0.0934
+  train batch 0040 | loss=0.0928
+  train batch 0060 | loss=0.0942
+  train batch 0080 | loss=0.0935
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0932
+  train batch 0020 | loss=0.0936
+  train batch 0040 | loss=0.0932
+  train batch 0060 | loss=0.0952
+  train batch 0080 | loss=0.0930
+  train batch 0100 | loss=0.0930
+  train batch 0001 | loss=0.0941
+  train batch 0020 | loss=0.0926
+  train batch 0040 | loss=0.0932
+  train batch 0060 | loss=0.0943
+  train batch 0080 | loss=0.0934
+  train batch 0100 | loss=0.0933
+  train batch 0001 | loss=0.0923
+  train batch 0020 | loss=0.0934
+  train batch 0040 | loss=0.0929
+  train batch 0060 | loss=0.0936
+  train batch 0080 | loss=0.0931
+  train batch 0100 | loss=0.0929
+  train batch 0001 | loss=0.0934
+  train batch 0020 | loss=0.0933
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0926
+  train batch 0080 | loss=0.0925
+  train batch 0100 | loss=0.0938
+  train batch 0001 | loss=0.0938
+  train batch 0020 | loss=0.0947
+  train batch 0040 | loss=0.0927
+  train batch 0060 | loss=0.0933
+  train batch 0080 | loss=0.0934
+  train batch 0100 | loss=0.0928
+  train batch 0001 | loss=0.0955
+  train batch 0020 | loss=0.0942
+  train batch 0040 | loss=0.0929
+  train batch 0060 | loss=0.0936
+  train batch 0080 | loss=0.0937
+  train batch 0100 | loss=0.0929
+Epoch 030 | train_loss=0.0933 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 100, 100, 100, 101, 100, 100, 100]
+  train batch 0001 | loss=0.0934
+  train batch 0020 | loss=0.0934
+  train batch 0040 | loss=0.0921
+  train batch 0060 | loss=0.0931
+  train batch 0080 | loss=0.0951
+  train batch 0100 | loss=0.0933
+  train batch 0001 | loss=0.0923
+  train batch 0020 | loss=0.0921
+  train batch 0040 | loss=0.0923
+  train batch 0060 | loss=0.0922
+  train batch 0080 | loss=0.0931
+  train batch 0100 | loss=0.0940
+Early stopping at epoch 32 (best_epoch=7, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_max
+Test Acc            : 1.0000
+Test Balanced Acc   : 1.0000
+Test Macro F1       : 1.0000
+Test AUROC          : 1.0000
+Test class counts   : [100, 100, 100, 100, 100, 100, 100, 100, 100]
+Test Jaccard (node) : 0.8792
+Test AUROC (node)   : 0.5020
+Test Jaccard (edge) : 0.7405
+Test AUROC (edge)   : 0.5987
+--------------------------
+
+============================================================
+SEED 2
+============================================================
+Starting experiment: sunnygnn_gine_sum
+  train batch 0001 | loss=2.3483
+  train batch 0020 | loss=2.3441
+  train batch 0040 | loss=2.3027
+  train batch 0060 | loss=2.3024
+  train batch 0080 | loss=2.2997
+  train batch 0100 | loss=2.3175
+Epoch 001 | train_loss=2.3109 train_acc=0.1121 | val_loss=2.1993 val_acc=0.1088 val_bal_acc=0.1089 val_macro_f1=0.0225 | lr=1.00e-03
+  val predicted-class counts: [31, 0, 870, 0, 0, 0, 0, 0, 0]
+  train batch 0001 | loss=2.3020
+  train batch 0020 | loss=2.2984
+  train batch 0040 | loss=2.2906
+  train batch 0060 | loss=1.9270
+  train batch 0080 | loss=1.7202
+  train batch 0100 | loss=1.9020
+  train batch 0001 | loss=1.8214
+  train batch 0020 | loss=2.0205
+  train batch 0040 | loss=1.8437
+  train batch 0060 | loss=1.6764
+  train batch 0080 | loss=1.6940
+  train batch 0100 | loss=1.8630
+  train batch 0001 | loss=1.8274
+  train batch 0020 | loss=1.5206
+  train batch 0040 | loss=1.3375
+  train batch 0060 | loss=1.2541
+  train batch 0080 | loss=1.4551
+  train batch 0100 | loss=1.4430
+  train batch 0001 | loss=1.4260
+  train batch 0020 | loss=1.3582
+  train batch 0040 | loss=1.3630
+  train batch 0060 | loss=1.4270
+  train batch 0080 | loss=1.3502
+  train batch 0100 | loss=1.2394
+  train batch 0001 | loss=1.2984
+  train batch 0020 | loss=1.2410
+  train batch 0040 | loss=1.2525
+  train batch 0060 | loss=1.2852
+  train batch 0080 | loss=1.2703
+  train batch 0100 | loss=1.2850
+  train batch 0001 | loss=1.2186
+  train batch 0020 | loss=1.1926
+  train batch 0040 | loss=1.3104
+  train batch 0060 | loss=1.2406
+  train batch 0080 | loss=1.2172
+  train batch 0100 | loss=1.1830
+  train batch 0001 | loss=1.2088
+  train batch 0020 | loss=1.2308
+  train batch 0040 | loss=1.2535
+  train batch 0060 | loss=1.2314
+  train batch 0080 | loss=1.2497
+  train batch 0100 | loss=1.2283
+  train batch 0001 | loss=1.2686
+  train batch 0020 | loss=1.2398
+  train batch 0040 | loss=1.2105
+  train batch 0060 | loss=1.2936
+  train batch 0080 | loss=1.2535
+  train batch 0100 | loss=1.3401
+  train batch 0001 | loss=1.2976
+  train batch 0020 | loss=1.2013
+  train batch 0040 | loss=1.2494
+  train batch 0060 | loss=1.2411
+  train batch 0080 | loss=1.1943
+  train batch 0100 | loss=1.2874
+Epoch 010 | train_loss=1.2392 train_acc=0.3227 | val_loss=1.1362 val_acc=0.3296 val_bal_acc=0.3296 val_macro_f1=0.2390 | lr=1.00e-03
+  val predicted-class counts: [210, 0, 94, 29, 0, 265, 0, 195, 108]
+  train batch 0001 | loss=1.3655
+  train batch 0020 | loss=1.2199
+  train batch 0040 | loss=1.2531
+  train batch 0060 | loss=1.2732
+  train batch 0080 | loss=1.2071
+  train batch 0100 | loss=1.2403
+  train batch 0001 | loss=1.2569
+  train batch 0020 | loss=1.2199
+  train batch 0040 | loss=1.2079
+  train batch 0060 | loss=1.2990
+  train batch 0080 | loss=1.2269
+  train batch 0100 | loss=1.2556
+  train batch 0001 | loss=1.2116
+  train batch 0020 | loss=1.1998
+  train batch 0040 | loss=1.2219
+  train batch 0060 | loss=1.2329
+  train batch 0080 | loss=1.2054
+  train batch 0100 | loss=1.2030
+  train batch 0001 | loss=1.2492
+  train batch 0020 | loss=1.2384
+  train batch 0040 | loss=1.1872
+  train batch 0060 | loss=1.1973
+  train batch 0080 | loss=1.2221
+  train batch 0100 | loss=1.2331
+  train batch 0001 | loss=1.2631
+  train batch 0020 | loss=1.2317
+  train batch 0040 | loss=1.2452
+  train batch 0060 | loss=1.2509
+  train batch 0080 | loss=1.2476
+  train batch 0100 | loss=1.2074
+  train batch 0001 | loss=1.2619
+  train batch 0020 | loss=1.2631
+  train batch 0040 | loss=1.2367
+  train batch 0060 | loss=1.2553
+  train batch 0080 | loss=1.2467
+  train batch 0100 | loss=1.2834
+  train batch 0001 | loss=1.2498
+  train batch 0020 | loss=1.2274
+  train batch 0040 | loss=1.2502
+  train batch 0060 | loss=1.2563
+  train batch 0080 | loss=1.2718
+  train batch 0100 | loss=1.3225
+  train batch 0001 | loss=1.1962
+  train batch 0020 | loss=1.2377
+  train batch 0040 | loss=1.2375
+  train batch 0060 | loss=1.2113
+  train batch 0080 | loss=1.2205
+  train batch 0100 | loss=1.3000
+  train batch 0001 | loss=1.2272
+  train batch 0020 | loss=1.2034
+  train batch 0040 | loss=1.2261
+  train batch 0060 | loss=1.2510
+  train batch 0080 | loss=1.2384
+  train batch 0100 | loss=1.2001
+  train batch 0001 | loss=1.2143
+  train batch 0020 | loss=1.1881
+  train batch 0040 | loss=1.2291
+  train batch 0060 | loss=1.2042
+  train batch 0080 | loss=1.2048
+  train batch 0100 | loss=1.1821
+Epoch 020 | train_loss=1.2277 train_acc=0.3167 | val_loss=1.1504 val_acc=0.3074 val_bal_acc=0.3076 val_macro_f1=0.2173 | lr=1.00e-03
+  val predicted-class counts: [1, 35, 267, 78, 207, 2, 6, 234, 71]
+  train batch 0001 | loss=1.2144
+  train batch 0020 | loss=1.2334
+  train batch 0040 | loss=1.2208
+  train batch 0060 | loss=1.2103
+  train batch 0080 | loss=1.2077
+  train batch 0100 | loss=1.2389
+  train batch 0001 | loss=1.2137
+  train batch 0020 | loss=1.2415
+  train batch 0040 | loss=1.2675
+  train batch 0060 | loss=1.2367
+  train batch 0080 | loss=1.2576
+  train batch 0100 | loss=1.1910
+  train batch 0001 | loss=1.2165
+  train batch 0020 | loss=1.1996
+  train batch 0040 | loss=1.2038
+  train batch 0060 | loss=1.2317
+  train batch 0080 | loss=1.2252
+  train batch 0100 | loss=1.2702
+  train batch 0001 | loss=1.2032
+  train batch 0020 | loss=1.2224
+  train batch 0040 | loss=1.2316
+  train batch 0060 | loss=1.1993
+  train batch 0080 | loss=1.2040
+  train batch 0100 | loss=1.1989
+  train batch 0001 | loss=1.2265
+  train batch 0020 | loss=1.2127
+  train batch 0040 | loss=1.2806
+  train batch 0060 | loss=1.2102
+  train batch 0080 | loss=1.2097
+  train batch 0100 | loss=1.2593
+  train batch 0001 | loss=1.2599
+  train batch 0020 | loss=1.2181
+  train batch 0040 | loss=1.2178
+  train batch 0060 | loss=1.3750
+  train batch 0080 | loss=1.2254
+  train batch 0100 | loss=1.2089
+  train batch 0001 | loss=1.2575
+  train batch 0020 | loss=1.3231
+  train batch 0040 | loss=1.2016
+  train batch 0060 | loss=1.2140
+  train batch 0080 | loss=1.2262
+  train batch 0100 | loss=1.2306
+  train batch 0001 | loss=1.2067
+  train batch 0020 | loss=1.2115
+  train batch 0040 | loss=1.2059
+  train batch 0060 | loss=1.2124
+  train batch 0080 | loss=1.2408
+  train batch 0100 | loss=1.1940
+  train batch 0001 | loss=1.2135
+  train batch 0020 | loss=1.2229
+  train batch 0040 | loss=1.2132
+  train batch 0060 | loss=1.2076
+  train batch 0080 | loss=1.1966
+  train batch 0100 | loss=1.2747
+  train batch 0001 | loss=1.2270
+  train batch 0020 | loss=1.2142
+  train batch 0040 | loss=1.2065
+  train batch 0060 | loss=1.1907
+  train batch 0080 | loss=1.2216
+  train batch 0100 | loss=1.1911
+Epoch 030 | train_loss=1.2198 train_acc=0.3269 | val_loss=1.1313 val_acc=0.3052 val_bal_acc=0.3054 val_macro_f1=0.1985 | lr=5.00e-04
+  val predicted-class counts: [31, 262, 1, 274, 1, 30, 243, 0, 59]
+  train batch 0001 | loss=1.1911
+  train batch 0020 | loss=1.2221
+  train batch 0040 | loss=1.2105
+  train batch 0060 | loss=1.2760
+  train batch 0080 | loss=1.2829
+  train batch 0100 | loss=1.2095
+  train batch 0001 | loss=1.2133
+  train batch 0020 | loss=1.2313
+  train batch 0040 | loss=1.2231
+  train batch 0060 | loss=1.2002
+  train batch 0080 | loss=1.2113
+  train batch 0100 | loss=1.1825
+  train batch 0001 | loss=1.1906
+  train batch 0020 | loss=1.1980
+  train batch 0040 | loss=1.2001
+  train batch 0060 | loss=1.2098
+  train batch 0080 | loss=1.2276
+  train batch 0100 | loss=1.2274
+  train batch 0001 | loss=1.2473
+  train batch 0020 | loss=1.2306
+  train batch 0040 | loss=1.2201
+  train batch 0060 | loss=1.2168
+  train batch 0080 | loss=1.1943
+  train batch 0100 | loss=1.1908
+  train batch 0001 | loss=1.2142
+  train batch 0020 | loss=1.2570
+  train batch 0040 | loss=1.2361
+  train batch 0060 | loss=1.1976
+  train batch 0080 | loss=1.1850
+  train batch 0100 | loss=1.2413
+  train batch 0001 | loss=1.2047
+  train batch 0020 | loss=1.2056
+  train batch 0040 | loss=1.2394
+  train batch 0060 | loss=1.2435
+  train batch 0080 | loss=1.2085
+  train batch 0100 | loss=1.1866
+  train batch 0001 | loss=1.1958
+  train batch 0020 | loss=1.2204
+  train batch 0040 | loss=1.2187
+  train batch 0060 | loss=1.1963
+  train batch 0080 | loss=1.2254
+  train batch 0100 | loss=1.2396
+  train batch 0001 | loss=1.2106
+  train batch 0020 | loss=1.2271
+  train batch 0040 | loss=1.2219
+  train batch 0060 | loss=1.2146
+  train batch 0080 | loss=1.2445
+  train batch 0100 | loss=1.2072
+  train batch 0001 | loss=1.1915
+  train batch 0020 | loss=1.2180
+  train batch 0040 | loss=1.2069
+  train batch 0060 | loss=1.2045
+  train batch 0080 | loss=1.2344
+  train batch 0100 | loss=1.2029
+  train batch 0001 | loss=1.2183
+  train batch 0020 | loss=1.2138
+  train batch 0040 | loss=1.2594
+  train batch 0060 | loss=1.2234
+  train batch 0080 | loss=1.2208
+  train batch 0100 | loss=1.1982
+Epoch 040 | train_loss=1.2189 train_acc=0.3302 | val_loss=1.1298 val_acc=0.3241 val_bal_acc=0.3244 val_macro_f1=0.1765 | lr=5.00e-04
+  val predicted-class counts: [300, 1, 0, 15, 275, 8, 292, 0, 10]
+  train batch 0001 | loss=1.2191
+  train batch 0020 | loss=1.2148
+  train batch 0040 | loss=1.2340
+  train batch 0060 | loss=1.1950
+  train batch 0080 | loss=1.2605
+  train batch 0100 | loss=1.2042
+  train batch 0001 | loss=1.2160
+  train batch 0020 | loss=1.1991
+  train batch 0040 | loss=1.2490
+  train batch 0060 | loss=1.2231
+  train batch 0080 | loss=1.1932
+  train batch 0100 | loss=1.2554
+  train batch 0001 | loss=1.2100
+  train batch 0020 | loss=1.2293
+  train batch 0040 | loss=1.1991
+  train batch 0060 | loss=1.2340
+  train batch 0080 | loss=1.2102
+  train batch 0100 | loss=1.2164
+  train batch 0001 | loss=1.1969
+  train batch 0020 | loss=1.1987
+  train batch 0040 | loss=1.2080
+  train batch 0060 | loss=1.2058
+  train batch 0080 | loss=1.2324
+  train batch 0100 | loss=1.2304
+  train batch 0001 | loss=1.2314
+  train batch 0020 | loss=1.2788
+  train batch 0040 | loss=1.1887
+  train batch 0060 | loss=1.2275
+  train batch 0080 | loss=1.2719
+  train batch 0100 | loss=1.1974
+  train batch 0001 | loss=1.2240
+  train batch 0020 | loss=1.2674
+  train batch 0040 | loss=1.1939
+  train batch 0060 | loss=1.2645
+  train batch 0080 | loss=1.2127
+  train batch 0100 | loss=1.1893
+  train batch 0001 | loss=1.2480
+  train batch 0020 | loss=1.2286
+  train batch 0040 | loss=1.1921
+  train batch 0060 | loss=1.2024
+  train batch 0080 | loss=1.2277
+  train batch 0100 | loss=1.2475
+  train batch 0001 | loss=1.2184
+  train batch 0020 | loss=1.2279
+  train batch 0040 | loss=1.2536
+  train batch 0060 | loss=1.2247
+  train batch 0080 | loss=1.2044
+  train batch 0100 | loss=1.1993
+  train batch 0001 | loss=1.2285
+  train batch 0020 | loss=1.2097
+  train batch 0040 | loss=1.2170
+  train batch 0060 | loss=1.1893
+  train batch 0080 | loss=1.2258
+  train batch 0100 | loss=1.1958
+  train batch 0001 | loss=1.2120
+  train batch 0020 | loss=1.2043
+  train batch 0040 | loss=1.2424
+  train batch 0060 | loss=1.2132
+  train batch 0080 | loss=1.2033
+  train batch 0100 | loss=1.2084
+Epoch 050 | train_loss=1.2153 train_acc=0.3319 | val_loss=1.1271 val_acc=0.3074 val_bal_acc=0.3076 val_macro_f1=0.1938 | lr=2.50e-04
+  val predicted-class counts: [19, 24, 261, 14, 0, 281, 256, 0, 46]
+  train batch 0001 | loss=1.1987
+  train batch 0020 | loss=1.2063
+  train batch 0040 | loss=1.2271
+  train batch 0060 | loss=1.2049
+  train batch 0080 | loss=1.2040
+  train batch 0100 | loss=1.1911
+  train batch 0001 | loss=1.1984
+  train batch 0020 | loss=1.1948
+  train batch 0040 | loss=1.2056
+  train batch 0060 | loss=1.2372
+  train batch 0080 | loss=1.2137
+  train batch 0100 | loss=1.1954
+  train batch 0001 | loss=1.2292
+  train batch 0020 | loss=1.2162
+  train batch 0040 | loss=1.2025
+  train batch 0060 | loss=1.2132
+  train batch 0080 | loss=1.1915
+  train batch 0100 | loss=1.2114
+  train batch 0001 | loss=1.1971
+  train batch 0020 | loss=1.2402
+  train batch 0040 | loss=1.2155
+  train batch 0060 | loss=1.2367
+  train batch 0080 | loss=1.2212
+  train batch 0100 | loss=1.2089
+  train batch 0001 | loss=1.1961
+  train batch 0020 | loss=1.2704
+  train batch 0040 | loss=1.2148
+  train batch 0060 | loss=1.2268
+  train batch 0080 | loss=1.1914
+  train batch 0100 | loss=1.2149
+  train batch 0001 | loss=1.2329
+  train batch 0020 | loss=1.1936
+  train batch 0040 | loss=1.2213
+  train batch 0060 | loss=1.1944
+  train batch 0080 | loss=1.2121
+  train batch 0100 | loss=1.2120
+  train batch 0001 | loss=1.3122
+  train batch 0020 | loss=1.2272
+  train batch 0040 | loss=1.2026
+  train batch 0060 | loss=1.2129
+  train batch 0080 | loss=1.1871
+  train batch 0100 | loss=1.2025
+  train batch 0001 | loss=1.1983
+  train batch 0020 | loss=1.2006
+  train batch 0040 | loss=1.2438
+  train batch 0060 | loss=1.2438
+  train batch 0080 | loss=1.1981
+  train batch 0100 | loss=1.1930
+  train batch 0001 | loss=1.1973
+  train batch 0020 | loss=1.2156
+  train batch 0040 | loss=1.2057
+  train batch 0060 | loss=1.2137
+  train batch 0080 | loss=1.2627
+  train batch 0100 | loss=1.2133
+  train batch 0001 | loss=1.2687
+  train batch 0020 | loss=1.2702
+  train batch 0040 | loss=1.2052
+  train batch 0060 | loss=1.1907
+  train batch 0080 | loss=1.2038
+  train batch 0100 | loss=1.1974
+Epoch 060 | train_loss=1.2121 train_acc=0.3252 | val_loss=1.1270 val_acc=0.3019 val_bal_acc=0.3021 val_macro_f1=0.2145 | lr=1.25e-04
+  val predicted-class counts: [88, 208, 8, 15, 259, 21, 256, 4, 42]
+  train batch 0001 | loss=1.1981
+  train batch 0020 | loss=1.2031
+  train batch 0040 | loss=1.2061
+  train batch 0060 | loss=1.2094
+  train batch 0080 | loss=1.1977
+  train batch 0100 | loss=1.1995
+Early stopping at epoch 61 (best_epoch=36, best_val_loss=1.1254)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_sum
+Test Acc            : 0.3144
+Test Balanced Acc   : 0.3144
+Test Macro F1       : 0.1880
+Test AUROC          : 0.8631
+Test class counts   : [1, 9, 301, 16, 272, 0, 1, 69, 231]
+Test Jaccard (node) : 0.2751
+Test AUROC (node)   : 0.4223
+Test Jaccard (edge) : 0.0595
+Test AUROC (edge)   : 0.3926
+--------------------------
+
+Starting experiment: sunnygnn_gine_mean
+  train batch 0001 | loss=2.3138
+  train batch 0020 | loss=2.3053
+  train batch 0040 | loss=2.3049
+  train batch 0060 | loss=2.3049
+  train batch 0080 | loss=2.3043
+  train batch 0100 | loss=2.2988
+Epoch 001 | train_loss=2.3053 train_acc=0.1093 | val_loss=2.1975 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [0, 0, 0, 901, 0, 0, 0, 0, 0]
+  train batch 0001 | loss=2.3022
+  train batch 0020 | loss=2.3036
+  train batch 0040 | loss=2.3019
+  train batch 0060 | loss=2.3032
+  train batch 0080 | loss=2.3030
+  train batch 0100 | loss=2.3037
+  train batch 0001 | loss=2.3036
+  train batch 0020 | loss=2.3034
+  train batch 0040 | loss=2.3028
+  train batch 0060 | loss=2.2997
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3002
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.2998
+  train batch 0040 | loss=2.3008
+  train batch 0060 | loss=2.3030
+  train batch 0080 | loss=2.3008
+  train batch 0100 | loss=2.2990
+  train batch 0001 | loss=2.3030
+  train batch 0020 | loss=2.3003
+  train batch 0040 | loss=2.3033
+  train batch 0060 | loss=2.3006
+  train batch 0080 | loss=2.3028
+  train batch 0100 | loss=2.3008
+  train batch 0001 | loss=2.3008
+  train batch 0020 | loss=2.3028
+  train batch 0040 | loss=2.3056
+  train batch 0060 | loss=2.3030
+  train batch 0080 | loss=2.2996
+  train batch 0100 | loss=2.3012
+  train batch 0001 | loss=2.3023
+  train batch 0020 | loss=2.2990
+  train batch 0040 | loss=2.2974
+  train batch 0060 | loss=2.3005
+  train batch 0080 | loss=2.3014
+  train batch 0100 | loss=2.3006
+  train batch 0001 | loss=2.3008
+  train batch 0020 | loss=2.3022
+  train batch 0040 | loss=2.3032
+  train batch 0060 | loss=2.3027
+  train batch 0080 | loss=2.2998
+  train batch 0100 | loss=2.2999
+  train batch 0001 | loss=2.3014
+  train batch 0020 | loss=2.3016
+  train batch 0040 | loss=2.3034
+  train batch 0060 | loss=2.3028
+  train batch 0080 | loss=2.3014
+  train batch 0100 | loss=2.3017
+  train batch 0001 | loss=2.3029
+  train batch 0020 | loss=2.3009
+  train batch 0040 | loss=2.2992
+  train batch 0060 | loss=2.3017
+  train batch 0080 | loss=2.3005
+  train batch 0100 | loss=2.3025
+Epoch 010 | train_loss=2.3018 train_acc=0.0990 | val_loss=2.1972 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=1.00e-03
+  val predicted-class counts: [0, 901, 0, 0, 0, 0, 0, 0, 0]
+  train batch 0001 | loss=2.3015
+  train batch 0020 | loss=2.3019
+  train batch 0040 | loss=2.3025
+  train batch 0060 | loss=2.3010
+  train batch 0080 | loss=2.2995
+  train batch 0100 | loss=2.3032
+  train batch 0001 | loss=2.3020
+  train batch 0020 | loss=2.3011
+  train batch 0040 | loss=2.2997
+  train batch 0060 | loss=2.3020
+  train batch 0080 | loss=2.3006
+  train batch 0100 | loss=2.3016
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.2996
+  train batch 0040 | loss=2.2988
+  train batch 0060 | loss=2.3003
+  train batch 0080 | loss=2.3017
+  train batch 0100 | loss=2.3016
+  train batch 0001 | loss=2.3020
+  train batch 0020 | loss=2.3021
+  train batch 0040 | loss=2.3012
+  train batch 0060 | loss=2.3012
+  train batch 0080 | loss=2.3000
+  train batch 0100 | loss=2.3020
+  train batch 0001 | loss=2.3026
+  train batch 0020 | loss=2.3004
+  train batch 0040 | loss=2.3012
+  train batch 0060 | loss=2.3010
+  train batch 0080 | loss=2.3022
+  train batch 0100 | loss=2.3025
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.3027
+  train batch 0040 | loss=2.3020
+  train batch 0060 | loss=2.3023
+  train batch 0080 | loss=2.3029
+  train batch 0100 | loss=2.3017
+  train batch 0001 | loss=2.3015
+  train batch 0020 | loss=2.3026
+  train batch 0040 | loss=2.2996
+  train batch 0060 | loss=2.2974
+  train batch 0080 | loss=2.3056
+  train batch 0100 | loss=2.3005
+  train batch 0001 | loss=2.3020
+  train batch 0020 | loss=2.3014
+  train batch 0040 | loss=2.3014
+  train batch 0060 | loss=2.3005
+  train batch 0080 | loss=2.3015
+  train batch 0100 | loss=2.3022
+  train batch 0001 | loss=2.3012
+  train batch 0020 | loss=2.3006
+  train batch 0040 | loss=2.3026
+  train batch 0060 | loss=2.2994
+  train batch 0080 | loss=2.3023
+  train batch 0100 | loss=2.3016
+  train batch 0001 | loss=2.3014
+  train batch 0020 | loss=2.3016
+  train batch 0040 | loss=2.3018
+  train batch 0060 | loss=2.3020
+  train batch 0080 | loss=2.3016
+  train batch 0100 | loss=2.3014
+Epoch 020 | train_loss=2.3014 train_acc=0.1049 | val_loss=2.1972 val_acc=0.1110 val_bal_acc=0.1111 val_macro_f1=0.0222 | lr=5.00e-04
+  val predicted-class counts: [901, 0, 0, 0, 0, 0, 0, 0, 0]
+  train batch 0001 | loss=2.3014
+  train batch 0020 | loss=2.3022
+  train batch 0040 | loss=2.3003
+  train batch 0060 | loss=2.3008
+  train batch 0080 | loss=2.3041
+  train batch 0100 | loss=2.3010
+  train batch 0001 | loss=2.3015
+  train batch 0020 | loss=2.3010
+  train batch 0040 | loss=2.3010
+  train batch 0060 | loss=2.3022
+  train batch 0080 | loss=2.3008
+  train batch 0100 | loss=2.3026
+  train batch 0001 | loss=2.3007
+  train batch 0020 | loss=2.3022
+  train batch 0040 | loss=2.3007
+  train batch 0060 | loss=2.3008
+  train batch 0080 | loss=2.3007
+  train batch 0100 | loss=2.3009
+  train batch 0001 | loss=2.3008
+  train batch 0020 | loss=2.3014
+  train batch 0040 | loss=2.3016
+  train batch 0060 | loss=2.3014
+  train batch 0080 | loss=2.3008
+  train batch 0100 | loss=2.3015
+  train batch 0001 | loss=2.3009
+  train batch 0020 | loss=2.3014
+  train batch 0040 | loss=2.3016
+  train batch 0060 | loss=2.3023
+  train batch 0080 | loss=2.3022
+  train batch 0100 | loss=2.3008
+  train batch 0001 | loss=2.3016
+  train batch 0020 | loss=2.3016
+  train batch 0040 | loss=2.3021
+  train batch 0060 | loss=2.3013
+  train batch 0080 | loss=2.3024
+  train batch 0100 | loss=2.3025
+  train batch 0001 | loss=2.3011
+  train batch 0020 | loss=2.3013
+  train batch 0040 | loss=2.3021
+  train batch 0060 | loss=2.3023
+  train batch 0080 | loss=2.3021
+  train batch 0100 | loss=2.3024
+  train batch 0001 | loss=2.3016
+  train batch 0020 | loss=2.3017
+  train batch 0040 | loss=2.3017
+  train batch 0060 | loss=2.3018
+  train batch 0080 | loss=2.3010
+  train batch 0100 | loss=2.3011
+Early stopping at epoch 28 (best_epoch=3, best_val_loss=2.1973)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_mean
+Test Acc            : 0.1111
+Test Balanced Acc   : 0.1111
+Test Macro F1       : 0.0222
+Test AUROC          : 0.5166
+Test class counts   : [0, 0, 0, 0, 0, 900, 0, 0, 0]
+Test Jaccard (node) : 0.2116
+Test AUROC (node)   : 0.4009
+Test Jaccard (edge) : 0.1228
+Test AUROC (edge)   : 0.3386
+--------------------------
+
+Starting experiment: sunnygnn_gine_max
+  train batch 0001 | loss=2.3129
+  train batch 0020 | loss=2.3098
+  train batch 0040 | loss=2.3027
+  train batch 0060 | loss=2.3004
+  train batch 0080 | loss=2.2912
+  train batch 0100 | loss=2.0024
+Epoch 001 | train_loss=2.2538 train_acc=0.1381 | val_loss=1.7778 val_acc=0.2464 val_bal_acc=0.2462 val_macro_f1=0.1395 | lr=1.00e-03
+  val predicted-class counts: [294, 0, 105, 303, 8, 0, 23, 0, 168]
+  train batch 0001 | loss=1.8913
+  train batch 0020 | loss=1.8856
+  train batch 0040 | loss=1.8242
+  train batch 0060 | loss=1.7289
+  train batch 0080 | loss=1.7884
+  train batch 0100 | loss=1.7160
+  train batch 0001 | loss=1.3748
+  train batch 0020 | loss=1.3546
+  train batch 0040 | loss=0.8640
+  train batch 0060 | loss=0.7870
+  train batch 0080 | loss=0.5859
+  train batch 0100 | loss=0.8549
+  train batch 0001 | loss=0.6459
+  train batch 0020 | loss=0.5893
+  train batch 0040 | loss=0.4344
+  train batch 0060 | loss=0.3215
+  train batch 0080 | loss=0.4236
+  train batch 0100 | loss=0.0978
+  train batch 0001 | loss=0.0994
+  train batch 0020 | loss=0.0953
+  train batch 0040 | loss=0.0943
+  train batch 0060 | loss=0.0945
+  train batch 0080 | loss=0.0953
+  train batch 0100 | loss=0.0946
+  train batch 0001 | loss=0.0937
+  train batch 0020 | loss=0.0955
+  train batch 0040 | loss=0.0940
+  train batch 0060 | loss=0.0944
+  train batch 0080 | loss=0.0950
+  train batch 0100 | loss=0.0933
+  train batch 0001 | loss=0.0933
+  train batch 0020 | loss=0.0928
+  train batch 0040 | loss=0.0945
+  train batch 0060 | loss=0.0939
+  train batch 0080 | loss=0.0923
+  train batch 0100 | loss=0.0924
+  train batch 0001 | loss=0.0936
+  train batch 0020 | loss=0.0919
+  train batch 0040 | loss=0.0925
+  train batch 0060 | loss=0.0935
+  train batch 0080 | loss=0.0944
+  train batch 0100 | loss=0.0966
+  train batch 0001 | loss=0.0947
+  train batch 0020 | loss=0.1263
+  train batch 0040 | loss=0.0957
+  train batch 0060 | loss=0.0938
+  train batch 0080 | loss=0.0929
+  train batch 0100 | loss=0.0939
+  train batch 0001 | loss=0.0927
+  train batch 0020 | loss=0.0927
+  train batch 0040 | loss=0.0924
+  train batch 0060 | loss=0.0944
+  train batch 0080 | loss=0.0946
+  train batch 0100 | loss=0.0936
+Epoch 010 | train_loss=0.0948 train_acc=0.9999 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 100, 100, 100, 100, 100, 100, 101]
+  train batch 0001 | loss=0.0930
+  train batch 0020 | loss=0.0926
+  train batch 0040 | loss=0.0932
+  train batch 0060 | loss=0.0922
+  train batch 0080 | loss=0.0924
+  train batch 0100 | loss=0.0940
+  train batch 0001 | loss=0.3350
+  train batch 0020 | loss=0.1523
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0930
+  train batch 0080 | loss=0.0930
+  train batch 0100 | loss=0.0936
+  train batch 0001 | loss=0.0931
+  train batch 0020 | loss=0.0929
+  train batch 0040 | loss=0.0937
+  train batch 0060 | loss=0.0918
+  train batch 0080 | loss=0.0920
+  train batch 0100 | loss=0.0925
+  train batch 0001 | loss=0.0917
+  train batch 0020 | loss=0.0937
+  train batch 0040 | loss=0.0926
+  train batch 0060 | loss=0.0919
+  train batch 0080 | loss=0.0920
+  train batch 0100 | loss=0.0914
+  train batch 0001 | loss=0.0950
+  train batch 0020 | loss=0.0918
+  train batch 0040 | loss=0.0934
+  train batch 0060 | loss=0.0915
+  train batch 0080 | loss=0.0925
+  train batch 0100 | loss=0.0934
+  train batch 0001 | loss=0.0959
+  train batch 0020 | loss=0.0953
+  train batch 0040 | loss=0.0939
+  train batch 0060 | loss=0.0928
+  train batch 0080 | loss=0.0951
+  train batch 0100 | loss=0.0933
+  train batch 0001 | loss=0.0906
+  train batch 0020 | loss=0.0923
+  train batch 0040 | loss=0.0922
+  train batch 0060 | loss=0.0937
+  train batch 0080 | loss=0.0929
+  train batch 0100 | loss=0.0942
+  train batch 0001 | loss=0.0929
+  train batch 0020 | loss=0.0942
+  train batch 0040 | loss=0.0931
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0938
+  train batch 0100 | loss=0.0934
+  train batch 0001 | loss=0.0923
+  train batch 0020 | loss=0.0928
+  train batch 0040 | loss=0.0926
+  train batch 0060 | loss=0.0919
+  train batch 0080 | loss=0.0912
+  train batch 0100 | loss=0.0914
+  train batch 0001 | loss=0.0925
+  train batch 0020 | loss=0.0923
+  train batch 0040 | loss=0.0920
+  train batch 0060 | loss=0.0939
+  train batch 0080 | loss=0.0937
+  train batch 0100 | loss=0.0910
+Epoch 020 | train_loss=0.0923 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=1.00e-03
+  val predicted-class counts: [100, 100, 100, 100, 100, 100, 100, 100, 101]
+  train batch 0001 | loss=0.0933
+  train batch 0020 | loss=0.0918
+  train batch 0040 | loss=0.0927
+  train batch 0060 | loss=0.0915
+  train batch 0080 | loss=0.0939
+  train batch 0100 | loss=0.0919
+  train batch 0001 | loss=0.0935
+  train batch 0020 | loss=0.0928
+  train batch 0040 | loss=0.0917
+  train batch 0060 | loss=0.0928
+  train batch 0080 | loss=0.0918
+  train batch 0100 | loss=0.0915
+  train batch 0001 | loss=0.0918
+  train batch 0020 | loss=0.0916
+  train batch 0040 | loss=0.2302
+  train batch 0060 | loss=0.1282
+  train batch 0080 | loss=0.1232
+  train batch 0100 | loss=0.0966
+  train batch 0001 | loss=0.0954
+  train batch 0020 | loss=0.0932
+  train batch 0040 | loss=0.0930
+  train batch 0060 | loss=0.6930
+  train batch 0080 | loss=0.1941
+  train batch 0100 | loss=0.0946
+  train batch 0001 | loss=0.0935
+  train batch 0020 | loss=0.0937
+  train batch 0040 | loss=0.0927
+  train batch 0060 | loss=0.0927
+  train batch 0080 | loss=0.0944
+  train batch 0100 | loss=0.0931
+  train batch 0001 | loss=0.0915
+  train batch 0020 | loss=0.0915
+  train batch 0040 | loss=0.0920
+  train batch 0060 | loss=0.0919
+  train batch 0080 | loss=0.0923
+  train batch 0100 | loss=0.0929
+  train batch 0001 | loss=0.0913
+  train batch 0020 | loss=0.0935
+  train batch 0040 | loss=0.0947
+  train batch 0060 | loss=0.0919
+  train batch 0080 | loss=0.0929
+  train batch 0100 | loss=0.0937
+  train batch 0001 | loss=0.0943
+  train batch 0020 | loss=0.0933
+  train batch 0040 | loss=0.0919
+  train batch 0060 | loss=0.0925
+  train batch 0080 | loss=0.0922
+  train batch 0100 | loss=0.0924
+  train batch 0001 | loss=0.0949
+  train batch 0020 | loss=0.0917
+  train batch 0040 | loss=0.0934
+  train batch 0060 | loss=0.0929
+  train batch 0080 | loss=0.0926
+  train batch 0100 | loss=0.0956
+  train batch 0001 | loss=0.0957
+  train batch 0020 | loss=0.0943
+  train batch 0040 | loss=0.0949
+  train batch 0060 | loss=0.0949
+  train batch 0080 | loss=0.0930
+  train batch 0100 | loss=0.0930
+Epoch 030 | train_loss=0.0941 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 val_bal_acc=1.0000 val_macro_f1=1.0000 | lr=5.00e-04
+  val predicted-class counts: [100, 100, 100, 100, 100, 100, 100, 100, 101]
+Early stopping at epoch 30 (best_epoch=5, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment          : sunnygnn_gine_max
+Test Acc            : 1.0000
+Test Balanced Acc   : 1.0000
+Test Macro F1       : 1.0000
+Test AUROC          : 1.0000
+Test class counts   : [100, 100, 100, 100, 100, 100, 100, 100, 100]
+Test Jaccard (node) : 0.8322
+Test AUROC (node)   : 0.6752
+Test Jaccard (edge) : 0.7081
+Test AUROC (edge)   : 0.6651
+--------------------------
+
+
+All Results:
+shape: (9, 10)
+┌────────────┬──────┬──────────┬────────────┬───┬────────────┬────────────┬────────────┬───────────┐
+│ experiment ┆ seed ┆ test_acc ┆ test_balan ┆ … ┆ test_jacca ┆ test_expl_ ┆ test_edge_ ┆ test_expl │
+│ ---        ┆ ---  ┆ ---      ┆ ced_acc    ┆   ┆ rd         ┆ auroc      ┆ jaccard    ┆ _edge_aur │
+│ str        ┆ i64  ┆ f64      ┆ ---        ┆   ┆ ---        ┆ ---        ┆ ---        ┆ oc        │
+│            ┆      ┆          ┆ f64        ┆   ┆ f64        ┆ f64        ┆ f64        ┆ ---       │
+│            ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆ f64       │
+╞════════════╪══════╪══════════╪════════════╪═══╪════════════╪════════════╪════════════╪═══════════╡
+│ sunnygnn_g ┆ 0    ┆ 0.328889 ┆ 0.328889   ┆ … ┆ 0.281224   ┆ 0.278048   ┆ 0.058939   ┆ 0.420702  │
+│ ine_sum    ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 0    ┆ 0.111111 ┆ 0.111111   ┆ … ┆ 0.209282   ┆ 0.401049   ┆ 0.120802   ┆ 0.340018  │
+│ ine_mean   ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 0    ┆ 1.0      ┆ 1.0        ┆ … ┆ 0.991111   ┆ 0.527336   ┆ 0.766203   ┆ 0.553523  │
+│ ine_max    ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 1    ┆ 0.32     ┆ 0.32       ┆ … ┆ 0.094121   ┆ 0.170455   ┆ 0.020554   ┆ 0.262318  │
+│ ine_sum    ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 1    ┆ 0.111111 ┆ 0.111111   ┆ … ┆ 0.256159   ┆ 0.422086   ┆ 0.122781   ┆ 0.340455  │
+│ ine_mean   ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 1    ┆ 1.0      ┆ 1.0        ┆ … ┆ 0.879192   ┆ 0.502034   ┆ 0.740537   ┆ 0.598674  │
+│ ine_max    ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 2    ┆ 0.314444 ┆ 0.314444   ┆ … ┆ 0.275127   ┆ 0.422254   ┆ 0.059456   ┆ 0.39265   │
+│ ine_sum    ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 2    ┆ 0.111111 ┆ 0.111111   ┆ … ┆ 0.211564   ┆ 0.4009     ┆ 0.122753   ┆ 0.338608  │
+│ ine_mean   ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+│ sunnygnn_g ┆ 2    ┆ 1.0      ┆ 1.0        ┆ … ┆ 0.832175   ┆ 0.675237   ┆ 0.708086   ┆ 0.665062  │
+│ ine_max    ┆      ┆          ┆            ┆   ┆            ┆            ┆            ┆           │
+└────────────┴──────┴──────────┴────────────┴───┴────────────┴────────────┴────────────┴───────────┘
+Saved per-seed CSV results.
+
+Mean ± std across seeds:
+shape: (3, 9)
+┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐
+│ experimen ┆ test_acc  ┆ test_bala ┆ test_macr ┆ … ┆ test_jacc ┆ test_expl ┆ test_edge ┆ test_exp │
+│ t         ┆ ---       ┆ nced_acc  ┆ o_f1      ┆   ┆ ard       ┆ _auroc    ┆ _jaccard  ┆ l_edge_a │
+│ ---       ┆ str       ┆ ---       ┆ ---       ┆   ┆ ---       ┆ ---       ┆ ---       ┆ uroc     │
+│ str       ┆           ┆ str       ┆ str       ┆   ┆ str       ┆ str       ┆ str       ┆ ---      │
+│           ┆           ┆           ┆           ┆   ┆           ┆           ┆           ┆ str      │
+╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡
+│ sunnygnn_ ┆ 0.3211±0. ┆ 0.3211±0. ┆ 0.2223±0. ┆ … ┆ 0.2168±0. ┆ 0.2903±0. ┆ 0.0463±0. ┆ 0.3586±0 │
+│ gine_sum  ┆ 0073      ┆ 0073      ┆ 0542      ┆   ┆ 1063      ┆ 1263      ┆ 0223      ┆ .0845    │
+│ sunnygnn_ ┆ 0.1111±0. ┆ 0.1111±0. ┆ 0.0222±0. ┆ … ┆ 0.2257±0. ┆ 0.4080±0. ┆ 0.1221±0. ┆ 0.3397±0 │
+│ gine_mean ┆ 0000      ┆ 0000      ┆ 0000      ┆   ┆ 0264      ┆ 0122      ┆ 0011      ┆ .0010    │
+│ sunnygnn_ ┆ 1.0000±0. ┆ 1.0000±0. ┆ 1.0000±0. ┆ … ┆ 0.9008±0. ┆ 0.5682±0. ┆ 0.7383±0. ┆ 0.6058±0 │
+│ gine_max  ┆ 0000      ┆ 0000      ┆ 0000      ┆   ┆ 0816      ┆ 0936      ┆ 0291      ┆ .0561    │
+└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘
+Saved summary CSV: /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/results/dihalo_sunnygnn_summary_mean_std.csv
+Done!

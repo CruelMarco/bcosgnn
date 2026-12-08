@@ -469,12 +469,13 @@ def main():
 	print(f"Device: {DEVICE}")
 
 	candidate_paths = [
+		PROJECT_ROOT / "datasets" / "di_halo_benzene" / "zinc_di_halo_benzene_data",
 		PROJECT_ROOT / "shaique_updates" / "codes" / "multi_class_Zinc" / "zinc_di_halo_benzene_data",
 	]
 	dataset_path = next((p for p in candidate_paths if p.exists()), None)
 	if dataset_path is None:
 		raise FileNotFoundError(
-			"Cannot find zinc_di_halo_benzene_data under shaique_updates/codes/multi_class_Zinc.",
+			"Cannot find zinc_di_halo_benzene_data under datasets/di_halo_benzene or shaique_updates/codes/multi_class_Zinc.",
 		)
 
 	dataset = ZincProcessedDataset(root=str(dataset_path))

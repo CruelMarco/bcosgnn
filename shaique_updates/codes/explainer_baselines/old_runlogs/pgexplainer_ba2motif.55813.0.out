@@ -1,0 +1,87 @@
+Running BA2Motif PGExplainer Baselines...
+============================================================
+SEED 0 - PGExplainer BA2Motif
+============================================================
+--- Training Base Vanilla GIN ---
+Epoch 001 | train_loss=0.6951 train_acc=0.5871 | val_loss=0.6749 val_acc=0.9300 | lr=3.00e-04
+Epoch 010 | train_loss=0.0113 train_acc=0.9986 | val_loss=0.0059 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0009 train_acc=1.0000 | val_loss=0.0007 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0003 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 070 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Base Model Test Acc: 1.0000
+--- Training PGExplainer ---
+PGExplainer Epoch 0 Loss: 610.1885
+PGExplainer Epoch 10 Loss: 20.2647
+PGExplainer Epoch 20 Loss: 19.1616
+Evaluating PGExplainer on Test Set...
+
+--- Final Test Metrics ---
+Experiment : PGExplainer_BA2Motif
+Test Acc   : 1.0000
+Jaccard    : 0.1106
+Expl AUROC : 0.5661
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_pgexplainer_comparisons_seed_0.pdf
+============================================================
+SEED 1 - PGExplainer BA2Motif
+============================================================
+--- Training Base Vanilla GIN ---
+Epoch 001 | train_loss=0.6938 train_acc=0.5529 | val_loss=0.6740 val_acc=0.5000 | lr=3.00e-04
+Epoch 010 | train_loss=0.0051 train_acc=1.0000 | val_loss=0.0031 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0005 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Base Model Test Acc: 1.0000
+--- Training PGExplainer ---
+PGExplainer Epoch 0 Loss: 651.7297
+PGExplainer Epoch 10 Loss: 13.8200
+PGExplainer Epoch 20 Loss: 12.4799
+Evaluating PGExplainer on Test Set...
+
+--- Final Test Metrics ---
+Experiment : PGExplainer_BA2Motif
+Test Acc   : 1.0000
+Jaccard    : 0.1708
+Expl AUROC : 0.6598
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_pgexplainer_comparisons_seed_1.pdf
+============================================================
+SEED 2 - PGExplainer BA2Motif
+============================================================
+--- Training Base Vanilla GIN ---
+Epoch 001 | train_loss=0.6856 train_acc=0.5357 | val_loss=0.6729 val_acc=0.5200 | lr=3.00e-04
+Epoch 010 | train_loss=0.0071 train_acc=1.0000 | val_loss=0.0033 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0004 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Base Model Test Acc: 1.0000
+--- Training PGExplainer ---
+PGExplainer Epoch 0 Loss: 705.2246
+PGExplainer Epoch 10 Loss: 20.5126
+PGExplainer Epoch 20 Loss: 18.7214
+Evaluating PGExplainer on Test Set...
+
+--- Final Test Metrics ---
+Experiment : PGExplainer_BA2Motif
+Test Acc   : 1.0000
+Jaccard    : 0.0142
+Expl AUROC : 0.2331
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_pgexplainer_comparisons_seed_2.pdf
+
+All Results:
+shape: (3, 6)
+┌──────────────────────┬──────┬──────────┬────────────────┬──────────────┬─────────────────┐
+│ experiment           ┆ seed ┆ test_acc ┆ test_clf_auroc ┆ test_jaccard ┆ test_expl_auroc │
+│ ---                  ┆ ---  ┆ ---      ┆ ---            ┆ ---          ┆ ---             │
+│ str                  ┆ i64  ┆ f64      ┆ f64            ┆ f64          ┆ f64             │
+╞══════════════════════╪══════╪══════════╪════════════════╪══════════════╪═════════════════╡
+│ pgexplainer_ba2motif ┆ 0    ┆ 1.0      ┆ 1.0            ┆ 0.110556     ┆ 0.566055        │
+│ pgexplainer_ba2motif ┆ 1    ┆ 1.0      ┆ 1.0            ┆ 0.170813     ┆ 0.659753        │
+│ pgexplainer_ba2motif ┆ 2    ┆ 1.0      ┆ 1.0            ┆ 0.014167     ┆ 0.233062        │
+└──────────────────────┴──────┴──────────┴────────────────┴──────────────┴─────────────────┘
+Done!
+Done!

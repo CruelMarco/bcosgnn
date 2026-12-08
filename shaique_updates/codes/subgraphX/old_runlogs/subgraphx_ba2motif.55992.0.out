@@ -1,0 +1,56 @@
+Device: cuda
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=0 ---
+Epoch 001 | train_acc=0.5871 | val_acc=0.9300
+Epoch 010 | train_acc=0.9986 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Epoch 070 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 79
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 1.0000
+SubGraphX AUROC:   0.6527
+SubGraphX Time/Graph: 0.10 s
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=1 ---
+Epoch 001 | train_acc=0.5529 | val_acc=0.5000
+Epoch 010 | train_acc=1.0000 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 52
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 1.0000
+SubGraphX AUROC:   0.6112
+SubGraphX Time/Graph: 0.10 s
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=2 ---
+Epoch 001 | train_acc=0.5357 | val_acc=0.5200
+Epoch 010 | train_acc=1.0000 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 68
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 1.0000
+SubGraphX AUROC:   0.6243
+SubGraphX Time/Graph: 0.10 s
+
+--- Final SubGraphX BA2Motif Results (Vanilla GIN) ---
+shape: (3, 5)
+┌──────┬──────────┬─────────┬──────────┬────────────────┐
+│ seed ┆ test_acc ┆ jaccard ┆ auroc    ┆ time_per_graph │
+│ ---  ┆ ---      ┆ ---     ┆ ---      ┆ ---            │
+│ i64  ┆ f64      ┆ f64     ┆ f64      ┆ f64            │
+╞══════╪══════════╪═════════╪══════════╪════════════════╡
+│ 0    ┆ 1.0      ┆ 1.0     ┆ 0.652729 ┆ 0.099745       │
+│ 1    ┆ 1.0      ┆ 1.0     ┆ 0.611222 ┆ 0.097458       │
+│ 2    ┆ 1.0      ┆ 1.0     ┆ 0.624286 ┆ 0.098454       │
+└──────┴──────────┴─────────┴──────────┴────────────────┘
+Saved results to CSV.

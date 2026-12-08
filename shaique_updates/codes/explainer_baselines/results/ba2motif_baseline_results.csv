@@ -1,0 +1,7 @@
+experiment,expl_method,seed,test_acc,test_clf_auroc,test_jaccard,test_expl_auroc
+vanilla_gin_sum,input_x_gradient,0,1.0,1.0,0.6466666666666667,0.8310627760282074
+bcos_gin_readout_then_agg_sum,explain,0,1.0,1.0,0.8642857142857142,0.9831169919323659
+vanilla_gin_sum,input_x_gradient,1,1.0,1.0,0.5098214285714286,0.6733728631683746
+bcos_gin_readout_then_agg_sum,explain,1,1.0,1.0,0.8795833333333333,0.9937841802695219
+vanilla_gin_sum,input_x_gradient,2,1.0,1.0,0.5193452380952381,0.6854129146945993
+bcos_gin_readout_then_agg_sum,explain,2,1.0,1.0,0.8716666666666666,0.9909206462939253

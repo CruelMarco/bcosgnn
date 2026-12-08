@@ -1,0 +1,108 @@
+Running BA2Motif PGExplainer Baselines...
+============================================================
+SEED 0 - PGExplainer BA2Motif
+============================================================
+--- Training Base Vanilla GIN ---
+Epoch 001 | train_loss=0.6951 train_acc=0.5871 | val_loss=0.6749 val_acc=0.9300 | lr=3.00e-04
+Epoch 010 | train_loss=0.0113 train_acc=0.9986 | val_loss=0.0059 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0009 train_acc=1.0000 | val_loss=0.0007 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0003 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 070 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Base Model Test Acc: 1.0000
+--- Training PGExplainer ---
+PGExplainer Epoch 0 Loss: 376.5437
+PGExplainer Epoch 10 Loss: 24.4199
+PGExplainer Epoch 20 Loss: 21.6015
+PGExplainer Epoch 30 Loss: 20.8291
+PGExplainer Epoch 40 Loss: 20.5491
+PGExplainer Epoch 50 Loss: 20.4807
+PGExplainer Epoch 60 Loss: 20.3198
+PGExplainer Epoch 70 Loss: 20.3034
+PGExplainer Epoch 80 Loss: 20.3099
+PGExplainer Epoch 90 Loss: 20.3343
+Evaluating PGExplainer on Test Set...
+
+--- Final Test Metrics ---
+Experiment : PGExplainer_BA2Motif
+Test Acc   : 1.0000
+Jaccard    : 0.1111
+Expl AUROC : 0.5614
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_pgexplainer_comparisons_seed_0.pdf
+============================================================
+SEED 1 - PGExplainer BA2Motif
+============================================================
+--- Training Base Vanilla GIN ---
+Epoch 001 | train_loss=0.6938 train_acc=0.5529 | val_loss=0.6740 val_acc=0.5000 | lr=3.00e-04
+Epoch 010 | train_loss=0.0051 train_acc=1.0000 | val_loss=0.0031 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0005 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Base Model Test Acc: 1.0000
+--- Training PGExplainer ---
+PGExplainer Epoch 0 Loss: 392.6932
+PGExplainer Epoch 10 Loss: 17.4505
+PGExplainer Epoch 20 Loss: 13.8389
+PGExplainer Epoch 30 Loss: 12.9661
+PGExplainer Epoch 40 Loss: 12.6370
+PGExplainer Epoch 50 Loss: 12.4741
+PGExplainer Epoch 60 Loss: 12.4625
+PGExplainer Epoch 70 Loss: 12.4426
+PGExplainer Epoch 80 Loss: 12.4761
+PGExplainer Epoch 90 Loss: 12.4421
+Evaluating PGExplainer on Test Set...
+
+--- Final Test Metrics ---
+Experiment : PGExplainer_BA2Motif
+Test Acc   : 1.0000
+Jaccard    : 0.1843
+Expl AUROC : 0.6598
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_pgexplainer_comparisons_seed_1.pdf
+============================================================
+SEED 2 - PGExplainer BA2Motif
+============================================================
+--- Training Base Vanilla GIN ---
+Epoch 001 | train_loss=0.6856 train_acc=0.5357 | val_loss=0.6729 val_acc=0.5200 | lr=3.00e-04
+Epoch 010 | train_loss=0.0071 train_acc=1.0000 | val_loss=0.0033 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0004 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Base Model Test Acc: 1.0000
+--- Training PGExplainer ---
+PGExplainer Epoch 0 Loss: 427.2793
+PGExplainer Epoch 10 Loss: 25.8281
+PGExplainer Epoch 20 Loss: 21.3262
+PGExplainer Epoch 30 Loss: 20.3511
+PGExplainer Epoch 40 Loss: 20.0154
+PGExplainer Epoch 50 Loss: 19.8997
+PGExplainer Epoch 60 Loss: 19.7702
+PGExplainer Epoch 70 Loss: 19.7584
+PGExplainer Epoch 80 Loss: 19.8719
+PGExplainer Epoch 90 Loss: 19.7097
+Evaluating PGExplainer on Test Set...
+
+--- Final Test Metrics ---
+Experiment : PGExplainer_BA2Motif
+Test Acc   : 1.0000
+Jaccard    : 0.0142
+Expl AUROC : 0.2314
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_pgexplainer_comparisons_seed_2.pdf
+
+All Results:
+shape: (3, 6)
+┌──────────────────────┬──────┬──────────┬────────────────┬──────────────┬─────────────────┐
+│ experiment           ┆ seed ┆ test_acc ┆ test_clf_auroc ┆ test_jaccard ┆ test_expl_auroc │
+│ ---                  ┆ ---  ┆ ---      ┆ ---            ┆ ---          ┆ ---             │
+│ str                  ┆ i64  ┆ f64      ┆ f64            ┆ f64          ┆ f64             │
+╞══════════════════════╪══════╪══════════╪════════════════╪══════════════╪═════════════════╡
+│ pgexplainer_ba2motif ┆ 0    ┆ 1.0      ┆ 1.0            ┆ 0.111131     ┆ 0.561388        │
+│ pgexplainer_ba2motif ┆ 1    ┆ 1.0      ┆ 1.0            ┆ 0.184345     ┆ 0.659752        │
+│ pgexplainer_ba2motif ┆ 2    ┆ 1.0      ┆ 1.0            ┆ 0.014167     ┆ 0.231445        │
+└──────────────────────┴──────┴──────────┴────────────────┴──────────────┴─────────────────┘
+Done!
+Done!

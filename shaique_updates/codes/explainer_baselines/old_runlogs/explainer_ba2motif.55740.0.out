@@ -1,0 +1,173 @@
+Running BA2Motif Explainer Baselines...
+============================================================
+SEED 0
+============================================================
+--- Training vanilla_gin_sum (Seed 0) ---
+Epoch 001 | train_loss=0.6951 train_acc=0.5871 | val_loss=0.6749 val_acc=0.9300 | lr=3.00e-04
+Epoch 010 | train_loss=0.0113 train_acc=0.9986 | val_loss=0.0059 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0009 train_acc=1.0000 | val_loss=0.0007 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0003 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 070 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 79 (best_epoch=54, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gin_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.6467
+Expl AUROC : 0.8311
+--------------------------
+
+--- Training bcos_gin_readout_then_agg_sum (Seed 0) ---
+Epoch 001 | train_loss=0.6865 train_acc=0.6671 | val_loss=0.6719 val_acc=0.8300 | lr=3.00e-04
+Epoch 010 | train_loss=0.0022 train_acc=1.0000 | val_loss=0.0058 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0004 train_acc=1.0000 | val_loss=0.0019 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0002 train_acc=1.0000 | val_loss=0.0012 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0008 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0006 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0005 val_acc=1.0000 | lr=3.00e-04
+Epoch 070 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0004 val_acc=1.0000 | lr=3.00e-04
+Epoch 080 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0004 val_acc=1.0000 | lr=3.00e-04
+Epoch 090 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+Epoch 100 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+Epoch 110 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 120 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 130 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 130 (best_epoch=105, best_val_loss=0.0003)
+
+--- Final Test Metrics ---
+Experiment : bcos_gin_readout_then_agg_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : explain
+Jaccard    : 0.8643
+Expl AUROC : 0.9831
+--------------------------
+
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_explainer_comparisons_seed_0.pdf
+============================================================
+SEED 1
+============================================================
+--- Training vanilla_gin_sum (Seed 1) ---
+Epoch 001 | train_loss=0.6938 train_acc=0.5529 | val_loss=0.6740 val_acc=0.5000 | lr=3.00e-04
+Epoch 010 | train_loss=0.0051 train_acc=1.0000 | val_loss=0.0031 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0005 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 52 (best_epoch=27, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gin_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.5098
+Expl AUROC : 0.6734
+--------------------------
+
+--- Training bcos_gin_readout_then_agg_sum (Seed 1) ---
+Epoch 001 | train_loss=0.6905 train_acc=0.7286 | val_loss=0.6840 val_acc=0.8600 | lr=3.00e-04
+Epoch 010 | train_loss=0.0020 train_acc=1.0000 | val_loss=0.0007 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0004 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 65 (best_epoch=40, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : bcos_gin_readout_then_agg_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : explain
+Jaccard    : 0.8796
+Expl AUROC : 0.9938
+--------------------------
+
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_explainer_comparisons_seed_1.pdf
+============================================================
+SEED 2
+============================================================
+--- Training vanilla_gin_sum (Seed 2) ---
+Epoch 001 | train_loss=0.6856 train_acc=0.5357 | val_loss=0.6729 val_acc=0.5200 | lr=3.00e-04
+Epoch 010 | train_loss=0.0071 train_acc=1.0000 | val_loss=0.0033 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0004 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 68 (best_epoch=43, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gin_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.5193
+Expl AUROC : 0.6854
+--------------------------
+
+--- Training bcos_gin_readout_then_agg_sum (Seed 2) ---
+Epoch 001 | train_loss=0.6919 train_acc=0.5343 | val_loss=0.6865 val_acc=0.5300 | lr=3.00e-04
+Epoch 010 | train_loss=0.0003 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 36 (best_epoch=11, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : bcos_gin_readout_then_agg_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Explainer  : explain
+Jaccard    : 0.8717
+Expl AUROC : 0.9909
+--------------------------
+
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/results/ba2motif_explainer_comparisons_seed_2.pdf
+
+All Results:
+shape: (6, 7)
+┌────────────────┬────────────────┬──────┬──────────┬───────────────┬──────────────┬───────────────┐
+│ experiment     ┆ expl_method    ┆ seed ┆ test_acc ┆ test_clf_auro ┆ test_jaccard ┆ test_expl_aur │
+│ ---            ┆ ---            ┆ ---  ┆ ---      ┆ c             ┆ ---          ┆ oc            │
+│ str            ┆ str            ┆ i64  ┆ f64      ┆ ---           ┆ f64          ┆ ---           │
+│                ┆                ┆      ┆          ┆ f64           ┆              ┆ f64           │
+╞════════════════╪════════════════╪══════╪══════════╪═══════════════╪══════════════╪═══════════════╡
+│ vanilla_gin_su ┆ input_x_gradie ┆ 0    ┆ 1.0      ┆ 1.0           ┆ 0.646667     ┆ 0.831063      │
+│ m              ┆ nt             ┆      ┆          ┆               ┆              ┆               │
+│ bcos_gin_reado ┆ explain        ┆ 0    ┆ 1.0      ┆ 1.0           ┆ 0.864286     ┆ 0.983117      │
+│ ut_then_agg_su ┆                ┆      ┆          ┆               ┆              ┆               │
+│ m              ┆                ┆      ┆          ┆               ┆              ┆               │
+│ vanilla_gin_su ┆ input_x_gradie ┆ 1    ┆ 1.0      ┆ 1.0           ┆ 0.509821     ┆ 0.673373      │
+│ m              ┆ nt             ┆      ┆          ┆               ┆              ┆               │
+│ bcos_gin_reado ┆ explain        ┆ 1    ┆ 1.0      ┆ 1.0           ┆ 0.879583     ┆ 0.993784      │
+│ ut_then_agg_su ┆                ┆      ┆          ┆               ┆              ┆               │
+│ m              ┆                ┆      ┆          ┆               ┆              ┆               │
+│ vanilla_gin_su ┆ input_x_gradie ┆ 2    ┆ 1.0      ┆ 1.0           ┆ 0.519345     ┆ 0.685413      │
+│ m              ┆ nt             ┆      ┆          ┆               ┆              ┆               │
+│ bcos_gin_reado ┆ explain        ┆ 2    ┆ 1.0      ┆ 1.0           ┆ 0.871667     ┆ 0.990921      │
+│ ut_then_agg_su ┆                ┆      ┆          ┆               ┆              ┆               │
+│ m              ┆                ┆      ┆          ┆               ┆              ┆               │
+└────────────────┴────────────────┴──────┴──────────┴───────────────┴──────────────┴───────────────┘
+
+Summary Results:
+shape: (2, 7)
+┌──────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┐
+│ experiment   ┆ test_acc_me ┆ test_acc_st ┆ test_jaccar ┆ test_jaccar ┆ test_expl_a ┆ test_expl_a │
+│ ---          ┆ an          ┆ d           ┆ d_mean      ┆ d_std       ┆ uroc_mean   ┆ uroc_std    │
+│ str          ┆ ---         ┆ ---         ┆ ---         ┆ ---         ┆ ---         ┆ ---         │
+│              ┆ f64         ┆ f64         ┆ f64         ┆ f64         ┆ f64         ┆ f64         │
+╞══════════════╪═════════════╪═════════════╪═════════════╪═════════════╪═════════════╪═════════════╡
+│ vanilla_gin_ ┆ 1.0         ┆ 0.0         ┆ 0.558611    ┆ 0.076407    ┆ 0.72995     ┆ 0.087773    │
+│ sum          ┆             ┆             ┆             ┆             ┆             ┆             │
+│ bcos_gin_rea ┆ 1.0         ┆ 0.0         ┆ 0.871845    ┆ 0.00765     ┆ 0.989274    ┆ 0.005521    │
+│ dout_then_ag ┆             ┆             ┆             ┆             ┆             ┆             │
+│ g_sum        ┆             ┆             ┆             ┆             ┆             ┆             │
+└──────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┘
+Saved CSV results.
+Done!

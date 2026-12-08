@@ -1,0 +1,85 @@
+Running SubGraphX_BA2Motif.py...
+Device: cuda
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=0 ---
+Epoch 001 | train_acc=0.5871 | val_acc=0.9300
+Epoch 010 | train_acc=0.9986 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Epoch 070 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 79
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 0.6499
+SubGraphX AUROC:   0.7400
+Test F1:            1.0000
+Train Time:         7.63s
+Test Infer Time:    0.01s
+SubGraphX Time:     32.31s (161.56 ms/graph)
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/results/subgraphx_ba2motif_visual_seed_0.pdf
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=1 ---
+Epoch 001 | train_acc=0.5529 | val_acc=0.5000
+Epoch 010 | train_acc=1.0000 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 52
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 0.6150
+SubGraphX AUROC:   0.7097
+Test F1:            1.0000
+Train Time:         4.68s
+Test Infer Time:    0.01s
+SubGraphX Time:     32.62s (163.11 ms/graph)
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/results/subgraphx_ba2motif_visual_seed_1.pdf
+--- BA2Motif SubGraphX (Vanilla GIN) | seed=2 ---
+Epoch 001 | train_acc=0.5357 | val_acc=0.5200
+Epoch 010 | train_acc=1.0000 | val_acc=1.0000
+Epoch 020 | train_acc=1.0000 | val_acc=1.0000
+Epoch 030 | train_acc=1.0000 | val_acc=1.0000
+Epoch 040 | train_acc=1.0000 | val_acc=1.0000
+Epoch 050 | train_acc=1.0000 | val_acc=1.0000
+Epoch 060 | train_acc=1.0000 | val_acc=1.0000
+Early stopping at epoch 68
+Vanilla GIN Test Acc: 1.0000
+Evaluating SubGraphX explanations...
+SubGraphX Jaccard: 0.6008
+SubGraphX AUROC:   0.7082
+Test F1:            1.0000
+Train Time:         5.15s
+Test Infer Time:    0.01s
+SubGraphX Time:     32.10s (160.48 ms/graph)
+Saved /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/results/subgraphx_ba2motif_visual_seed_2.pdf
+
+--- Final SubGraphX BA2Motif Results (Vanilla GIN) ---
+shape: (3, 17)
+┌─────────────┬────────────┬──────┬──────────┬───┬────────────┬────────────┬──────────┬────────────┐
+│ experiment  ┆ expl_metho ┆ seed ┆ test_acc ┆ … ┆ p90_ms     ┆ graphs_per ┆ n_graphs ┆ end_to_end │
+│ ---         ┆ d          ┆ ---  ┆ ---      ┆   ┆ ---        ┆ _s         ┆ ---      ┆ _s         │
+│ str         ┆ ---        ┆ i64  ┆ f64      ┆   ┆ f64        ┆ ---        ┆ i64      ┆ ---        │
+│             ┆ str        ┆      ┆          ┆   ┆            ┆ f64        ┆          ┆ f64        │
+╞═════════════╪════════════╪══════╪══════════╪═══╪════════════╪════════════╪══════════╪════════════╡
+│ vanilla_gin ┆ subgraphx  ┆ 0    ┆ 1.0      ┆ … ┆ 180.711904 ┆ 6.189671   ┆ 200      ┆ 40.847171  │
+│ _sum        ┆            ┆      ┆          ┆   ┆            ┆            ┆          ┆            │
+│ vanilla_gin ┆ subgraphx  ┆ 1    ┆ 1.0      ┆ … ┆ 178.436193 ┆ 6.130766   ┆ 200      ┆ 37.856843  │
+│ _sum        ┆            ┆      ┆          ┆   ┆            ┆            ┆          ┆            │
+│ vanilla_gin ┆ subgraphx  ┆ 2    ┆ 1.0      ┆ … ┆ 175.835372 ┆ 6.231214   ┆ 200      ┆ 38.202355  │
+│ _sum        ┆            ┆      ┆          ┆   ┆            ┆            ┆          ┆            │
+└─────────────┴────────────┴──────┴──────────┴───┴────────────┴────────────┴──────────┴────────────┘
+
+Summary Results:
+shape: (1, 16)
+┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐
+│ experimen ┆ expl_meth ┆ test_acc  ┆ test_f1   ┆ … ┆ explain_p ┆ graphs_pe ┆ n_graphs  ┆ end_to_e │
+│ t         ┆ od        ┆ ---       ┆ ---       ┆   ┆ 90_ms     ┆ r_s       ┆ ---       ┆ nd_s     │
+│ ---       ┆ ---       ┆ str       ┆ str       ┆   ┆ ---       ┆ ---       ┆ str       ┆ ---      │
+│ str       ┆ str       ┆           ┆           ┆   ┆ str       ┆ str       ┆           ┆ str      │
+╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡
+│ vanilla_g ┆ subgraphx ┆ 1.00±0.00 ┆ 1.00±0.00 ┆ … ┆ 178.33±2. ┆ 6.18±0.05 ┆ 200.00±0. ┆ 38.97±1. │
+│ in_sum    ┆           ┆           ┆           ┆   ┆ 44        ┆           ┆ 00        ┆ 64       │
+└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘
+Saved results to CSV.

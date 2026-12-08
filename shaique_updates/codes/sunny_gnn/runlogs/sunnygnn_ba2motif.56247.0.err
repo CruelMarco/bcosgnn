@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 368, in <module>
+    main()
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 356, in main
+    res = train_and_eval_sunnygnn(experiment_name, build_model, dataset_list, transform,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 243, in train_and_eval_sunnygnn
+    tr_loss, tr_acc = train_one_epoch(model, train_loader, optimizer)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 164, in train_one_epoch
+    enc_logits, pred_loss, cts_loss = model(dgl_batch, labels=graph_labels, training=True, epoch=0)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/scratch/SUNNY-GNN/models/sunnygnn.py", line 183, in forward
+    edge_att = self.get_edge_att(g, node_emb, e_batch, h_target)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/scratch/SUNNY-GNN/models/sunnygnn.py", line 158, in get_edge_att
+    att = self.extractor(emb)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/scratch/SUNNY-GNN/models/sunnygnn.py", line 18, in forward
+    att_log_logits = self.feature_extractor(emb)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (3008x96 and 160x320)

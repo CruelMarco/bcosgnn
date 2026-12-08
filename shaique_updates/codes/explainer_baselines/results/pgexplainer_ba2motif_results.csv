@@ -1,0 +1,4 @@
+experiment,seed,test_acc,test_clf_auroc,test_jaccard,test_expl_auroc,edge_free_acc
+pgexplainer_ba2motif,0,1.0,1.0,0.11855158730158731,0.5700898617456562,0.5
+pgexplainer_ba2motif,1,1.0,1.0,0.1877579365079365,0.6648462078530719,0.5
+pgexplainer_ba2motif,2,1.0,1.0,0.014166666666666668,0.23160490240256593,0.5

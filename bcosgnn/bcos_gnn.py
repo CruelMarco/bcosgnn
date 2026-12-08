@@ -3,7 +3,7 @@ from enum import Enum
 from typing import Literal, Type
 from torch.nn import Module, ModuleList, Sequential, Dropout
 from torch_geometric.nn.conv import GINEConv, GINConv
-from torch_geometric.nn.aggr import MeanAggregation, SumAggregation
+from torch_geometric.nn.aggr import MeanAggregation, SumAggregation, MaxAggregation, AttentionalAggregation
 
 from bcos.modules import BcosLinear
 from bcos.modules.norms import DetachableLayerNorm
@@ -67,6 +67,7 @@ class BcosGNN(Module, ABC):
         num_layers: int,
         b: float = 2,
         max_out: int = 1,
+        aggr: str = "sum",
         *args,
         **kwargs,
     ) -> None:
@@ -76,6 +77,7 @@ class BcosGNN(Module, ABC):
         self.hidden_channels = hidden_channels
         self.b = b
         self.max_out = max_out
+        self.aggr = aggr
 
         self.lin_node = self.make_linear(node_size, hidden_channels)
         self.lin_edge = self.make_linear(edge_size, hidden_channels)
@@ -111,7 +113,7 @@ class BcosGIN(BcosGNN):
 
 class BcosMPNN(BcosGNN):
     def make_conv(self):
-        return BCC(self.hidden_channels, b=self.b, max_out=self.max_out)
+        return BCC(self.hidden_channels, b=self.b, max_out=self.max_out, aggr=self.aggr)
 
 
 class BcosGCN(BcosGNN):
@@ -166,6 +168,14 @@ class BcosReadout(Module):
             self.fn_agg = SumAggregation()
         if agg == "mean":
             self.fn_agg = MeanAggregation()
+        if agg == "max":
+            self.fn_agg = MaxAggregation()
+        if agg == "attention":
+            self.fn_agg = AttentionalAggregation(
+                gate_nn=Sequential(
+                    self.make_linear(hidden_channels, 1)
+                )
+            )
         self.readout = Sequential(
             self.make_linear(hidden_channels, hidden_channels),
             Dropout(dropout),

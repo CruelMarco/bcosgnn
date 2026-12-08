@@ -1,0 +1,763 @@
+Python version: Python 3.12.13
+Installing DGL and torchdata (submit-node safe)...
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pip in /home/moso00002/.local/lib/python3.12/site-packages (26.2)
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: dgl==2.1.0 in /home/moso00002/.local/lib/python3.12/site-packages (2.1.0)
+Requirement already satisfied: torchdata<0.8,>=0.7 in /home/moso00002/.local/lib/python3.12/site-packages (0.7.1)
+Requirement already satisfied: numpy>=1.14.0 in /home/moso00002/.local/lib/python3.12/site-packages (from dgl==2.1.0) (2.5.1)
+Requirement already satisfied: scipy>=1.1.0 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (1.16.3)
+Requirement already satisfied: networkx>=2.1 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (3.6.1)
+Requirement already satisfied: requests>=2.19.0 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (2.32.5)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (4.67.1)
+Requirement already satisfied: psutil>=5.8.0 in /usr/local/lib/python3.12/site-packages (from dgl==2.1.0) (7.2.1)
+Requirement already satisfied: urllib3>=1.25 in /usr/local/lib/python3.12/site-packages (from torchdata<0.8,>=0.7) (2.6.2)
+Requirement already satisfied: torch>=2 in /usr/local/lib/python3.12/site-packages (from torchdata<0.8,>=0.7) (2.9.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/site-packages (from requests>=2.19.0->dgl==2.1.0) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/site-packages (from requests>=2.19.0->dgl==2.1.0) (3.11)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.12/site-packages (from requests>=2.19.0->dgl==2.1.0) (2025.11.12)
+Requirement already satisfied: filelock in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.20.1)
+Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (4.15.0)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (80.9.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (1.14.0)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (2025.12.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (1.13.1.3)
+Requirement already satisfied: triton==3.5.1 in /usr/local/lib/python3.12/site-packages (from torch>=2->torchdata<0.8,>=0.7) (3.5.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2->torchdata<0.8,>=0.7) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/site-packages (from jinja2->torch>=2->torchdata<0.8,>=0.7) (3.0.3)
+Running SUNNY-GNN BA2Motif...
+CUDA detected but DGL CUDA backend unavailable ([12:03:22] /opt/dgl/src/runtime/c_runtime_api.cc:82: Check failed: allow_missing: Device API cuda is not enabled. Please install the cuda version of dgl.
+Stack trace:
+  [bt] (0) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dmlc::LogMessageFatal::~LogMessageFatal()+0x67) [0x704a081621b7]
+  [bt] (1) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::DeviceAPIManager::GetAPI(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)+0x2a5) [0x704a085bae85]
+  [bt] (2) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::DeviceAPI::Get(DGLContext, bool)+0x1ea) [0x704a085b789a]
+  [bt] (3) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyFromTo(DGLArray*, DGLArray*)+0x180) [0x704a085cfd10]
+  [bt] (4) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xf9) [0x704a08605c89]
+  [bt] (5) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x1e7) [0x704a086f7e27]
+  [bt] (6) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xfa) [0x704a08611a0a]
+  [bt] (7) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(+0x6226d6) [0x704a086226d6]
+  [bt] (8) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(DGLFuncCall+0x4c) [0x704a085b9e2c]
+
+). Falling back to CPU.
+Using runtime device: cpu
+============================================================
+SEED 0
+============================================================
+Starting experiment: sunnygnn_gin_sum
+  train batch 0001 | loss=0.7886
+Epoch 001 | train_loss=0.7983 train_acc=0.5357 | val_loss=0.6884 val_acc=0.5500 | lr=3.00e-04
+  train batch 0001 | loss=0.7814
+  train batch 0001 | loss=0.7718
+  train batch 0001 | loss=0.7145
+  train batch 0001 | loss=0.6532
+  train batch 0001 | loss=0.4439
+  train batch 0001 | loss=0.2608
+  train batch 0001 | loss=0.5844
+  train batch 0001 | loss=0.2080
+  train batch 0001 | loss=0.1329
+Epoch 010 | train_loss=0.1213 train_acc=0.9971 | val_loss=0.0063 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1381
+  train batch 0001 | loss=0.1073
+  train batch 0001 | loss=0.1022
+  train batch 0001 | loss=0.0978
+  train batch 0001 | loss=0.1048
+  train batch 0001 | loss=0.0970
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0967
+  train batch 0001 | loss=0.0984
+  train batch 0001 | loss=0.0976
+Epoch 020 | train_loss=0.0984 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0981
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0969
+  train batch 0001 | loss=0.0974
+  train batch 0001 | loss=0.0944
+  train batch 0001 | loss=0.0964
+  train batch 0001 | loss=0.0961
+  train batch 0001 | loss=0.0948
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0964
+Epoch 030 | train_loss=0.0959 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0944
+  train batch 0001 | loss=0.0961
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0946
+  train batch 0001 | loss=0.0952
+  train batch 0001 | loss=0.0956
+  train batch 0001 | loss=0.0956
+  train batch 0001 | loss=0.0948
+  train batch 0001 | loss=0.0943
+Epoch 040 | train_loss=0.0952 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0954
+  train batch 0001 | loss=0.0960
+  train batch 0001 | loss=0.0946
+  train batch 0001 | loss=0.0947
+  train batch 0001 | loss=0.0998
+  train batch 0001 | loss=0.0948
+  train batch 0001 | loss=0.0957
+  train batch 0001 | loss=0.0948
+  train batch 0001 | loss=0.0952
+  train batch 0001 | loss=0.0948
+Epoch 050 | train_loss=0.0953 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0953
+  train batch 0001 | loss=0.0958
+  train batch 0001 | loss=0.0959
+  train batch 0001 | loss=0.0962
+  train batch 0001 | loss=0.0952
+  train batch 0001 | loss=0.0956
+  train batch 0001 | loss=0.0958
+  train batch 0001 | loss=0.0957
+  train batch 0001 | loss=0.0953
+  train batch 0001 | loss=0.0950
+Epoch 060 | train_loss=0.0954 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0954
+  train batch 0001 | loss=0.0949
+  train batch 0001 | loss=0.0962
+  train batch 0001 | loss=0.0952
+Early stopping at epoch 64 (best_epoch=39, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.6454
+Test AUROC (explain)  : 0.8997
+--------------------------
+
+Starting experiment: sunnygnn_gin_mean
+  train batch 0001 | loss=0.8002
+Epoch 001 | train_loss=0.7984 train_acc=0.5000 | val_loss=0.6922 val_acc=0.5000 | lr=3.00e-04
+  train batch 0001 | loss=0.7960
+  train batch 0001 | loss=0.7930
+  train batch 0001 | loss=0.7800
+  train batch 0001 | loss=0.7742
+  train batch 0001 | loss=0.7432
+  train batch 0001 | loss=0.6892
+  train batch 0001 | loss=0.6566
+  train batch 0001 | loss=0.4548
+  train batch 0001 | loss=0.3910
+Epoch 010 | train_loss=0.3347 train_acc=0.9271 | val_loss=0.1235 val_acc=0.9600 | lr=3.00e-04
+  train batch 0001 | loss=0.2463
+  train batch 0001 | loss=0.1290
+  train batch 0001 | loss=0.1235
+  train batch 0001 | loss=0.1282
+  train batch 0001 | loss=0.1060
+  train batch 0001 | loss=0.1506
+  train batch 0001 | loss=0.1031
+  train batch 0001 | loss=0.1019
+  train batch 0001 | loss=0.1018
+  train batch 0001 | loss=0.1026
+Epoch 020 | train_loss=0.1072 train_acc=0.9986 | val_loss=0.0021 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1008
+  train batch 0001 | loss=0.1015
+  train batch 0001 | loss=0.1010
+  train batch 0001 | loss=0.1037
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.1004
+  train batch 0001 | loss=0.1011
+  train batch 0001 | loss=0.0998
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0986
+Epoch 030 | train_loss=0.0988 train_acc=1.0000 | val_loss=0.0007 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0984
+  train batch 0001 | loss=0.0982
+  train batch 0001 | loss=0.0980
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0976
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0984
+  train batch 0001 | loss=0.0973
+  train batch 0001 | loss=0.0969
+  train batch 0001 | loss=0.0974
+Epoch 040 | train_loss=0.0983 train_acc=1.0000 | val_loss=0.0005 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0949
+  train batch 0001 | loss=0.0970
+  train batch 0001 | loss=0.0953
+  train batch 0001 | loss=0.0949
+  train batch 0001 | loss=0.0941
+  train batch 0001 | loss=0.0937
+  train batch 0001 | loss=0.0965
+Epoch 050 | train_loss=0.0956 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0949
+  train batch 0001 | loss=0.0972
+  train batch 0001 | loss=0.0950
+  train batch 0001 | loss=0.0973
+  train batch 0001 | loss=0.0937
+  train batch 0001 | loss=0.0956
+  train batch 0001 | loss=0.0964
+  train batch 0001 | loss=0.0974
+  train batch 0001 | loss=0.0966
+Epoch 060 | train_loss=0.0952 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=1.50e-04
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0958
+  train batch 0001 | loss=0.0954
+  train batch 0001 | loss=0.0962
+  train batch 0001 | loss=0.0932
+  train batch 0001 | loss=0.0945
+Early stopping at epoch 66 (best_epoch=41, best_val_loss=0.0002)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_mean
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.4541
+Test AUROC (explain)  : 0.7857
+--------------------------
+
+Starting experiment: sunnygnn_gin_max
+  train batch 0001 | loss=0.7980
+Epoch 001 | train_loss=0.7968 train_acc=0.5000 | val_loss=0.6930 val_acc=0.5000 | lr=3.00e-04
+  train batch 0001 | loss=0.7984
+  train batch 0001 | loss=0.7947
+  train batch 0001 | loss=0.7868
+  train batch 0001 | loss=0.7817
+  train batch 0001 | loss=0.7424
+  train batch 0001 | loss=0.6129
+  train batch 0001 | loss=0.4566
+  train batch 0001 | loss=0.2454
+  train batch 0001 | loss=0.1197
+Epoch 010 | train_loss=0.1199 train_acc=0.9971 | val_loss=0.0065 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1044
+  train batch 0001 | loss=0.1020
+  train batch 0001 | loss=0.1017
+  train batch 0001 | loss=0.1016
+  train batch 0001 | loss=0.1013
+  train batch 0001 | loss=0.1011
+  train batch 0001 | loss=0.1008
+  train batch 0001 | loss=0.1010
+  train batch 0001 | loss=0.1002
+  train batch 0001 | loss=0.1074
+Epoch 020 | train_loss=0.1010 train_acc=1.0000 | val_loss=0.0008 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1004
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.1001
+  train batch 0001 | loss=0.1002
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.1001
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.0992
+  train batch 0001 | loss=0.0994
+Epoch 030 | train_loss=0.1076 train_acc=0.9971 | val_loss=0.0133 val_acc=0.9900 | lr=3.00e-04
+  train batch 0001 | loss=0.1342
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.1002
+  train batch 0001 | loss=0.0992
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.0990
+Epoch 040 | train_loss=0.0991 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0993
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0994
+  train batch 0001 | loss=0.0988
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0992
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0994
+Epoch 050 | train_loss=0.0988 train_acc=1.0000 | val_loss=0.0005 val_acc=1.0000 | lr=1.50e-04
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0987
+  train batch 0001 | loss=0.0987
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0993
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0985
+Epoch 060 | train_loss=0.0985 train_acc=1.0000 | val_loss=0.0008 val_acc=1.0000 | lr=7.50e-05
+Early stopping at epoch 60 (best_epoch=35, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_max
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.2329
+Test AUROC (explain)  : 0.7435
+--------------------------
+
+============================================================
+SEED 1
+============================================================
+Starting experiment: sunnygnn_gin_sum
+  train batch 0001 | loss=0.8310
+Epoch 001 | train_loss=0.8089 train_acc=0.4857 | val_loss=0.6983 val_acc=0.5000 | lr=3.00e-04
+  train batch 0001 | loss=0.8011
+  train batch 0001 | loss=0.7612
+  train batch 0001 | loss=0.7352
+  train batch 0001 | loss=0.6337
+  train batch 0001 | loss=0.4728
+  train batch 0001 | loss=0.2080
+  train batch 0001 | loss=0.1332
+  train batch 0001 | loss=0.1278
+  train batch 0001 | loss=0.1083
+Epoch 010 | train_loss=0.1060 train_acc=1.0000 | val_loss=0.0005 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1071
+  train batch 0001 | loss=0.1026
+  train batch 0001 | loss=0.1037
+  train batch 0001 | loss=0.1015
+  train batch 0001 | loss=0.1012
+  train batch 0001 | loss=0.1063
+  train batch 0001 | loss=0.1019
+  train batch 0001 | loss=0.1016
+  train batch 0001 | loss=0.1011
+  train batch 0001 | loss=0.1016
+Epoch 020 | train_loss=0.1049 train_acc=0.9971 | val_loss=0.0032 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1021
+  train batch 0001 | loss=0.1005
+  train batch 0001 | loss=0.1009
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.1005
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.1005
+  train batch 0001 | loss=0.1007
+Epoch 030 | train_loss=0.1001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0998
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.1008
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.1004
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0994
+  train batch 0001 | loss=0.1000
+Epoch 040 | train_loss=0.0997 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.0999
+Early stopping at epoch 43 (best_epoch=18, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.6498
+Test AUROC (explain)  : 0.8888
+--------------------------
+
+Starting experiment: sunnygnn_gin_mean
+  train batch 0001 | loss=0.8028
+Epoch 001 | train_loss=0.7983 train_acc=0.5000 | val_loss=0.6927 val_acc=0.5000 | lr=3.00e-04
+  train batch 0001 | loss=0.7963
+  train batch 0001 | loss=0.7945
+  train batch 0001 | loss=0.7890
+  train batch 0001 | loss=0.7857
+  train batch 0001 | loss=0.7619
+  train batch 0001 | loss=0.7010
+  train batch 0001 | loss=0.5320
+  train batch 0001 | loss=0.4424
+  train batch 0001 | loss=0.2878
+Epoch 010 | train_loss=0.2168 train_acc=0.9614 | val_loss=0.0346 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1929
+  train batch 0001 | loss=0.1196
+  train batch 0001 | loss=0.1098
+  train batch 0001 | loss=0.1611
+  train batch 0001 | loss=0.1360
+  train batch 0001 | loss=0.1080
+  train batch 0001 | loss=0.1040
+  train batch 0001 | loss=0.1023
+  train batch 0001 | loss=0.1075
+  train batch 0001 | loss=0.1027
+Epoch 020 | train_loss=0.1078 train_acc=0.9986 | val_loss=0.0012 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1035
+  train batch 0001 | loss=0.1125
+  train batch 0001 | loss=0.1022
+  train batch 0001 | loss=0.1002
+  train batch 0001 | loss=0.1007
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0998
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0998
+  train batch 0001 | loss=0.0994
+Epoch 030 | train_loss=0.1007 train_acc=0.9986 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.0992
+  train batch 0001 | loss=0.0985
+  train batch 0001 | loss=0.0975
+  train batch 0001 | loss=0.0985
+  train batch 0001 | loss=0.0960
+  train batch 0001 | loss=0.1010
+  train batch 0001 | loss=0.0969
+  train batch 0001 | loss=0.1004
+Epoch 040 | train_loss=0.0996 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0972
+  train batch 0001 | loss=0.0968
+  train batch 0001 | loss=0.0963
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0967
+  train batch 0001 | loss=0.0976
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0950
+  train batch 0001 | loss=0.0945
+Epoch 050 | train_loss=0.0951 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0958
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0959
+  train batch 0001 | loss=0.0967
+  train batch 0001 | loss=0.0956
+  train batch 0001 | loss=0.0954
+  train batch 0001 | loss=0.0958
+  train batch 0001 | loss=0.0942
+  train batch 0001 | loss=0.0947
+  train batch 0001 | loss=0.0946
+Epoch 060 | train_loss=0.0948 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0935
+  train batch 0001 | loss=0.0957
+Early stopping at epoch 63 (best_epoch=38, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_mean
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.6400
+Test AUROC (explain)  : 0.8883
+--------------------------
+
+Starting experiment: sunnygnn_gin_max
+  train batch 0001 | loss=0.8036
+Epoch 001 | train_loss=0.7994 train_acc=0.4814 | val_loss=0.6922 val_acc=0.6000 | lr=3.00e-04
+  train batch 0001 | loss=0.7963
+  train batch 0001 | loss=0.7927
+  train batch 0001 | loss=0.7854
+  train batch 0001 | loss=0.7546
+  train batch 0001 | loss=0.6638
+  train batch 0001 | loss=0.5427
+  train batch 0001 | loss=0.3716
+  train batch 0001 | loss=0.1414
+  train batch 0001 | loss=0.1177
+Epoch 010 | train_loss=0.1145 train_acc=0.9971 | val_loss=0.0022 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1045
+  train batch 0001 | loss=0.1037
+  train batch 0001 | loss=0.1023
+  train batch 0001 | loss=0.1016
+  train batch 0001 | loss=0.1019
+  train batch 0001 | loss=0.1021
+  train batch 0001 | loss=0.1065
+  train batch 0001 | loss=0.1004
+  train batch 0001 | loss=0.1026
+  train batch 0001 | loss=0.1005
+Epoch 020 | train_loss=0.1006 train_acc=1.0000 | val_loss=0.0004 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1004
+  train batch 0001 | loss=0.1001
+  train batch 0001 | loss=0.1007
+  train batch 0001 | loss=0.1001
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.1008
+  train batch 0001 | loss=0.1001
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.0992
+  train batch 0001 | loss=0.1022
+Epoch 030 | train_loss=0.1001 train_acc=1.0000 | val_loss=0.0011 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0994
+  train batch 0001 | loss=0.0993
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0992
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0999
+Epoch 040 | train_loss=0.0994 train_acc=1.0000 | val_loss=0.0008 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0994
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0990
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0991
+Epoch 050 | train_loss=0.0988 train_acc=1.0000 | val_loss=0.0004 val_acc=1.0000 | lr=1.50e-04
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0990
+Early stopping at epoch 56 (best_epoch=31, best_val_loss=0.0002)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_max
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.7190
+Test AUROC (explain)  : 0.9218
+--------------------------
+
+============================================================
+SEED 2
+============================================================
+Starting experiment: sunnygnn_gin_sum
+  train batch 0001 | loss=0.7928
+Epoch 001 | train_loss=0.7971 train_acc=0.5200 | val_loss=0.6869 val_acc=0.6000 | lr=3.00e-04
+  train batch 0001 | loss=0.7975
+  train batch 0001 | loss=0.7796
+  train batch 0001 | loss=0.7219
+  train batch 0001 | loss=0.6732
+  train batch 0001 | loss=0.4200
+  train batch 0001 | loss=0.2270
+  train batch 0001 | loss=0.1180
+  train batch 0001 | loss=0.1146
+  train batch 0001 | loss=0.1291
+Epoch 010 | train_loss=0.1041 train_acc=0.9971 | val_loss=0.0013 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1061
+  train batch 0001 | loss=0.1293
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0979
+  train batch 0001 | loss=0.0966
+  train batch 0001 | loss=0.0964
+  train batch 0001 | loss=0.0982
+  train batch 0001 | loss=0.0969
+  train batch 0001 | loss=0.0987
+  train batch 0001 | loss=0.1006
+Epoch 020 | train_loss=0.0987 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0964
+  train batch 0001 | loss=0.0966
+  train batch 0001 | loss=0.0966
+  train batch 0001 | loss=0.0964
+  train batch 0001 | loss=0.0961
+  train batch 0001 | loss=0.0958
+  train batch 0001 | loss=0.0948
+  train batch 0001 | loss=0.0961
+  train batch 0001 | loss=0.0957
+  train batch 0001 | loss=0.0956
+Epoch 030 | train_loss=0.0956 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0965
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0954
+  train batch 0001 | loss=0.0957
+  train batch 0001 | loss=0.0952
+  train batch 0001 | loss=0.0951
+  train batch 0001 | loss=0.0951
+  train batch 0001 | loss=0.0946
+  train batch 0001 | loss=0.0950
+Epoch 040 | train_loss=0.0952 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0948
+  train batch 0001 | loss=0.0960
+  train batch 0001 | loss=0.0953
+  train batch 0001 | loss=0.0966
+  train batch 0001 | loss=0.0955
+  train batch 0001 | loss=0.0950
+  train batch 0001 | loss=0.0953
+  train batch 0001 | loss=0.0957
+  train batch 0001 | loss=0.0956
+Early stopping at epoch 49 (best_epoch=24, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_sum
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.7051
+Test AUROC (explain)  : 0.9321
+--------------------------
+
+Starting experiment: sunnygnn_gin_mean
+  train batch 0001 | loss=0.7778
+Epoch 001 | train_loss=0.8034 train_acc=0.5000 | val_loss=0.6960 val_acc=0.5000 | lr=3.00e-04
+  train batch 0001 | loss=0.8032
+  train batch 0001 | loss=0.7956
+  train batch 0001 | loss=0.7952
+  train batch 0001 | loss=0.7886
+  train batch 0001 | loss=0.7706
+  train batch 0001 | loss=0.7431
+  train batch 0001 | loss=0.6756
+  train batch 0001 | loss=0.5200
+  train batch 0001 | loss=0.3259
+Epoch 010 | train_loss=0.2668 train_acc=0.9600 | val_loss=0.0525 val_acc=0.9900 | lr=3.00e-04
+  train batch 0001 | loss=0.2037
+  train batch 0001 | loss=0.1358
+  train batch 0001 | loss=0.1427
+  train batch 0001 | loss=0.1099
+  train batch 0001 | loss=0.1094
+  train batch 0001 | loss=0.1971
+  train batch 0001 | loss=0.1094
+  train batch 0001 | loss=0.1092
+  train batch 0001 | loss=0.1042
+  train batch 0001 | loss=0.1064
+Epoch 020 | train_loss=0.1198 train_acc=0.9957 | val_loss=0.0017 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1868
+  train batch 0001 | loss=0.1046
+  train batch 0001 | loss=0.1320
+  train batch 0001 | loss=0.1028
+  train batch 0001 | loss=0.1035
+  train batch 0001 | loss=0.1395
+  train batch 0001 | loss=0.1177
+  train batch 0001 | loss=0.1025
+  train batch 0001 | loss=0.1262
+  train batch 0001 | loss=0.1011
+Epoch 030 | train_loss=0.1027 train_acc=1.0000 | val_loss=0.0004 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1027
+  train batch 0001 | loss=0.1021
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.1008
+  train batch 0001 | loss=0.1030
+  train batch 0001 | loss=0.1003
+  train batch 0001 | loss=0.1011
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0991
+Epoch 040 | train_loss=0.0993 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0985
+  train batch 0001 | loss=0.0998
+  train batch 0001 | loss=0.0983
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0991
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.1001
+  train batch 0001 | loss=0.0988
+Epoch 050 | train_loss=0.0984 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0989
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.0983
+  train batch 0001 | loss=0.0977
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0988
+  train batch 0001 | loss=0.0969
+  train batch 0001 | loss=0.0979
+  train batch 0001 | loss=0.0987
+  train batch 0001 | loss=0.0973
+Epoch 060 | train_loss=0.0974 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.0974
+  train batch 0001 | loss=0.0986
+  train batch 0001 | loss=0.0969
+Early stopping at epoch 63 (best_epoch=38, best_val_loss=0.0002)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_mean
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.7749
+Test AUROC (explain)  : 0.9251
+--------------------------
+
+Starting experiment: sunnygnn_gin_max
+  train batch 0001 | loss=0.8050
+Epoch 001 | train_loss=0.7979 train_acc=0.5000 | val_loss=0.6917 val_acc=0.5000 | lr=3.00e-04
+  train batch 0001 | loss=0.7936
+  train batch 0001 | loss=0.7809
+  train batch 0001 | loss=0.7689
+  train batch 0001 | loss=0.7127
+  train batch 0001 | loss=0.5317
+  train batch 0001 | loss=0.3394
+  train batch 0001 | loss=0.1420
+  train batch 0001 | loss=0.1267
+  train batch 0001 | loss=0.1166
+Epoch 010 | train_loss=0.1096 train_acc=0.9957 | val_loss=0.0004 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1030
+  train batch 0001 | loss=0.1248
+  train batch 0001 | loss=0.1029
+  train batch 0001 | loss=0.1015
+  train batch 0001 | loss=0.1019
+  train batch 0001 | loss=0.1036
+  train batch 0001 | loss=0.1354
+  train batch 0001 | loss=0.1121
+  train batch 0001 | loss=0.1017
+  train batch 0001 | loss=0.1008
+Epoch 020 | train_loss=0.1088 train_acc=0.9986 | val_loss=0.0036 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1141
+  train batch 0001 | loss=0.1002
+  train batch 0001 | loss=0.1006
+  train batch 0001 | loss=0.1004
+  train batch 0001 | loss=0.1006
+  train batch 0001 | loss=0.0999
+  train batch 0001 | loss=0.1165
+  train batch 0001 | loss=0.1007
+  train batch 0001 | loss=0.1007
+  train batch 0001 | loss=0.1015
+Epoch 030 | train_loss=0.1145 train_acc=0.9929 | val_loss=0.0005 val_acc=1.0000 | lr=3.00e-04
+  train batch 0001 | loss=0.1008
+  train batch 0001 | loss=0.0993
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.0997
+  train batch 0001 | loss=0.0995
+  train batch 0001 | loss=0.1002
+  train batch 0001 | loss=0.1000
+  train batch 0001 | loss=0.0996
+  train batch 0001 | loss=0.0998
+Epoch 040 | train_loss=0.0996 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 40 (best_epoch=15, best_val_loss=0.0002)
+
+--- Final Test Metrics ---
+Experiment : sunnygnn_gin_max
+Test Acc   : 1.0000
+Test AUROC : 1.0000
+Test Jaccard (explain): 0.4443
+Test AUROC (explain)  : 0.7901
+--------------------------
+
+
+All Results:
+shape: (9, 6)
+┌───────────────────┬──────┬──────────┬────────────────┬──────────────┬─────────────────┐
+│ experiment        ┆ seed ┆ test_acc ┆ test_clf_auroc ┆ test_jaccard ┆ test_expl_auroc │
+│ ---               ┆ ---  ┆ ---      ┆ ---            ┆ ---          ┆ ---             │
+│ str               ┆ i64  ┆ f64      ┆ f64            ┆ f64          ┆ f64             │
+╞═══════════════════╪══════╪══════════╪════════════════╪══════════════╪═════════════════╡
+│ sunnygnn_gin_sum  ┆ 0    ┆ 1.0      ┆ 1.0            ┆ 0.645357     ┆ 0.899669        │
+│ sunnygnn_gin_mean ┆ 0    ┆ 1.0      ┆ 1.0            ┆ 0.454087     ┆ 0.785698        │
+│ sunnygnn_gin_max  ┆ 0    ┆ 1.0      ┆ 1.0            ┆ 0.232897     ┆ 0.743483        │
+│ sunnygnn_gin_sum  ┆ 1    ┆ 1.0      ┆ 1.0            ┆ 0.649762     ┆ 0.888802        │
+│ sunnygnn_gin_mean ┆ 1    ┆ 1.0      ┆ 1.0            ┆ 0.64         ┆ 0.888278        │
+│ sunnygnn_gin_max  ┆ 1    ┆ 1.0      ┆ 1.0            ┆ 0.719048     ┆ 0.921775        │
+│ sunnygnn_gin_sum  ┆ 2    ┆ 1.0      ┆ 1.0            ┆ 0.70506      ┆ 0.932062        │
+│ sunnygnn_gin_mean ┆ 2    ┆ 1.0      ┆ 1.0            ┆ 0.774861     ┆ 0.925075        │
+│ sunnygnn_gin_max  ┆ 2    ┆ 1.0      ┆ 1.0            ┆ 0.444266     ┆ 0.790061        │
+└───────────────────┴──────┴──────────┴────────────────┴──────────────┴─────────────────┘
+Saved per-seed CSV results.
+
+Mean ± std across seeds:
+shape: (3, 9)
+┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐
+│ experimen ┆ test_acc_ ┆ test_acc_ ┆ test_clf_ ┆ … ┆ test_jacc ┆ test_jacc ┆ test_expl ┆ test_exp │
+│ t         ┆ mean      ┆ std       ┆ auroc_mea ┆   ┆ ard_mean  ┆ ard_std   ┆ _auroc_me ┆ l_auroc_ │
+│ ---       ┆ ---       ┆ ---       ┆ n         ┆   ┆ ---       ┆ ---       ┆ an        ┆ std      │
+│ str       ┆ f64       ┆ f64       ┆ ---       ┆   ┆ f64       ┆ f64       ┆ ---       ┆ ---      │
+│           ┆           ┆           ┆ f64       ┆   ┆           ┆           ┆ f64       ┆ f64      │
+╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡
+│ sunnygnn_ ┆ 1.0       ┆ 0.0       ┆ 1.0       ┆ … ┆ 0.666726  ┆ 0.033271  ┆ 0.906844  ┆ 0.022505 │
+│ gin_sum   ┆           ┆           ┆           ┆   ┆           ┆           ┆           ┆          │
+│ sunnygnn_ ┆ 1.0       ┆ 0.0       ┆ 1.0       ┆ … ┆ 0.622983  ┆ 0.161063  ┆ 0.86635   ┆ 0.07223  │
+│ gin_mean  ┆           ┆           ┆           ┆   ┆           ┆           ┆           ┆          │
+│ sunnygnn_ ┆ 1.0       ┆ 0.0       ┆ 1.0       ┆ … ┆ 0.465403  ┆ 0.243764  ┆ 0.81844   ┆ 0.092471 │
+│ gin_max   ┆           ┆           ┆           ┆   ┆           ┆           ┆           ┆          │
+└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘
+Saved summary CSV: /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/results/ba2motif_sunnygnn_summary_mean_std.csv
+Done!

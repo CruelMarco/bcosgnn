@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 182, in <module>
+    main()
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 169, in main
+    res = run_experiment(
+          ^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 136, in run_experiment
+    jaccard, auroc, avg_time = evaluate_subgraphx(eval_model, subset_test, transform)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 50, in evaluate_subgraphx
+    gt_mask = data_t.explaination_mask.squeeze().detach().cpu().numpy()
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch_geometric/data/data.py", line 562, in __getattr__
+    return getattr(self._store, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch_geometric/data/storage.py", line 96, in __getattr__
+    raise AttributeError(
+AttributeError: 'GlobalStorage' object has no attribute 'explaination_mask'

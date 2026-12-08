@@ -23,7 +23,7 @@ else:
     print("Repo root not found in Condor scratch dir; using installed packages and local paths.")
     project_root = script_dir
 
-default_data_root = project_root / 'data' / 'MNISTsp'
+default_data_root = project_root / 'datasets' / 'mnistsp'
 data_root = Path(os.environ.get('MNISTSP_DATA_ROOT', str(default_data_root))).expanduser()
 
 import bcosgnn
@@ -78,9 +78,9 @@ def load_and_split_data(batch_size = 64, val_ratio = 0.1, seed: int = 42):
 
     print("Loading dataset...")
 
-    full_train_dataset = MNISTSuperpixels(root=str(project_root / 'data' / 'MNISTsp'), train=True)
+    full_train_dataset = MNISTSuperpixels(root=str(data_root), train=True)
 
-    test_datset = MNISTSuperpixels(root = str(project_root / 'data' / 'MNISTsp'), train=False)
+    test_datset = MNISTSuperpixels(root = str(data_root), train=False)
 
     num_train = len(full_train_dataset)
 

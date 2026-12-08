@@ -23,7 +23,7 @@ else:
     print("Repo root not found in this execution context; using installed packages and local paths.")
     project_root = current_dir
 
-default_data_root = project_root / 'data' / 'MNISTsp'
+default_data_root = project_root / 'datasets' / 'mnistsp'
 split_root_env = os.environ.get('MNISTSP_SPLIT_ROOT')
 data_root = Path(os.environ.get('MNISTSP_DATA_ROOT', str(default_data_root))).expanduser()
 print(f"Using data root: {data_root}")
@@ -108,6 +108,7 @@ def load_and_split_data(batch_size=64, add_pos_features=True):
     if split_root_env:
         candidate_roots.append(Path(split_root_env).expanduser())
     candidate_roots.extend([
+        project_root / 'datasets' / 'mnistsp' / 'MNIST' / 'sparsified_pt_splits',
         project_root / 'data' / 'MNIST' / 'sparsified_pt_splits',
         project_root / 'shaique_updates' / 'codes' / 'MNISTsp' / 'data' / 'MNIST' / 'sparsified_pt_splits',
     ])
@@ -121,7 +122,8 @@ def load_and_split_data(batch_size=64, add_pos_features=True):
     if split_root is None:
         raise FileNotFoundError(
             "Could not find saved sparsified split files. "
-            "Expected train/val/test_sparsified.pt in one of the candidate directories."
+            "Expected train/val/test_sparsified.pt in datasets/mnistsp/MNIST/sparsified_pt_splits "
+            "or legacy fallback directories."
         )
 
     train_path = split_root / 'train_sparsified.pt'

@@ -1,6 +1,6 @@
 import torch
 from bcos.modules import BcosLinear, BcosSequential
-from torch_geometric.nn.aggr import MeanAggregation, SumAggregation
+from torch_geometric.nn.aggr import MeanAggregation, SumAggregation, MaxAggregation, AttentionalAggregation
 
 
 class Readout(torch.nn.Module):
@@ -34,6 +34,14 @@ class Readout(torch.nn.Module):
                 self.agg = SumAggregation()
             case "mean":
                 self.agg = MeanAggregation()
+            case "max":
+                self.agg = MaxAggregation()
+            case "attention":
+                self.agg = AttentionalAggregation(
+                    gate_nn=torch.nn.Sequential(
+                        BcosLinear(hidden_channels[-1] if hidden_channels else in_channels, 1, b=b, max_out=max_out)
+                    )
+                )
             case _:
                 raise ValueError(f"Aggregation '{agg}' not supported.")
 

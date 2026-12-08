@@ -1,0 +1,109 @@
+Running BA2Motif Explainer Baselines Timing...
+============================================================
+SEED 0
+============================================================
+--- Training vanilla_gin_sum (Seed 0) ---
+Epoch 001 | train_loss=0.6951 train_acc=0.5871 | val_loss=0.6749 val_acc=0.9300 | lr=3.00e-04
+Epoch 010 | train_loss=0.0113 train_acc=0.9986 | val_loss=0.0059 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0009 train_acc=1.0000 | val_loss=0.0007 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0003 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 070 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 79 (best_epoch=54, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gin_sum
+Test Acc   : 1.0000
+Test F1    : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.6467
+Expl AUROC : 0.8311
+Train Time : 9.90s
+Test Infer : 0.01s
+Expl Time  : 0.39s (1.96 ms/graph)
+--------------------------
+
+============================================================
+SEED 1
+============================================================
+--- Training vanilla_gin_sum (Seed 1) ---
+Epoch 001 | train_loss=0.6938 train_acc=0.5529 | val_loss=0.6740 val_acc=0.5000 | lr=3.00e-04
+Epoch 010 | train_loss=0.0051 train_acc=1.0000 | val_loss=0.0031 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0005 train_acc=1.0000 | val_loss=0.0003 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 52 (best_epoch=27, best_val_loss=0.0001)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gin_sum
+Test Acc   : 1.0000
+Test F1    : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.5098
+Expl AUROC : 0.6734
+Train Time : 5.63s
+Test Infer : 0.01s
+Expl Time  : 0.40s (1.98 ms/graph)
+--------------------------
+
+============================================================
+SEED 2
+============================================================
+--- Training vanilla_gin_sum (Seed 2) ---
+Epoch 001 | train_loss=0.6856 train_acc=0.5357 | val_loss=0.6729 val_acc=0.5200 | lr=3.00e-04
+Epoch 010 | train_loss=0.0071 train_acc=1.0000 | val_loss=0.0033 val_acc=1.0000 | lr=3.00e-04
+Epoch 020 | train_loss=0.0004 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=3.00e-04
+Epoch 030 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0001 val_acc=1.0000 | lr=3.00e-04
+Epoch 040 | train_loss=0.0001 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 050 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Epoch 060 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=3.00e-04
+Early stopping at epoch 68 (best_epoch=43, best_val_loss=0.0000)
+
+--- Final Test Metrics ---
+Experiment : vanilla_gin_sum
+Test Acc   : 1.0000
+Test F1    : 1.0000
+Test AUROC : 1.0000
+Explainer  : input_x_gradient
+Jaccard    : 0.5193
+Expl AUROC : 0.6854
+Train Time : 6.57s
+Test Infer : 0.01s
+Expl Time  : 0.42s (2.08 ms/graph)
+--------------------------
+
+
+All Results:
+shape: (3, 17)
+┌─────────────┬─────────────┬──────┬──────────┬───┬──────────┬─────────────┬──────────┬────────────┐
+│ experiment  ┆ expl_method ┆ seed ┆ test_acc ┆ … ┆ p90_ms   ┆ graphs_per_ ┆ n_graphs ┆ end_to_end │
+│ ---         ┆ ---         ┆ ---  ┆ ---      ┆   ┆ ---      ┆ s           ┆ ---      ┆ _s         │
+│ str         ┆ str         ┆ i64  ┆ f64      ┆   ┆ f64      ┆ ---         ┆ i64      ┆ ---        │
+│             ┆             ┆      ┆          ┆   ┆          ┆ f64         ┆          ┆ f64        │
+╞═════════════╪═════════════╪══════╪══════════╪═══╪══════════╪═════════════╪══════════╪════════════╡
+│ vanilla_gin ┆ input_x_gra ┆ 0    ┆ 1.0      ┆ … ┆ 1.999916 ┆ 510.404999  ┆ 200      ┆ 12.006123  │
+│ _sum        ┆ dient       ┆      ┆          ┆   ┆          ┆             ┆          ┆            │
+│ vanilla_gin ┆ input_x_gra ┆ 1    ┆ 1.0      ┆ … ┆ 2.064233 ┆ 504.336364  ┆ 200      ┆ 7.363831   │
+│ _sum        ┆ dient       ┆      ┆          ┆   ┆          ┆             ┆          ┆            │
+│ vanilla_gin ┆ input_x_gra ┆ 2    ┆ 1.0      ┆ … ┆ 2.146857 ┆ 480.547586  ┆ 200      ┆ 8.309265   │
+│ _sum        ┆ dient       ┆      ┆          ┆   ┆          ┆             ┆          ┆            │
+└─────────────┴─────────────┴──────┴──────────┴───┴──────────┴─────────────┴──────────┴────────────┘
+
+Summary Results:
+shape: (1, 10)
+┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐
+│ experimen ┆ test_acc  ┆ test_f1   ┆ test_jacc ┆ … ┆ test_infe ┆ explain_t ┆ explain_m ┆ end_to_e │
+│ t         ┆ ---       ┆ ---       ┆ ard       ┆   ┆ r_s       ┆ ime_s     ┆ s_graph   ┆ nd_s     │
+│ ---       ┆ str       ┆ str       ┆ ---       ┆   ┆ ---       ┆ ---       ┆ ---       ┆ ---      │
+│ str       ┆           ┆           ┆ str       ┆   ┆ str       ┆ str       ┆ str       ┆ str      │
+╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡
+│ vanilla_g ┆ 1.00±0.00 ┆ 1.00±0.00 ┆ 0.56±0.08 ┆ … ┆ 0.01±0.00 ┆ 0.40±0.01 ┆ 2.01±0.06 ┆ 9.23±2.4 │
+│ in_sum    ┆           ┆           ┆           ┆   ┆           ┆           ┆           ┆ 5        │
+└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘
+Saved CSV results.
+Done!

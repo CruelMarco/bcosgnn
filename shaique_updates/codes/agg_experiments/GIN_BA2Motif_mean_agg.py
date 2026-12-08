@@ -474,10 +474,16 @@ def run_experiment(
 def main():
     print(f"Device: {DEVICE}")
 
-    data_path = PROJECT_ROOT / "shaique_updates" / "data" / "Custom_BA2Motif" / "custom_ba2motif_dataset.pt"
+    candidate_paths = [
+        PROJECT_ROOT / "datasets" / "ba2motif" / "custom_ba2motif_dataset.pt",
+        PROJECT_ROOT / "shaique_updates" / "data" / "Custom_BA2Motif" / "custom_ba2motif_dataset.pt",
+    ]
+    data_path = next((p for p in candidate_paths if p.exists()), None)
+    if data_path is None:
+        raise FileNotFoundError(
+            "Cannot find custom_ba2motif_dataset.pt under datasets/ba2motif or shaique_updates/data/Custom_BA2Motif.",
+        )
     print(f"Loading data from: {data_path}")
-    if not data_path.exists():
-        raise FileNotFoundError(f"Dataset file not found at: {data_path}")
 
     dataset_list = torch.load(data_path, weights_only=False)
     print(f"Successfully loaded {len(dataset_list)} graphs.")

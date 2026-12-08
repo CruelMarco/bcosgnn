@@ -51,6 +51,7 @@ def load_saved_splits(repo_root: Path | None, script_dir: Path, batch_size: int,
 
     if repo_root is not None:
         candidate_roots.extend([
+            repo_root / "datasets" / "mnistsp" / "MNIST" / "sparsified_pt_splits",
             repo_root / "data" / "MNIST" / "sparsified_pt_splits",
             repo_root / "shaique_updates" / "codes" / "MNISTsp" / "data" / "MNIST" / "sparsified_pt_splits",
         ])

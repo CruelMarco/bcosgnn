@@ -1,0 +1,12 @@
+ERROR:root:'PGExplainer' only supports phenomenon explanations got (`explanation_type=model`)
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/run_pgexplainer_ba2motif.py", line 311, in <module>
+    main()
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/explainer_baselines/run_pgexplainer_ba2motif.py", line 237, in main
+    explainer = Explainer(
+                ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch_geometric/explain/explainer.py", line 94, in __init__
+    self.algorithm.connect(explainer_config, self.model_config)
+  File "/usr/local/lib/python3.12/site-packages/torch_geometric/explain/algorithm/base.py", line 90, in connect
+    raise ValueError(
+ValueError: The explanation algorithm 'PGExplainer' does not support the given explanation settings.

@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 340, in <module>
+    main()
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 328, in main
+    res = train_and_eval_sunnygnn(experiment_name, build_model, dataset_list, transform,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 217, in train_and_eval_sunnygnn
+    tr_loss, tr_acc = train_one_epoch(model, train_loader, optimizer)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 129, in train_one_epoch
+    dgl_batch = convert_pyg_to_dgl(batch).to(DEVICE)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/heterograph.py", line 5714, in to
+    ret._graph = self._graph.copy_to(utils.to_dgl_context(device))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/heterograph_index.py", line 255, in copy_to
+    return _CAPI_DGLHeteroCopyTo(self, ctx.device_type, ctx.device_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 227, in dgl._ffi._cy3.core.FuncCall
+  File "dgl/_ffi/_cython/./function.pxi", line 217, in dgl._ffi._cy3.core.FuncCall3
+dgl._ffi.base.DGLError: [22:49:18] /opt/dgl/src/runtime/c_runtime_api.cc:82: Check failed: allow_missing: Device API cuda is not enabled. Please install the cuda version of dgl.
+Stack trace:
+  [bt] (0) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dmlc::LogMessageFatal::~LogMessageFatal()+0x67) [0x7f01f63621b7]
+  [bt] (1) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::DeviceAPIManager::GetAPI(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)+0x2a5) [0x7f01f67bae85]
+  [bt] (2) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::DeviceAPI::Get(DGLContext, bool)+0x1ea) [0x7f01f67b789a]
+  [bt] (3) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x130) [0x7f01f67d0e60]
+  [bt] (4) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb5) [0x7f01f6805c45]
+  [bt] (5) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x1e7) [0x7f01f68f7e27]
+  [bt] (6) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xfa) [0x7f01f6811a0a]
+  [bt] (7) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(+0x6226d6) [0x7f01f68226d6]
+  [bt] (8) /home/moso00002/.local/lib/python3.12/site-packages/dgl/libdgl.so(DGLFuncCall+0x4c) [0x7f01f67b9e2c]
+
+

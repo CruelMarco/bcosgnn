@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 381, in <module>
+    main()
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 340, in main
+    res, eval_model, test_data = run_experiment(
+                                 ^^^^^^^^^^^^^^^
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/subgraphX/SubGraphX_BA2Motif.py", line 270, in run_experiment
+    logits = base_model(batch.x, batch.edge_index, batch.edge_attr, batch.batch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: VanillaGIN.forward() takes 4 positional arguments but 5 were given

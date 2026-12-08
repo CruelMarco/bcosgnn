@@ -1,0 +1,20 @@
+  WARNING: The scripts pip, pip3 and pip3.12 are installed in '/home/moso00002/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Traceback (most recent call last):
+  File "/home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/sunny_gnn/run_sunnygnn_ba2motif.py", line 97, in <module>
+    import dgl
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/__init__.py", line 16, in <module>
+    from . import (
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/dataloading/__init__.py", line 13, in <module>
+    from .dataloader import *
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/dataloading/dataloader.py", line 27, in <module>
+    from ..distributed import DistGraph
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/distributed/__init__.py", line 5, in <module>
+    from .dist_graph import DistGraph, DistGraphServer, edge_split, node_split
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/distributed/dist_graph.py", line 11, in <module>
+    from .. import backend as F, graphbolt as gb, heterograph_index
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/graphbolt/__init__.py", line 55, in <module>
+    load_graphbolt()
+  File "/home/moso00002/.local/lib/python3.12/site-packages/dgl/graphbolt/__init__.py", line 45, in load_graphbolt
+    raise FileNotFoundError(
+FileNotFoundError: Cannot find DGL C++ graphbolt library at /home/moso00002/.local/lib/python3.12/site-packages/dgl/graphbolt/libgraphbolt_pytorch_2.9.1.so

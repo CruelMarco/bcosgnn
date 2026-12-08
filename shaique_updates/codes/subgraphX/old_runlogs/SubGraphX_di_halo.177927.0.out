@@ -1,0 +1,10 @@
+Running SubGraphX_BA2Motif.py...
+Device: cuda
+Loading data from: /home/moso00002/bcosgnn/bcosgnn/shaique_updates/codes/multi_class_Zinc/zinc_di_halo_benzene_data/processed/data.pt
+============================================================
+SEED 0
+============================================================
+--- Training vanilla_gine_sum (Seed 0) ---
+Epoch 001 | train_loss=2.2810 train_acc=0.1086 | val_loss=2.2277 val_acc=0.1088 | lr=1.00e-03
+Epoch 010 | train_loss=0.0003 train_acc=1.0000 | val_loss=0.0002 val_acc=1.0000 | lr=1.00e-03
+Epoch 020 | train_loss=0.0000 train_acc=1.0000 | val_loss=0.0000 val_acc=1.0000 | lr=1.00e-03
